@@ -46,3 +46,47 @@ Remaining weaknesses, ranked by severity:
    **Minimum fix:** Correct C4 immediately; qualify C1 and C5; and either add a small calibration–test optimism analysis for C3 or write “minimax selection did not consistently outperform pooled baselines.” The pooling and regularization attempts already justify retaining KPES-2/3 as negative findings.
 
 I would not submit the current claims unchanged. The required work is a bounded cached-output evaluation pass and reframing; it does not require a stronger new method or new model inference. No files were modified.
+
+## Round 2 — Score 7.5/10, verdict: almost (2026-11-28, same thread)
+
+Fixes implemented before this round: commit 0a32eb0.
+
+### Raw reviewer response (verbatim)
+
+Score: 7.5/10
+Verdict: almost
+
+The substantive round-1 fixes are implemented. I verified the full answer strings, representative scoring, shared-question bootstrap in E8, new routing and weighting references, suppression categories, and exploratory labels. The cached arrays contain the reported **8 / 16 inconsistent-output clusters**.
+
+The main results survive: at k = 8, the named methods improve overall accuracy over best-single by **3.97 pp [3.32, 4.60]** on LRB small and **6.04 pp [5.19, 6.85]** on flagship. The narrower negative selection claim is also supported. These are sufficient ingredients for a realistic ACL theme-track analysis paper; a stronger new method is unnecessary.
+
+On the five dimensions: Higher **7**, Faster **5**, Stronger **5**, Cheaper **5**, Broader **6**. The contribution is primarily empirical diagnosis and effectiveness. Robustness improvements remain limited, and speed/cost gains are unmeasured. I find no fatal flaw in the revised analysis-paper framing.
+
+Remaining weaknesses, ranked:
+
+1. **The uncertainty repair stops short of E2/E4/E5.**  
+   [e02_e04_selection.py:98](C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/experiments/e02_e04_selection.py:98) and [e05_ncal.py:107](C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/experiments/e05_ncal.py:107) still call the independent-per-replicate bootstrap. E5 additionally reports replicate standard errors despite repeated test questions. Thus E8’s intervals are repaired, but earlier significance statements still need attention. This does **not** invalidate their point estimates.
+
+   **Minimum fix:** Recompute the paper’s retained E2/E4/E5 contrasts with shared question weights using cached indicators. Alternatively, retain E5 as descriptive point estimates and remove its inferential claims. There is no need to rerun the entire selection grid.
+
+2. **The shared-four sensitivity is useful, but its interpretation still overreaches.**  
+   C5 says “the gains vanish,” immediately after discussing gains over best-single. Yet the shared-four small-pool competence method still gains **2.44 pp [0.99, 3.90] over best-single**. What disappears is its advantage over **top-k + plurality**.
+
+   Also, restricting the benchmark happens **before splitting, selecting, and fitting**. Consequently, the sensitivity changes both the evaluation mix and the fitted pipeline. The notes’ conclusion that the large gains “therefore come from” unshared datasets is stronger than this experiment establishes.
+
+   **Minimum fix:** Write: “On the shared-four restriction, the named methods show no detectable advantage over top-k + plurality; some gains over best-single remain.” Describe this as sensitivity to dataset composition. Remove the categorical attribution to unshared datasets. No additional experiment is required.
+
+3. **C3 now has useful evidence, but “optimism” should remain a descriptive statistic.**  
+   Comparing calibration and test minima combines selection effects, unequal sample sizes, and changes in the minimizing group. Your stored same-group measurement illustrates this: for HELM KPES-2 at k = 3, calibration-worst coverage is **77.8%**, that same group reaches **81.2%** on test, while the independently identified test minimum is **65.7%**. The 12.1-point gap therefore does not mean the calibration-worst subject itself deteriorated.
+
+   **Minimum fix:** Say the results show “worst-group instability and calibration–test gaps consistent with selection overfitting.” Keep the same-group figures beside the minima. Also align or explicitly distinguish the blend’s inner split seed: the optimism script defaults to zero, whereas the original selection experiment passes the outer seed.
+
+4. **A few remaining claim sentences are literally inaccurate or understate the tradeoff.**
+
+   - C1 should say **“No subject shows statistically significant excess over both.”** Six subjects have point estimates above both models.
+   - “On HELM nothing beats top-k + plurality by more than 0.3 pp” needs qualification. The exploratory results include approximately **+0.66 pp at k = 2** and **+0.43 pp at k = 8**. “Named contrasts at k ≥ 3 yield at most approximately 0.3 pp” matches the intended statement.
+   - The flagship stacker’s worst-group result is a **decline**, not merely an absence of improvement: **−1.76 pp**, with the shared-bootstrap interval below zero.
+
+   **Minimum fix:** Correct these sentences and state the flagship overall–worst-group tradeoff explicitly.
+
+The remaining work is a short inference-and-writing pass on cached outputs. The negative shared-four result and failed minimax variants are acceptable findings for this paper; they do not require another method-development cycle.

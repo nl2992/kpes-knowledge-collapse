@@ -53,7 +53,7 @@ Per subject (k = 5, 20 subsets, 1,000 resamples):
 - Pairwise is the closer model in 40/57 subjects and IRT in 17/57.
 - Median R_emp/R_pair is 0.92. In 21/57 subjects the pairwise CI is entirely below 1, and in 0/57 entirely above 1.
 - Median R_emp/R_IRT is 1.13. In 37/57 subjects the IRT CI is entirely above 1, and in 0/57 entirely below 1.
-- **0/57 subjects** have empirical joint failure above both models with CI > 1.
+- **0/57 subjects** show statistically significant excess over both models (CI > 1 for both ratios). Six subjects have *point estimates* above both: high_school_biology, high_school_geography, high_school_government_and_politics, moral_disputes, us_foreign_policy and virology. In every one of them the *pairwise* CI includes 1, so none exceeds the pairwise prediction significantly.
 - The highest pairwise ratios are us_foreign_policy (1.14, CI [0.81, 1.33]) and high_school_biology (1.04, CI [0.96, 1.15]). Both CIs include 1.
 
 **Reading.** A one-factor latent-difficulty model leaves too little joint failure, and an Ising model leaves too much. Errors are more concentrated than "one ability × one difficulty" predicts, but less than a pairwise model extrapolates. Nothing in this data supports a "hidden higher-order risk beyond pairwise" claim, globally or within any subject. E1 is a clean negative or diagnostic result. A 2–3 factor IRT, already supported in `part_irt`, is the natural next model if E1 stays in the paper.
@@ -345,50 +345,104 @@ Worst-group test coverage, E5 natural sampling (mean of 50 replicates); full-cal
 - At full calibration (E4), neither variant beats the strongest baseline by 2 pp on any bench, so O3 stays a fail.
 
 
-## C3 evidence: calibration-vs-test optimism of selection (`experiments/e04_optimism*.py`, full calibration, 5 seeds)
+## C3 evidence: worst-group instability and calibration–test gaps (`experiments/e04_optimism.py`, full calibration, 5 seeds)
 
-Optimism = mean (worst-group coverage on calibration − worst-group coverage on test). "Same worst group" = share of seeds where the calibration-worst group is also the test-worst group. Held-out *questions* within represented groups (not held-out subjects).
+This is a descriptive statistic, not a test. A calibration–test gap between two *minima* combines three things: selection effects, unequal group sizes, and a change in which group is the minimum. We therefore show three numbers:
+- the calibration minimum;
+- the test coverage of *that same* calibration-worst group;
+- the test minimum, which is often a different group.
 
-| bench | k | selector | cal worst | test worst | optimism | same worst group |
-|---|---|---|---|---|---|---|
-| HELM | 3 | topk_accuracy | 0.623 | 0.591 | +3.2 pp | 80% |
-| HELM | 3 | greedy_coverage | 0.708 | 0.683 | +2.6 pp | 40% |
-| HELM | 3 | pairwise_diverse | 0.726 | 0.695 | +3.1 pp | 60% |
-| HELM | 3 | saturate | 0.761 | 0.655 | +10.6 pp | 40% |
-| HELM | 3 | kpes2 | 0.778 | 0.657 | +12.1 pp | 0% |
-| HELM | 3 | kpes2_blend | 0.773 | 0.657 | +11.6 pp | 20% |
-| HELM | 5 | topk_accuracy | 0.633 | 0.629 | +0.4 pp | 80% |
-| HELM | 5 | greedy_coverage | 0.765 | 0.780 | -1.5 pp | 80% |
-| HELM | 5 | pairwise_diverse | 0.770 | 0.781 | -1.1 pp | 40% |
-| HELM | 5 | saturate | 0.809 | 0.772 | +3.7 pp | 40% |
-| HELM | 5 | kpes2 | 0.827 | 0.769 | +5.8 pp | 20% |
-| HELM | 5 | kpes2_blend | 0.818 | 0.741 | +7.7 pp | 20% |
-| HELM | 8 | topk_accuracy | 0.641 | 0.630 | +1.0 pp | 100% |
-| HELM | 8 | greedy_coverage | 0.791 | 0.804 | -1.3 pp | 80% |
-| HELM | 8 | pairwise_diverse | 0.805 | 0.822 | -1.8 pp | 80% |
-| HELM | 8 | saturate | 0.835 | 0.811 | +2.4 pp | 60% |
-| HELM | 8 | kpes2 | 0.853 | 0.791 | +6.2 pp | 60% |
-| HELM | 8 | kpes2_blend | 0.853 | 0.805 | +4.8 pp | 80% |
-| LRB small | 3 | topk_accuracy | 0.551 | 0.521 | +3.0 pp | 100% |
-| LRB small | 3 | greedy_coverage | 0.544 | 0.511 | +3.3 pp | 100% |
-| LRB small | 3 | pairwise_diverse | 0.524 | 0.522 | +0.2 pp | 100% |
-| LRB small | 3 | saturate | 0.564 | 0.517 | +4.7 pp | 100% |
-| LRB small | 3 | kpes2 | 0.582 | 0.529 | +5.2 pp | 80% |
-| LRB small | 3 | kpes2_blend | 0.577 | 0.527 | +5.1 pp | 80% |
-| LRB small | 5 | topk_accuracy | 0.612 | 0.594 | +1.8 pp | 100% |
-| LRB small | 5 | greedy_coverage | 0.603 | 0.583 | +2.0 pp | 100% |
-| LRB small | 5 | pairwise_diverse | 0.581 | 0.590 | -0.9 pp | 100% |
-| LRB small | 5 | saturate | 0.640 | 0.591 | +4.8 pp | 100% |
-| LRB small | 5 | kpes2 | 0.654 | 0.607 | +4.6 pp | 80% |
-| LRB small | 5 | kpes2_blend | 0.651 | 0.610 | +4.1 pp | 100% |
-| LRB small | 8 | topk_accuracy | 0.667 | 0.658 | +0.9 pp | 100% |
-| LRB small | 8 | greedy_coverage | 0.675 | 0.655 | +2.0 pp | 100% |
-| LRB small | 8 | pairwise_diverse | 0.665 | 0.662 | +0.3 pp | 80% |
-| LRB small | 8 | saturate | 0.700 | 0.672 | +2.8 pp | 100% |
-| LRB small | 8 | kpes2 | 0.709 | 0.676 | +3.3 pp | 100% |
-| LRB small | 8 | kpes2_blend | 0.706 | 0.673 | +3.2 pp | 100% |
+The blend uses the same inner validation split seed as in E4.
 
-**Reading.** On HELM the minimax selectors (KPES-2, its blend, Saturate) are optimistic by +2.4 to +12.1 pp, while the pooled selectors (greedy coverage, pairwise-diverse) are within −1.8 to +3.1 pp, and KPES-2’s worst calibration subject is the worst test subject in only 0–60% of seeds. This is direct evidence that minimax selection over 57 small groups overfits the identity of the worst group. On LRB (18 larger groups) the optimism is smaller (+3 to +5 pp) and the worst group is stable (80–100%).
+| bench | k | selector | cal worst | test cov. of the cal-worst group | test worst (any group) | cal − test worst | same worst group |
+|---|---|---|---|---|---|---|---|
+| HELM | 3 | topk_accuracy | 0.623 | 0.612 | 0.591 | +3.2 pp | 80% |
+| HELM | 3 | greedy_coverage | 0.708 | 0.733 | 0.683 | +2.6 pp | 40% |
+| HELM | 3 | pairwise_diverse | 0.726 | 0.739 | 0.695 | +3.1 pp | 60% |
+| HELM | 3 | saturate | 0.761 | 0.758 | 0.655 | +10.6 pp | 40% |
+| HELM | 3 | kpes2 | 0.778 | 0.812 | 0.657 | +12.1 pp | 0% |
+| HELM | 3 | kpes2_blend | 0.771 | 0.812 | 0.647 | +12.3 pp | 0% |
+| HELM | 5 | topk_accuracy | 0.633 | 0.630 | 0.629 | +0.4 pp | 80% |
+| HELM | 5 | greedy_coverage | 0.765 | 0.782 | 0.780 | -1.5 pp | 80% |
+| HELM | 5 | pairwise_diverse | 0.770 | 0.800 | 0.781 | -1.1 pp | 40% |
+| HELM | 5 | saturate | 0.809 | 0.794 | 0.772 | +3.7 pp | 40% |
+| HELM | 5 | kpes2 | 0.827 | 0.812 | 0.769 | +5.8 pp | 20% |
+| HELM | 5 | kpes2_blend | 0.820 | 0.812 | 0.779 | +4.0 pp | 20% |
+| HELM | 8 | topk_accuracy | 0.641 | 0.630 | 0.630 | +1.0 pp | 100% |
+| HELM | 8 | greedy_coverage | 0.791 | 0.806 | 0.804 | -1.3 pp | 80% |
+| HELM | 8 | pairwise_diverse | 0.805 | 0.830 | 0.822 | -1.8 pp | 80% |
+| HELM | 8 | saturate | 0.835 | 0.824 | 0.811 | +2.4 pp | 60% |
+| HELM | 8 | kpes2 | 0.853 | 0.806 | 0.791 | +6.2 pp | 60% |
+| HELM | 8 | kpes2_blend | 0.851 | 0.812 | 0.795 | +5.6 pp | 40% |
+| LRB small | 3 | topk_accuracy | 0.551 | 0.521 | 0.521 | +3.0 pp | 100% |
+| LRB small | 3 | greedy_coverage | 0.544 | 0.511 | 0.511 | +3.3 pp | 100% |
+| LRB small | 3 | pairwise_diverse | 0.524 | 0.522 | 0.522 | +0.2 pp | 100% |
+| LRB small | 3 | saturate | 0.564 | 0.517 | 0.517 | +4.7 pp | 100% |
+| LRB small | 3 | kpes2 | 0.582 | 0.572 | 0.529 | +5.2 pp | 80% |
+| LRB small | 3 | kpes2_blend | 0.577 | 0.573 | 0.530 | +4.7 pp | 60% |
+| LRB small | 5 | topk_accuracy | 0.612 | 0.594 | 0.594 | +1.8 pp | 100% |
+| LRB small | 5 | greedy_coverage | 0.603 | 0.583 | 0.583 | +2.0 pp | 100% |
+| LRB small | 5 | pairwise_diverse | 0.581 | 0.590 | 0.590 | -0.9 pp | 100% |
+| LRB small | 5 | saturate | 0.640 | 0.591 | 0.591 | +4.8 pp | 100% |
+| LRB small | 5 | kpes2 | 0.654 | 0.621 | 0.607 | +4.6 pp | 80% |
+| LRB small | 5 | kpes2_blend | 0.650 | 0.613 | 0.613 | +3.7 pp | 100% |
+| LRB small | 8 | topk_accuracy | 0.667 | 0.658 | 0.658 | +0.9 pp | 100% |
+| LRB small | 8 | greedy_coverage | 0.675 | 0.655 | 0.655 | +2.0 pp | 100% |
+| LRB small | 8 | pairwise_diverse | 0.665 | 0.668 | 0.662 | +0.3 pp | 80% |
+| LRB small | 8 | saturate | 0.700 | 0.672 | 0.672 | +2.8 pp | 100% |
+| LRB small | 8 | kpes2 | 0.709 | 0.676 | 0.676 | +3.3 pp | 100% |
+| LRB small | 8 | kpes2_blend | 0.705 | 0.675 | 0.675 | +3.0 pp | 100% |
+
+**Reading.**
+- On HELM, the minimax selectors (KPES-2, its blend, Saturate) show the largest calibration–test gaps: +4.0 to +12.3 pp for KPES-2 and the blend. Pooled selectors show −1.8 to +3.1 pp.
+- The calibration-worst subject is the test-worst subject in only 0–60% of seeds.
+- The calibration-worst subject itself does **not** collapse on test. For KPES-2 at k = 3 it reaches 0.812, above its calibration value of 0.778. What happens instead is that a *different* subject becomes the minimum (0.657).
+- So the evidence is **worst-group instability, with calibration–test gaps consistent with selection overfitting**: with 57 small groups, protecting the calibration-worst group does not protect whichever group is worst on test.
+- On LRB (18 larger groups) the gaps are smaller (+3 to +5 pp) and the worst group is stable (80–100%).
+
+## Shared-question bootstrap for the retained E2/E4/E5 contrasts (`experiments/shared_ci_e02_e05.py`, round-2 fix)
+
+Earlier E2/E4/E5 intervals resampled each seed or replicate independently, although the same test questions recur across seeds and across E5's calibration draws. Below, the contrasts the paper keeps are recomputed from cached per-question indicators, with **one Poisson weight per question shared across all appearances**. This gives 1,000 resamples and percentile CIs, in pp. The E5 "replicate SE" and "fraction of replicates better" numbers in `e05_summary*.json` are **descriptive only**.
+
+| bench | contrast | k=2 | k=3 | k=5 | k=8 |
+|---|---|---|---|---|---|
+| HELM | O2: best coverage − top-k, worst-group coverage | +2.3 [-2.3, +10.2] | +10.7 [+2.2, +15.8] | +15.1 [+5.5, +20.0] | +17.4 [+8.9, +22.9] |
+| HELM | O2: same, overall vote accuracy | +0.0 [+0.0, +0.0] | -0.9 [-1.3, -0.4] | -2.0 [-2.5, -1.5] | -3.4 [-3.8, -2.8] |
+| HELM | O3: KPES-2 − strongest baseline, worst cov | -6.3 [-12.1, +3.3] | -4.1 [-11.6, +4.2] | -1.1 [-9.4, +4.6] | -3.2 [-9.9, +2.3] |
+| HELM | O3: KPES-2 − best of Turkmen/C-MoA/Saturate | -4.0 [-11.6, +6.0] | +0.2 [-7.7, +7.4] | -0.3 [-5.6, +4.8] | -2.0 [-5.8, +4.1] |
+| HELM | O4 (natural, n_cal=50): KPES-3 − KPES-2 | -0.4 [-1.1, +0.2] | -0.1 [-0.8, +0.6] | -0.2 [-0.7, +0.3] | +0.0 [-0.4, +0.4] |
+| HELM | E5 (natural, n_cal=50): KPES-2 − pairwise-diverse | +0.7 [-2.1, +2.8] | -2.3 [-5.8, +0.9] | -5.4 [-9.3, -1.2] | -4.7 [-9.2, -1.1] |
+| HELM | E5 (natural, n_cal=50): blend − KPES-2 | +0.3 [-0.6, +1.2] | +0.5 [-1.5, +3.2] | +4.0 [+0.4, +7.6] | +4.0 [+0.5, +8.2] |
+| HELM | O4 (natural, n_cal=100): KPES-3 − KPES-2 | -0.0 [-0.5, +0.4] | +0.2 [-0.3, +0.9] | -0.4 [-0.7, +0.5] | -0.2 [-0.6, +0.4] |
+| HELM | E5 (natural, n_cal=100): KPES-2 − pairwise-diverse | -1.0 [-4.8, +2.1] | -4.7 [-8.1, +0.3] | -5.1 [-8.0, -1.2] | -7.1 [-11.2, -2.9] |
+| HELM | E5 (natural, n_cal=100): blend − KPES-2 | -0.3 [-0.8, +0.4] | -1.0 [-2.4, +0.6] | +0.6 [-1.4, +3.3] | +4.0 [+0.7, +7.5] |
+| HELM | O4 (natural, n_cal=250): KPES-3 − KPES-2 | +0.3 [-0.9, +1.3] | -0.2 [-0.9, +1.1] | +0.1 [-1.2, +1.3] | -0.3 [-0.9, +1.1] |
+| HELM | E5 (natural, n_cal=250): KPES-2 − pairwise-diverse | -4.0 [-9.0, +0.4] | -5.3 [-8.4, -0.1] | -7.1 [-9.3, -2.8] | -5.1 [-7.9, -2.1] |
+| HELM | E5 (natural, n_cal=250): blend − KPES-2 | -0.1 [-0.8, +0.5] | +0.2 [-0.9, +0.9] | +0.7 [-0.6, +1.9] | +1.7 [-0.2, +3.9] |
+| LRB small | O2: best coverage − top-k, worst-group coverage | +0.0 [+0.0, +0.0] | -0.7 [-3.6, +2.3] | -1.2 [-4.4, +1.7] | +0.1 [-2.0, +1.7] |
+| LRB small | O2: same, overall vote accuracy | +0.0 [+0.0, +0.0] | +0.4 [-0.1, +1.0] | -0.6 [-1.1, -0.1] | -0.6 [-1.0, -0.3] |
+| LRB small | O3: KPES-2 − strongest baseline, worst cov | -0.3 [-5.7, +2.9] | -1.2 [-9.0, +1.4] | +0.9 [-3.7, +2.7] | +0.4 [-2.1, +3.9] |
+| LRB small | O3: KPES-2 − best of Turkmen/C-MoA/Saturate | -0.3 [-5.7, +2.9] | -1.2 [-9.0, +1.4] | +1.6 [-2.1, +3.9] | +0.4 [-2.1, +3.9] |
+| LRB small | O4 (natural, n_cal=50): KPES-3 − KPES-2 | -0.1 [-0.4, +0.2] | -0.4 [-0.6, +0.4] | +0.0 [-0.3, +0.5] | -0.0 [-0.2, +0.2] |
+| LRB small | E5 (natural, n_cal=50): KPES-2 − pairwise-diverse | +0.3 [-1.1, +1.3] | -0.3 [-1.1, +1.9] | -0.5 [-1.4, +2.7] | +0.3 [-0.8, +3.6] |
+| LRB small | E5 (natural, n_cal=50): blend − KPES-2 | -0.0 [-0.3, +0.3] | +0.3 [-0.4, +1.1] | +0.2 [-1.6, +1.3] | -0.4 [-3.5, +1.0] |
+| LRB small | O4 (natural, n_cal=100): KPES-3 − KPES-2 | -0.0 [-0.5, +0.5] | -0.2 [-0.7, +0.4] | +0.2 [-0.8, +0.5] | +0.1 [-0.4, +0.4] |
+| LRB small | E5 (natural, n_cal=100): KPES-2 − pairwise-diverse | -0.1 [-1.2, +1.3] | +0.5 [-0.7, +3.1] | +0.0 [-1.0, +4.8] | +0.5 [-0.9, +4.1] |
+| LRB small | E5 (natural, n_cal=100): blend − KPES-2 | +0.3 [-0.3, +0.6] | -0.5 [-0.9, +0.0] | -0.1 [-1.3, +0.6] | -0.4 [-2.4, +1.0] |
+| LRB small | O4 (natural, n_cal=250): KPES-3 − KPES-2 | -0.1 [-0.5, +0.6] | +0.2 [-0.4, +1.0] | +0.1 [-0.4, +0.6] | +0.1 [-0.2, +0.5] |
+| LRB small | E5 (natural, n_cal=250): KPES-2 − pairwise-diverse | +0.7 [-1.4, +2.2] | +0.4 [-1.1, +3.0] | -0.0 [-1.0, +4.7] | -0.4 [-1.5, +4.0] |
+| LRB small | E5 (natural, n_cal=250): blend − KPES-2 | -0.4 [-1.0, +0.0] | +0.0 [-0.4, +0.5] | -0.2 [-0.7, +0.4] | -0.2 [-1.2, +0.2] |
+| LRB flagship | O2: best coverage − top-k, worst-group coverage | -6.3 [-8.0, -4.6] | +0.0 [+0.0, +0.0] | +0.6 [-0.3, +1.4] | +0.5 [-0.2, +1.3] |
+| LRB flagship | O2: same, overall vote accuracy | +0.0 [-0.0, +0.0] | +0.0 [+0.0, +0.0] | -0.8 [-1.3, -0.4] | -0.0 [-0.3, +0.3] |
+| LRB flagship | O3: KPES-2 − strongest baseline, worst cov | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | -0.0 [-0.6, +0.6] |
+| LRB flagship | O3: KPES-2 − best of Turkmen/C-MoA/Saturate | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+
+**The verdicts are unchanged with shared weights.**
+- O2 passes on HELM at k ≥ 3: the lower CI bounds are +2.2, +5.5 and +8.9 pp. It fails on both LRB pools.
+- O3 fails everywhere.
+- O4 fails everywhere.
+- On HELM under scarce calibration, pairwise-diverse beats KPES-2 with CIs below 0 at n_cal ≤ 250 for k ≥ 3.
+- The blend's gain over KPES-2 (+4.0 pp at n_cal = 50 / 100, k = 8) has a CI above 0. It still does not reach pairwise-diverse.
 
 ## What this means for the paper (honest reading)
 

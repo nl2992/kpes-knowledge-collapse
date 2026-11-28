@@ -19,6 +19,7 @@ from kpes.select.competitors import saturate
 from kpes.select.robust import kpes2, kpes2_blend_cv
 
 HERE = Path(__file__).resolve().parent
+SEED = [0]
 
 
 def worst(x, g, G):
@@ -34,9 +35,10 @@ def main():
     b = load_bench(args.bench)
     sels = {"topk_accuracy": bl.topk_accuracy, "greedy_coverage": bl.greedy_coverage,
             "pairwise_diverse": bl.pairwise_diverse, "saturate": saturate, "kpes2": kpes2,
-            "kpes2_blend": lambda c, k: kpes2_blend_cv(c, k, grid=(0.0, 0.25, 1.0))[0]}
+            "kpes2_blend": lambda c, k: kpes2_blend_cv(c, k, grid=(0.0, 0.25, 1.0), seed=SEED[0])[0]}
     res, ind, qids, gs = {}, {}, {}, {}
     for seed in range(5):
+        SEED[0] = seed  # same inner validation split as e02_e04_selection.py
         ci, ti = grouped_split(b, seed)
         bc, bt = b.subset(ci), b.subset(ti)
         c = bl.Cal(bc)
