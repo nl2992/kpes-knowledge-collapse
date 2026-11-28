@@ -444,6 +444,25 @@ Earlier E2/E4/E5 intervals resampled each seed or replicate independently, altho
 - On HELM under scarce calibration, pairwise-diverse beats KPES-2 with CIs below 0 at n_cal ≤ 250 for k ≥ 3.
 - The blend's gain over KPES-2 (+4.0 pp at n_cal = 50 / 100, k = 8) has a CI above 0. It still does not reach pairwise-diverse.
 
+## Held-out groups (`experiments/e04_heldout_groups.py`; added while waiting for ARIS round 3)
+
+Groups are split into 5 folds. Selection uses all questions of 4 folds, and each held-out group is scored once, when its fold is held out. This is averaged over 5 random fold assignments; the sd is across assignments. The analysis is descriptive, with no bootstrap.
+
+| bench | k | top-k | greedy coverage | pairwise-diverse | Turkmen MI | Saturate | KPES-2 |
+|---|---|---|---|---|---|---|---|
+| HELM (57 subjects) | 3 | 0.620 | 0.723 | 0.729 | 0.657 | 0.689 | 0.724 |
+| HELM (57 subjects) | 5 | 0.633 | 0.767 | 0.771 | 0.758 | 0.751 | 0.772 |
+| HELM (57 subjects) | 8 | 0.639 | 0.788 | 0.807 | 0.767 | 0.792 | 0.808 |
+| LRB small (18 datasets) | 3 | 0.542 | 0.534 | 0.521 | 0.552 | 0.532 | 0.537 |
+| LRB small (18 datasets) | 5 | 0.607 | 0.597 | 0.588 | 0.605 | 0.598 | 0.598 |
+| LRB small (18 datasets) | 8 | 0.669 | 0.668 | 0.667 | 0.676 | 0.665 | 0.661 |
+
+**Reading** (worst held-out-group oracle coverage).
+- On HELM the O2 pattern holds for subjects never seen during selection: every coverage-oriented selector beats top-k by 10–17 pp.
+- KPES-2 is level with the pooled selectors on held-out subjects (k = 3 / 5 / 8: 0.724 / 0.772 / 0.808, vs pairwise-diverse 0.729 / 0.771 / 0.807).
+- So the minimax objective is not *worse* at protecting unseen subjects; it is simply no better, and it costs voted accuracy: 0.814 vs 0.840 for pairwise-diverse at k = 8.
+- On LRB, with whole datasets held out, all selectors are within about ±2 pp.
+
 ## What this means for the paper (honest reading)
 
 1. **Supported:**

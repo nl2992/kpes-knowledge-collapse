@@ -1,0 +1,174 @@
+{
+ "bench": "helm_mmlu",
+ "protocol": "Held-out-GROUP evaluation (complements the held-out-question protocol of E2/E4).\n\nGroups are split into 5 folds; selectors are fit on all questions of the other 4 folds\nand evaluated on the held-out fold's groups, which they never saw. Reported: worst-group\nand worst-5 oracle coverage over all groups (each group scored once, when held out),\noverall coverage, and plurality-vote accuracy. Repeated for 5 random fold assignments.",
+ "by_k": {
+  "3": {
+   "topk_accuracy": {
+    "cov_overall": 0.9320467169918816,
+    "cov_worst": 0.6204819277108434,
+    "cov_worst5": 0.7850723863147796,
+    "vote_overall": 0.8803161942743198,
+    "vote_worst": 0.6024096385542169,
+    "vote_worst5": 0.6645139028030946,
+    "cov_worst_sd": 0.0
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.9411337416322463,
+    "cov_worst": 0.7228915662650602,
+    "cov_worst5": 0.8195542916605694,
+    "vote_overall": 0.8722973935336846,
+    "vote_worst": 0.5963855421686747,
+    "vote_worst5": 0.663830808343367,
+    "cov_worst_sd": 0.0
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.9328300811850164,
+    "cov_worst": 0.7289156626506024,
+    "cov_worst5": 0.8072053547523428,
+    "vote_overall": 0.7859136875089018,
+    "vote_worst": 0.5098039215686274,
+    "vote_worst5": 0.5549304735971751,
+    "cov_worst_sd": 0.0
+   },
+   "turkmen_greedy_mi": {
+    "cov_overall": 0.9393533684660305,
+    "cov_worst": 0.6566265060240963,
+    "cov_worst5": 0.8051481563290125,
+    "vote_overall": 0.8728671129468737,
+    "vote_worst": 0.5867469879518072,
+    "vote_worst5": 0.6678978496999197,
+    "cov_worst_sd": 0.0038099730845402285
+   },
+   "saturate": {
+    "cov_overall": 0.9254237288135594,
+    "cov_worst": 0.689156626506024,
+    "cov_worst5": 0.7873653209451024,
+    "vote_overall": 0.8236433556473438,
+    "vote_worst": 0.5193253012048193,
+    "vote_worst5": 0.5913232953422947,
+    "cov_worst_sd": 0.04235758031625772
+   },
+   "kpes2": {
+    "cov_overall": 0.9276313915396667,
+    "cov_worst": 0.7240963855421686,
+    "cov_worst5": 0.7936482089811449,
+    "vote_overall": 0.81192137872098,
+    "vote_worst": 0.5036949891067538,
+    "vote_worst5": 0.5500915150190859,
+    "cov_worst_sd": 0.033734939759036166
+   }
+  },
+  "5": {
+   "topk_accuracy": {
+    "cov_overall": 0.9515738498789347,
+    "cov_worst": 0.6325301204819277,
+    "cov_worst5": 0.8247153386684062,
+    "vote_overall": 0.8864406779661017,
+    "vote_worst": 0.6036144578313253,
+    "vote_worst5": 0.688653646310579,
+    "cov_worst_sd": 0.0
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.9655177325167354,
+    "cov_worst": 0.7674698795180724,
+    "cov_worst5": 0.8814641914745437,
+    "vote_overall": 0.8604757157100128,
+    "vote_worst": 0.593975903614458,
+    "vote_worst5": 0.661517282224654,
+    "cov_worst_sd": 0.004819277108433756
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.9616009115510611,
+    "cov_worst": 0.7710843373493976,
+    "cov_worst5": 0.8792290063667642,
+    "vote_overall": 0.77823671841618,
+    "vote_worst": 0.48355555555555557,
+    "vote_worst5": 0.5219049508960211,
+    "cov_worst_sd": 0.0
+   },
+   "turkmen_greedy_mi": {
+    "cov_overall": 0.9640079760717846,
+    "cov_worst": 0.7578313253012049,
+    "cov_worst5": 0.8729325618024522,
+    "vote_overall": 0.8761429995727104,
+    "vote_worst": 0.5963855421686748,
+    "vote_worst5": 0.6729575392659946,
+    "cov_worst_sd": 0.005902384922369109
+   },
+   "saturate": {
+    "cov_overall": 0.9559179604045008,
+    "cov_worst": 0.7506024096385542,
+    "cov_worst5": 0.857861431578384,
+    "vote_overall": 0.8412761714855435,
+    "vote_worst": 0.6019277108433735,
+    "vote_worst5": 0.6378052229197828,
+    "cov_worst_sd": 0.04131669445658372
+   },
+   "kpes2": {
+    "cov_overall": 0.9510611024070645,
+    "cov_worst": 0.772289156626506,
+    "cov_worst5": 0.8631577806771686,
+    "vote_overall": 0.8210226463466743,
+    "vote_worst": 0.5640722891566265,
+    "vote_worst5": 0.6032937591636387,
+    "cov_worst_sd": 0.01104235107218272
+   }
+  },
+  "8": {
+   "topk_accuracy": {
+    "cov_overall": 0.9601196410767697,
+    "cov_worst": 0.6385542168674698,
+    "cov_worst5": 0.8412309515064654,
+    "vote_overall": 0.8880216493377011,
+    "vote_worst": 0.608433734939759,
+    "vote_worst5": 0.6851434083429183,
+    "cov_worst_sd": 0.0
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.97823671841618,
+    "cov_worst": 0.7879518072289157,
+    "cov_worst5": 0.912851331273288,
+    "vote_overall": 0.853525138869107,
+    "vote_worst": 0.5813975903614458,
+    "vote_worst5": 0.6426314967548136,
+    "cov_worst_sd": 0.004508020947920432
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.9784503631961259,
+    "cov_worst": 0.8072289156626506,
+    "cov_worst5": 0.9181466002062286,
+    "vote_overall": 0.8402934054977923,
+    "vote_worst": 0.5843373493975904,
+    "vote_worst5": 0.6357784885532486,
+    "cov_worst_sd": 0.0
+   },
+   "turkmen_greedy_mi": {
+    "cov_overall": 0.9743768693918244,
+    "cov_worst": 0.7674698795180722,
+    "cov_worst5": 0.8961011427480694,
+    "vote_overall": 0.8856857997436262,
+    "vote_worst": 0.5975903614457831,
+    "vote_worst5": 0.6803524239350736,
+    "cov_worst_sd": 0.004819277108433756
+   },
+   "saturate": {
+    "cov_overall": 0.9719413189004416,
+    "cov_worst": 0.791566265060241,
+    "cov_worst5": 0.8971720595175986,
+    "vote_overall": 0.8518587095855292,
+    "vote_worst": 0.5919036144578314,
+    "vote_worst5": 0.6350854337986869,
+    "cov_worst_sd": 0.011173034331922543
+   },
+   "kpes2": {
+    "cov_overall": 0.9712006836632957,
+    "cov_worst": 0.808433734939759,
+    "cov_worst5": 0.9061896849064117,
+    "vote_overall": 0.8136020509898876,
+    "vote_worst": 0.5383703703703704,
+    "vote_worst5": 0.5791003566085069,
+    "cov_worst_sd": 0.005902384922369122
+   }
+  }
+ }
+}
