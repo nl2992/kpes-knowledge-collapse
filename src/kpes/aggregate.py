@@ -73,8 +73,8 @@ def weighted_vote(b: Bench, S, W: np.ndarray, rank_acc) -> np.ndarray:
     return score.argmax(1)
 
 
-def correct_of(b: Bench, pred) -> np.ndarray:
-    return answer_correct(b, np.asarray(pred))
+def correct_of(b: Bench, pred, S=None, rank_acc=None) -> np.ndarray:
+    return answer_correct(b, np.asarray(pred), S, rank_acc)
 
 
 def _logit(p):
@@ -263,6 +263,40 @@ class Stacked(Aggregator):
         return pred
 
 
+class GroupExpWeighted(GroupCompetence):
+    """DFPE-style subject-specific weights exp(gamma * acc_{m,g}), with the same
+    shrinkage of per-group accuracy toward overall accuracy (tau pseudo-items)."""
+
+    def __init__(self, gamma=5.0, tau=20.0):
+        super().__init__("group", tau)
+        self.gamma = gamma
+        self.name = "subject_exp_weighted"
+
+    def weights(self, b):
+        keys = self._keys(b)
+        base = self.acc[self.S]
+        P = np.array([self.table.get(k, base) for k in keys])
+        return np.exp(self.gamma * P)
+
+
+class GroupRouting(GroupCompetence):
+    """Route each question to the single member of S with the highest (shrunk)
+    calibration accuracy in the question's group; answer with that model only."""
+
+    def __init__(self, tau=20.0):
+        super().__init__("group", tau)
+        self.name = "group_routing"
+
+    def weights(self, b):
+        keys = self._keys(b)
+        base = self.acc[self.S]
+        P = np.array([self.table.get(k, base) for k in keys])
+        W = np.zeros_like(P)
+        W[np.arange(len(P)), P.argmax(1)] = 1.0
+        return W
+
+
 def all_aggregators():
     return [Plurality(), AccuracyWeighted(), GroupCompetence("group"), GroupCompetence("discipline"),
-            DawidSkene(), DependenceAdjusted(), Stacked(), Stacked(by_discipline=True)]
+            DawidSkene(), DependenceAdjusted(), Stacked(), Stacked(by_discipline=True), GroupExpWeighted(),
+            GroupRouting()]

@@ -1,371 +1,543 @@
-# E8 (KPES-4) results: unavailability vs suppression, and aggregation (2026-11-28)
+# E8 (KPES-4) results: unavailability vs suppression, and aggregation (updated after ARIS round 1, 2026-11-28)
 
-Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flagship}.json`, produced by `experiments/e08_aggregation.py`. The protocol matches E2–E5:
+Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flagship,_llmrouterbench_shared4,_llmrouterbench_flagship_shared4}.json`, produced by `experiments/e08_aggregation.py`. The protocol matches E2–E5:
 - 80/20 split stratified by group, seeds 0–4, k ∈ {2, 3, 5, 8}.
-- Groups are MMLU subjects (HELM) or datasets (LRB).
-- 1,000 paired question-level bootstrap resamples. Worst-group CIs are **BCa** (jackknife over questions); overall CIs are percentile.
-- Everything is fit on calibration only, with fixed hyperparameters and no tuning on test.
+- Everything is fit on calibration only, with fixed hyperparameters (γ = 5, τ = 20, L2 = 1).
 
-**Benches.**
-- HELM MMLU: 79 models, 57 subjects, 14,042 questions.
-- LLMRouterBench "small" pool: 20 open 7–9B models, 18 datasets, 14,041 questions.
-- LLMRouterBench "flagship" pool: 12 frontier models (GPT-5, GPT-5-chat, Gemini-2.5-Pro/Flash, Claude-Sonnet-4, DeepSeek-R1/V3, Qwen3-235B ×2, GLM-4.6, Kimi-K2, Intern-S1). It covers the 8 datasets those models all completed, 11,318 questions, keeping the largest split per dataset. "openrouter" is a router, not a model, so it is excluded.
+**Changes made in response to ARIS round 1**
+1. **References.** Two k-independent references now sit beside top-k + plurality:
+   - **best single model**, the most accurate model on calibration;
+   - **pool routing**, which sends each question to the calibration-best model of its group among *all* models.
+   Two aggregators were added: **subject-specific exp(γ·acc) weighting** (DFPE-style) and **group routing within the ensemble**.
+2. **Answer coding.** LRB answers are now full, case-sensitive strings. Before, they were lowercased and cut at 500 characters, which merged distinct outputs: on HumanEval, 110/164 questions had distinct outputs merged. An aggregate answer is scored by its **representative**, the best-calibrated member of S that gave exactly that answer, so cached scores are never transferred between models. Identical outputs with inconsistent cached scores are rare: 8 of 27,685 answer clusters in the small pool and 16 of 16,973 in the flagship pool.
+3. **Statistics.**
+   - All intervals use **one Poisson bootstrap weight per test question, shared across the 5 seeds**, because test sets overlap. That gives 1,000 resamples and percentile CIs; percentile CIs on min statistics are somewhat biased.
+   - Inference is reported for a **fixed list of named contrasts**.
+   - The "best combination per k" table is chosen on test and labelled **exploratory**.
+   - O6 is a maximum over 20 candidates per k, so treat it as descriptive.
+4. **Suppression types.** Each plurality-suppressed question is classified as:
+   - *outvoted*: a wrong answer beats all correct members together;
+   - *fragmented*: correct members together match or outnumber the winner but are split across distinct strings;
+   - *tie lost*.
+   These are reported by answer format. A **shared-dataset sensitivity** run restricts both LRB pools to the same four datasets (aime, gpqa, livecodebench, livemathbench).
 
-**Fixes made while building E8.** Both affect earlier summaries, which were rerun.
-1. `paired_bootstrap_gap(..., "overall")` sorted group means before weighting them by group size. Every earlier *overall*-gap CI was therefore wrong; worst-group and worst-5 CIs were unaffected. After the fix, E2/E4 change by a few tenths of a pp overall and **no O2/O3 verdict changes**. E5 is being rerun.
-2. On LLMRouterBench, an aggregate answer used to count as correct only if it matched the *first* correct model's string. 31% of small-pool questions and 11% of flagship questions (code, math, free-form answers) have several distinct correct strings, so this under-counted voted accuracy. An answer is now correct iff some model that gave exactly that answer is scored correct. HELM is unaffected because its answers are letters.
-
-**Added before the first review: two pre-planned variants the user asked to try.** (1) `stacked_discipline`: the stacker with a per-discipline copy of the model indicators. (2) Pooled and regularised KPES-2 (`kpes2_discipline`, `kpes2_blend`; see E4/E5). That makes 8 aggregators × 4 selectors × 4 k per bench. O6 ("some aggregator passes") is a maximum over about 14 candidates per k, so a single CI-pass is weak evidence. The consistent LRB passes, across k and pools, are the robust signal.
-
-## Headline
+## Headline (honest reading)
 
 | | HELM | LRB small | LRB flagship |
 |---|---|---|---|
-| top-k + plurality accuracy (k = 2 / 3 / 5 / 8) | 0.874 / 0.881 / 0.884 / 0.887 | 0.718 / 0.720 / 0.723 / 0.729 | 0.591 / 0.606 / 0.567 / 0.540 |
-| oracle coverage of top-k | 0.897 / 0.930 / 0.948 / 0.958 | 0.789 / 0.822 / 0.855 / 0.886 | 0.693 / 0.747 / 0.771 / 0.789 |
-| share of top-k + plurality error that is **suppression** | 18% / 41% / 55% / 63% | 25% / 37% / 48% / 58% | 25% / 36% / 47% / 54% |
-| **O6** passes with CIs at | k = 2 only (greedy coverage + Dawid–Skene) | k = 5, 8 | k = 3, 5, 8 |
+| top-k + plurality accuracy (k = 3 / 5 / 8) | 0.881 / 0.884 / 0.887 | 0.720 / 0.722 / 0.728 | 0.606 / 0.567 / 0.539 |
+| best single model / pool routing | 0.874 / 0.879 | 0.714 / 0.740 | 0.590 / 0.614 |
+| suppression share of top-k + plurality error (k = 3 / 5 / 8) | 41 / 55 / 63% | 37 / 48 / 58% | 36 / 47 / 54% |
 
-**Reading.**
-- **Suppression is the larger error source at k ≥ 5 on every bench.** The selected ensemble has a correct model, but the aggregate answer is wrong. On HELM, the top-k accuracy advantage over coverage or diversity selection comes almost entirely from suppression. For example, at k = 8, greedy coverage has 2.0 pp less unavailability than top-k but 5.4 pp more suppression.
-- **On HELM, aggregation barely matters.** The best combination is top-k + subject-competence weighting, at +0.2 to +0.7 pp overall. O6 passes only at k = 2. At k ≥ 3, the aggregators recover 20–35% of suppressed answers on coverage-selected ensembles, but that does not lift them above top-k + plurality. Frequent MMLU models make similar mistakes, and the remaining minority-correct answers are hard to identify from calibration statistics alone.
-- **On LLMRouterBench, aggregation matters a lot.**
-  - Small pool: greedy coverage + subject (dataset) competence gives +2.4 / +2.5 pp overall at k = 5 / 8, and +5.3 / +9.1 pp worst-group (BCa CIs exclude 0).
-  - Flagship pool: pairwise-diverse + stacked logistic gives +6.9 / +11.1 pp overall at k = 5 / 8, and +5.2 / +7.0 pp worst-group (CIs exclude 0).
-  - Plurality is weak here for two reasons. Model quality is uneven across datasets, so competence weighting helps. And free-form answers rarely coincide, so ties are common.
-- **Bottom line:** a selector-plus-aggregator pipeline that weights by per-group competence or uses a stacked predictor beats top-k + plurality where model competence differs by domain (LRB). It does not on the homogeneous MMLU pool.
+1. **Suppression is large everywhere and grows with k.** It is a majority of ensemble error at k = 8 on all three benches, and on HELM already at k = 5. At k = 5 on both LRB pools it is about 47–48%, just below half.
+2. **On HELM, aggregation does not help.** The best named contrast is top-k + subject competence: +0.2 to +0.3 pp overall, with worst-group differences inside ±3 pp and CIs covering 0. Coverage-selected ensembles with any aggregator stay 0.5–1.4 pp below top-k + plurality overall.
+3. **On LRB, the gains mostly undo the damage plurality does.** Plurality over k frontier models is *worse than the best single model* on the flagship pool: 0.539 vs 0.590 at k = 8. Competence-aware aggregation recovers this and more:
+   - **Overall accuracy beats the best single model.**
+     - Small pool, greedy coverage + subject competence at k = 8: +4.0 pp [+3.3, +4.6].
+     - Flagship, pairwise-diverse + stacked logistic at k = 8: +6.0 pp [+5.2, +6.9].
+   - **Worst-group accuracy does not beat the best single model or pool routing.** Small pool: +0.0 to +2.3 pp, with CIs covering 0. Flagship: −1.8 to 0 pp. The reviewer was right: the worst-group "gains" over top-k + plurality are recovered plurality damage, not better protection of the worst group.
+4. **The HELM-vs-LRB difference is not one clean cause.**
+   - **Shared-dataset sensitivity.** Restricting both LRB pools to the 4 datasets they share (aime, gpqa, livecodebench, livemathbench), the gains over top-k + plurality **vanish in both pools**: −0.6 to −0.1 pp for the small pool and −3.2 to +0.2 pp for the flagship. Against the best single model, the small-pool gain stays about +2.4 pp and the flagship gain is +0.8 to +1.0 pp (competence weighting) or −2 pp (stacking). The large LRB gains therefore come from the datasets that are *not* shared:
+     - small pool: label, emotion and short-answer tasks, where model competence differs strongly by dataset;
+     - flagship: SimpleQA, HLE, MMLU-Pro and ARC-AGI.
+   - **Suppression types differ by answer format.**
+     - Multiple-choice (all of HELM; MC datasets in LRB): 74–95% of suppressed answers are *outvoted* by a shared wrong letter.
+     - Code: most suppression is a *lost tie* (62–100% at k = 3), because every program is a distinct string. At k = 8 a further 36–46% is *fragmented* correct support (small pool).
+     - Math: mostly lost ties at k = 3.
+     - Open text (flagship): mostly outvoted (80–90%).
+   - So "competence heterogeneity across groups" is a supported but not isolated explanation. The plausible mechanisms are:
+     - domain-dependent competence, which competence weighting exploits;
+     - answer fragmentation and ties on free-form tasks;
+     - shared wrong answers on multiple-choice tasks, which no weighting rule can recover once the wrong majority is well calibrated.
 
 ## HELM MMLU (79 models, 57 subjects)
 
-### Accuracy overall / worst-group / worst-5, and suppression recovery vs plurality (mean of 5 seeds)
+### Named contrasts vs top-k + plurality (fixed list; shared-question bootstrap, 95% percentile CI, pp)
 
+| k | contrast | acc | worst | Δ overall | Δ worst-group | Δ worst-5 | Δ overall vs best single | Δ worst vs best single | Δ worst vs pool routing |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | *reference: top-k + plurality* | 0.874 | 0.505 | | | | | | |
+| 2 | *best single* / *pool routing* | 0.874 / 0.879 | 0.505 / 0.506 | | | | | | |
+| 2 | greedy_coverage+subject_competence | 0.879 | 0.508 | +0.5 [+0.1, +0.9] | +0.3 [-6.7, +8.0] | +2.5 [-0.5, +5.3] | +0.5 [+0.1, +0.9] | +0.3 [-6.7, +8.0] | +0.2 [-5.4, +6.3] |
+| 2 | greedy_coverage+subject_exp_weighted | 0.879 | 0.508 | +0.5 [+0.1, +0.9] | +0.3 [-6.7, +8.0] | +2.5 [-0.5, +5.3] | +0.5 [+0.1, +0.9] | +0.3 [-6.7, +8.0] | +0.2 [-5.4, +6.3] |
+| 2 | greedy_coverage+group_routing | 0.879 | 0.508 | +0.5 [+0.1, +0.9] | +0.3 [-6.7, +8.0] | +2.5 [-0.5, +5.3] | +0.5 [+0.1, +0.9] | +0.3 [-6.7, +8.0] | +0.2 [-5.4, +6.3] |
+| 2 | pairwise_diverse+stacked_logistic | 0.874 | 0.505 | -0.0 [-0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-8.3, +7.5] |
+| 2 | topk_accuracy+subject_competence | 0.875 | 0.492 | +0.0 [-0.3, +0.3] | -1.3 [-3.0, +2.0] | -0.1 [-1.4, +1.4] | +0.1 [-0.2, +0.4] | -1.3 [-3.0, +2.0] | -1.4 [-8.7, +6.9] |
+| 2 | topk_accuracy+stacked_logistic | 0.874 | 0.505 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-8.3, +7.5] |
+| 3 | *reference: top-k + plurality* | 0.881 | 0.509 | | | | | | |
+| 3 | *best single* / *pool routing* | 0.874 / 0.879 | 0.505 / 0.506 | | | | | | |
+| 3 | greedy_coverage+subject_competence | 0.879 | 0.518 | -0.2 [-0.6, +0.2] | +0.9 [-5.5, +7.8] | +1.5 [-2.2, +3.8] | +0.5 [+0.1, +0.9] | +1.3 [-6.3, +8.0] | +1.2 [-5.6, +6.7] |
+| 3 | greedy_coverage+subject_exp_weighted | 0.879 | 0.528 | -0.2 [-0.6, +0.2] | +1.9 [-4.8, +8.2] | +1.9 [-1.8, +4.0] | +0.5 [+0.1, +0.9] | +2.3 [-5.0, +8.1] | +2.2 [-5.3, +7.6] |
+| 3 | greedy_coverage+group_routing | 0.879 | 0.508 | -0.2 [-0.7, +0.2] | -0.1 [-6.3, +7.2] | +1.2 [-2.4, +3.6] | +0.5 [+0.1, +0.9] | +0.3 [-7.3, +7.4] | +0.2 [-6.1, +6.0] |
+| 3 | pairwise_diverse+stacked_logistic | 0.874 | 0.505 | -0.7 [-1.0, -0.4] | -0.4 [-4.3, +4.7] | -1.4 [-3.6, +0.4] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-8.5, +7.5] |
+| 3 | topk_accuracy+subject_competence | 0.884 | 0.524 | +0.3 [+0.1, +0.4] | +1.5 [+0.0, +4.0] | +0.6 [-0.1, +1.7] | +1.0 [+0.6, +1.3] | +1.9 [-3.9, +5.9] | +1.8 [-7.9, +8.0] |
+| 3 | topk_accuracy+stacked_logistic | 0.883 | 0.524 | +0.2 [+0.0, +0.4] | +1.5 [-0.2, +4.0] | +0.5 [-0.5, +1.8] | +0.9 [+0.6, +1.2] | +1.9 [-4.0, +5.9] | +1.8 [-7.9, +8.1] |
+| 5 | *reference: top-k + plurality* | 0.884 | 0.550 | | | | | | |
+| 5 | *best single* / *pool routing* | 0.874 / 0.879 | 0.505 / 0.506 | | | | | | |
+| 5 | greedy_coverage+subject_competence | 0.879 | 0.521 | -0.5 [-0.9, -0.1] | -2.9 [-7.2, +5.5] | +0.4 [-3.0, +2.7] | +0.5 [+0.0, +0.9] | +1.6 [-5.5, +8.5] | +1.5 [-4.8, +7.6] |
+| 5 | greedy_coverage+subject_exp_weighted | 0.877 | 0.501 | -0.6 [-1.1, -0.2] | -4.9 [-8.9, +4.3] | -0.3 [-3.8, +2.2] | +0.3 [-0.2, +0.8] | -0.4 [-6.2, +6.0] | -0.5 [-7.1, +6.7] |
+| 5 | greedy_coverage+group_routing | 0.879 | 0.508 | -0.5 [-0.9, -0.0] | -4.2 [-8.2, +4.5] | -0.4 [-3.8, +2.0] | +0.5 [+0.1, +0.9] | +0.3 [-7.0, +7.8] | +0.2 [-5.5, +6.6] |
+| 5 | pairwise_diverse+stacked_logistic | 0.874 | 0.505 | -1.0 [-1.4, -0.5] | -4.5 [-7.9, +2.6] | -2.9 [-5.6, -0.7] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | -0.1 [-8.3, +8.4] |
+| 5 | topk_accuracy+subject_competence | 0.887 | 0.544 | +0.3 [+0.1, +0.4] | -0.6 [-3.8, +4.6] | +0.9 [-0.8, +3.0] | +1.2 [+0.8, +1.7] | +3.9 [-3.9, +9.4] | +3.8 [-4.6, +9.1] |
+| 5 | topk_accuracy+stacked_logistic | 0.885 | 0.545 | +0.1 [-0.1, +0.3] | -0.5 [-3.1, +4.2] | +0.1 [-1.6, +2.2] | +1.1 [+0.6, +1.6] | +4.0 [-3.5, +9.0] | +3.9 [-5.1, +9.3] |
+| 8 | *reference: top-k + plurality* | 0.887 | 0.551 | | | | | | |
+| 8 | *best single* / *pool routing* | 0.874 / 0.879 | 0.505 / 0.506 | | | | | | |
+| 8 | greedy_coverage+subject_competence | 0.878 | 0.540 | -0.8 [-1.3, -0.4] | -1.0 [-6.2, +4.9] | +0.4 [-2.9, +2.3] | +0.4 [-0.1, +0.9] | +3.5 [-3.8, +7.8] | +3.4 [-4.9, +8.4] |
+| 8 | greedy_coverage+subject_exp_weighted | 0.879 | 0.524 | -0.8 [-1.2, -0.3] | -2.6 [-6.5, +5.7] | +0.7 [-2.9, +2.6] | +0.5 [-0.0, +1.0] | +1.9 [-3.3, +7.7] | +1.8 [-5.1, +8.5] |
+| 8 | greedy_coverage+group_routing | 0.878 | 0.508 | -0.8 [-1.3, -0.4] | -4.2 [-9.9, +5.4] | +0.3 [-3.8, +2.6] | +0.4 [-0.0, +0.8] | +0.3 [-6.9, +7.5] | +0.2 [-5.9, +6.1] |
+| 8 | pairwise_diverse+stacked_logistic | 0.873 | 0.515 | -1.4 [-1.8, -0.9] | -3.5 [-10.1, +2.8] | -2.7 [-6.4, -0.5] | -0.1 [-0.5, +0.2] | +1.0 [-4.9, +3.4] | +0.9 [-9.3, +7.5] |
+| 8 | topk_accuracy+subject_competence | 0.889 | 0.525 | +0.2 [+0.0, +0.4] | -2.6 [-5.6, +1.7] | +0.4 [-1.5, +1.5] | +1.4 [+1.0, +1.9] | +1.9 [-5.3, +7.2] | +1.8 [-6.5, +8.1] |
+| 8 | topk_accuracy+stacked_logistic | 0.888 | 0.549 | +0.1 [-0.1, +0.4] | -0.2 [-3.8, +5.0] | +1.6 [-0.9, +2.8] | +1.4 [+0.9, +1.9] | +4.3 [-2.4, +9.0] | +4.3 [-4.1, +9.3] |
 
-**k = 2** (oracle coverage: topk_accuracy 0.897, greedy_coverage 0.920, pairwise_diverse 0.909, kpes2 0.905)
+### Suppression types under plurality (share of suppressed questions: outvoted / fragmented correct support / lost tie)
 
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
+| k | selector | overall | by format |
+|---|---|---|---|
+| 3 | topk_accuracy | 87 / 0 / 13 | multiple_choice: 87/0/13 (n=677) |
+| 3 | greedy_coverage | 65 / 0 / 35 | multiple_choice: 65/0/35 (n=950) |
+| 3 | pairwise_diverse | 78 / 0 / 22 | multiple_choice: 78/0/22 (n=2051) |
+| 3 | kpes2 | 63 / 0 / 37 | multiple_choice: 63/0/37 (n=1697) |
+| 8 | topk_accuracy | 84 / 0 / 16 | multiple_choice: 84/0/16 (n=1004) |
+| 8 | greedy_coverage | 93 / 0 / 7 | multiple_choice: 93/0/7 (n=1760) |
+| 8 | pairwise_diverse | 91 / 0 / 9 | multiple_choice: 91/0/9 (n=1975) |
+| 8 | kpes2 | 91 / 0 / 9 | multiple_choice: 91/0/9 (n=2386) |
+
+### Decomposition with plurality (pp): accuracy gap top-k − selector = Δ unavailable + Δ suppressed; suppression share of top-k error
+
+| k | top-k suppression share | greedy_coverage: gap / ΔU / ΔS | pairwise_diverse: gap / ΔU / ΔS | kpes2: gap / ΔU / ΔS |
 |---|---|---|---|---|
-| plurality | 0.874 / 0.505 / 0.620 | 0.874 / 0.505 / 0.620 | 0.874 / 0.505 / 0.620 | 0.870 / 0.484 / 0.589 |
-| acc_weighted | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
-| subject_competence | 0.875 / 0.492 / 0.620; rec 44% / brk 1.1% | 0.879 / 0.508 / 0.646; rec 41% / brk 1.6% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
-| discipline_competence | 0.873 / 0.505 / 0.615; rec 21% / brk 0.7% | 0.881 / 0.508 / 0.645; rec 36% / brk 1.1% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
-| dawid_skene | 0.875 / 0.527 / 0.628; rec 48% / brk 1.2% | 0.872 / 0.530 / 0.639; rec 43% / brk 2.5% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
-| dependence_adjusted | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
-| stacked_logistic | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
-| stacked_discipline | 0.873 / 0.505 / 0.615; rec 21% / brk 0.7% | 0.881 / 0.508 / 0.645; rec 36% / brk 1.1% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
+| 2 | 18.2% | +0.0 / -2.3 / +2.3 | +0.0 / -1.2 / +1.2 | +0.4 / -0.8 / +1.2 |
+| 3 | 40.6% | +0.9 / -1.0 / +1.9 | +9.2 / -0.6 / +9.8 | +8.2 / +0.9 / +7.3 |
+| 5 | 55.5% | +2.0 / -1.8 / +3.8 | +11.1 / -1.5 / +12.6 | +7.7 / -0.1 / +7.8 |
+| 8 | 63.2% | +3.4 / -2.0 / +5.4 | +4.8 / -2.2 / +6.9 | +8.4 / -1.4 / +9.8 |
 
-**k = 3** (oracle coverage: topk_accuracy 0.930, greedy_coverage 0.940, pairwise_diverse 0.935, kpes2 0.920)
+### O6 (coverage/diversity selector + aggregator; 18 candidates per k; passes listed)
 
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.881 / 0.509 / 0.634 | 0.872 / 0.537 / 0.630 | 0.789 / 0.424 / 0.508 | 0.800 / 0.415 / 0.508 |
-| acc_weighted | 0.881 / 0.509 / 0.634; rec 0% / brk 0.0% | 0.873 / 0.537 / 0.626; rec 5% / brk 0.3% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.820 / 0.452 / 0.544; rec 24% / brk 1.2% |
-| subject_competence | 0.884 / 0.524 / 0.640; rec 8% / brk 0.2% | 0.879 / 0.518 / 0.649; rec 34% / brk 1.9% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.830 / 0.437 / 0.538; rec 47% / brk 3.2% |
-| discipline_competence | 0.883 / 0.524 / 0.639; rec 5% / brk 0.1% | 0.881 / 0.518 / 0.643; rec 32% / brk 1.6% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.824 / 0.437 / 0.538; rec 40% / brk 3.0% |
-| dawid_skene | 0.882 / 0.514 / 0.637; rec 5% / brk 0.1% | 0.873 / 0.515 / 0.634; rec 22% / brk 1.7% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.821 / 0.439 / 0.530; rec 30% / brk 1.9% |
-| dependence_adjusted | 0.883 / 0.524 / 0.639; rec 8% / brk 0.2% | 0.875 / 0.522 / 0.621; rec 20% / brk 1.3% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.821 / 0.437 / 0.541; rec 31% / brk 2.1% |
-| stacked_logistic | 0.883 / 0.524 / 0.639; rec 8% / brk 0.2% | 0.875 / 0.522 / 0.621; rec 20% / brk 1.3% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.821 / 0.447 / 0.542; rec 27% / brk 1.6% |
-| stacked_discipline | 0.884 / 0.514 / 0.653; rec 27% / brk 1.2% | 0.880 / 0.518 / 0.643; rec 33% / brk 1.8% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.824 / 0.442 / 0.542; rec 40% / brk 2.9% |
-
-**k = 5** (oracle coverage: topk_accuracy 0.948, greedy_coverage 0.966, pairwise_diverse 0.963, kpes2 0.950)
-
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.884 / 0.550 / 0.650 | 0.864 / 0.517 / 0.624 | 0.773 / 0.373 / 0.458 | 0.807 / 0.390 / 0.510 |
-| acc_weighted | 0.885 / 0.552 / 0.650; rec 3% / brk 0.1% | 0.875 / 0.521 / 0.642; rec 23% / brk 1.4% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.820 / 0.458 / 0.541; rec 17% / brk 1.4% |
-| subject_competence | 0.887 / 0.544 / 0.658; rec 8% / brk 0.3% | 0.879 / 0.521 / 0.654; rec 32% / brk 2.1% | 0.872 / 0.505 / 0.618; rec 60% / brk 1.9% | 0.827 / 0.453 / 0.548; rec 29% / brk 2.5% |
-| discipline_competence | 0.885 / 0.552 / 0.661; rec 4% / brk 0.2% | 0.876 / 0.521 / 0.640; rec 29% / brk 2.1% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.450 / 0.555; rec 20% / brk 1.6% |
-| dawid_skene | 0.884 / 0.552 / 0.650; rec 3% / brk 0.2% | 0.874 / 0.508 / 0.635; rec 21% / brk 1.4% | 0.842 / 0.477 / 0.577; rec 42% / brk 1.3% | 0.818 / 0.440 / 0.529; rec 16% / brk 1.5% |
-| dependence_adjusted | 0.886 / 0.552 / 0.653; rec 6% / brk 0.2% | 0.875 / 0.522 / 0.621; rec 31% / brk 2.4% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.450 / 0.558; rec 27% / brk 2.8% |
-| stacked_logistic | 0.885 / 0.545 / 0.651; rec 10% / brk 0.6% | 0.873 / 0.501 / 0.623; rec 24% / brk 1.9% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.470 / 0.555; rec 22% / brk 2.0% |
-| stacked_discipline | 0.887 / 0.555 / 0.665; rec 13% / brk 0.6% | 0.878 / 0.518 / 0.643; rec 32% / brk 2.2% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.450 / 0.552; rec 23% / brk 2.2% |
-
-**k = 8** (oracle coverage: topk_accuracy 0.958, greedy_coverage 0.978, pairwise_diverse 0.980, kpes2 0.973)
-
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.887 / 0.551 / 0.645 | 0.853 / 0.497 / 0.600 | 0.839 / 0.471 / 0.576 | 0.803 / 0.419 / 0.494 |
-| acc_weighted | 0.887 / 0.551 / 0.648; rec 2% / brk 0.1% | 0.876 / 0.527 / 0.635; rec 29% / brk 1.5% | 0.869 / 0.527 / 0.628; rec 32% / brk 1.8% | 0.825 / 0.440 / 0.529; rec 20% / brk 1.5% |
-| subject_competence | 0.889 / 0.525 / 0.649; rec 7% / brk 0.3% | 0.878 / 0.540 / 0.650; rec 32% / brk 1.7% | 0.870 / 0.535 / 0.637; rec 35% / brk 2.1% | 0.832 / 0.448 / 0.540; rec 30% / brk 2.6% |
-| discipline_competence | 0.888 / 0.545 / 0.656; rec 5% / brk 0.2% | 0.877 / 0.520 / 0.642; rec 30% / brk 1.7% | 0.869 / 0.518 / 0.630; rec 34% / brk 2.2% | 0.828 / 0.460 / 0.540; rec 24% / brk 1.9% |
-| dawid_skene | 0.886 / 0.554 / 0.643; rec 6% / brk 0.5% | 0.869 / 0.524 / 0.624; rec 20% / brk 1.1% | 0.860 / 0.518 / 0.607; rec 23% / brk 1.4% | 0.815 / 0.450 / 0.521; rec 14% / brk 1.4% |
-| dependence_adjusted | 0.888 / 0.549 / 0.663; rec 11% / brk 0.7% | 0.880 / 0.536 / 0.645; rec 34% / brk 1.9% | 0.873 / 0.517 / 0.623; rec 37% / brk 2.1% | 0.830 / 0.468 / 0.551; rec 28% / brk 2.6% |
-| stacked_logistic | 0.888 / 0.549 / 0.661; rec 11% / brk 0.7% | 0.879 / 0.527 / 0.643; rec 33% / brk 1.8% | 0.873 / 0.515 / 0.618; rec 35% / brk 1.8% | 0.832 / 0.468 / 0.558; rec 27% / brk 2.2% |
-| stacked_discipline | 0.891 / 0.559 / 0.671; rec 15% / brk 0.7% | 0.882 / 0.530 / 0.651; rec 34% / brk 1.7% | 0.876 / 0.521 / 0.639; rec 38% / brk 1.9% | 0.832 / 0.462 / 0.550; rec 28% / brk 2.3% |
-
-### Decomposition with plurality: top-k minus selector (pp)
-
-| k | selector | acc gap (top-k − sel) | Δ unavailable (sel − top-k) | Δ suppressed (sel − top-k) | suppression share of sel error |
+| k | selector + aggregator | recovered | Δ worst-group | Δ overall | passes with CI |
 |---|---|---|---|---|---|
-| 2 | greedy_coverage | +0.0 | -2.3 | +2.3 | 37% |
-| 2 | pairwise_diverse | +0.0 | -1.2 | +1.2 | 28% |
-| 2 | kpes2 | +0.4 | -0.8 | +1.2 | 27% |
-| 3 | greedy_coverage | +0.9 | -1.0 | +1.9 | 53% |
-| 3 | pairwise_diverse | +9.2 | -0.6 | +9.8 | 69% |
-| 3 | kpes2 | +8.2 | +0.9 | +7.3 | 60% |
-| 5 | greedy_coverage | +2.0 | -1.8 | +3.8 | 75% |
-| 5 | pairwise_diverse | +11.1 | -1.5 | +12.6 | 84% |
-| 5 | kpes2 | +7.7 | -0.1 | +7.8 | 74% |
-| 8 | greedy_coverage | +3.4 | -2.0 | +5.4 | 85% |
-| 8 | pairwise_diverse | +4.8 | -2.2 | +6.9 | 87% |
-| 8 | kpes2 | +8.4 | -1.4 | +9.8 | 86% |
+| 2 | greedy_coverage + dawid_skene | 43% | +2.4 [-4.0, +4.8] | -0.2 [-0.6, +0.2] | no |
+| 2 | greedy_coverage + discipline_competence | 36% | +0.3 [-6.8, +8.2] | +0.7 [+0.3, +1.0] | no |
+| 2 | greedy_coverage + group_routing | 41% | +0.3 [-6.7, +8.0] | +0.5 [+0.1, +0.9] | no |
+| 2 | greedy_coverage + stacked_discipline | 36% | +0.3 [-6.8, +8.2] | +0.7 [+0.3, +1.0] | no |
+| 2 | greedy_coverage + subject_competence | 41% | +0.3 [-6.7, +8.0] | +0.5 [+0.1, +0.9] | no |
+| 2 | greedy_coverage + subject_exp_weighted | 41% | +0.3 [-6.7, +8.0] | +0.5 [+0.1, +0.9] | no |
+| 3 | greedy_coverage + dawid_skene | 22% | +0.6 [-4.0, +5.8] | -0.8 [-1.3, -0.4] | no |
+| 3 | greedy_coverage + dependence_adjusted | 20% | +1.3 [-4.0, +4.5] | -0.6 [-1.0, -0.3] | no |
+| 3 | greedy_coverage + discipline_competence | 32% | +0.9 [-5.7, +7.4] | -0.1 [-0.5, +0.3] | no |
+| 3 | greedy_coverage + stacked_discipline | 33% | +0.9 [-5.7, +7.4] | -0.1 [-0.6, +0.3] | no |
+| 3 | greedy_coverage + stacked_logistic | 20% | +1.3 [-4.0, +4.5] | -0.6 [-1.0, -0.3] | no |
+| 3 | greedy_coverage + subject_competence | 34% | +0.9 [-5.5, +7.8] | -0.2 [-0.6, +0.2] | no |
+| 3 | greedy_coverage + subject_exp_weighted | 30% | +1.9 [-4.8, +8.2] | -0.2 [-0.6, +0.2] | no |
+| 5 | none | | | | |
+| 8 | none | | | | |
 
-### O6 candidates that pass on point estimates (coverage/diversity selector + non-plurality aggregator)
+### Exploratory: best combination per k (selected on test)
 
-| k | selector | aggregator | recovered | worst-acc gap vs top-k+plurality (BCa) | overall gap | passes with CIs |
-|---|---|---|---|---|---|---|
-| 2 | greedy_coverage | dawid_skene | 43% | +2.4 [+0.1, +8.1] | -0.2 [-0.5, +0.1] | yes |
-| 2 | greedy_coverage | discipline_competence | 36% | +0.3 [-7.7, +6.3] | +0.7 [+0.4, +0.9] | no |
-| 2 | greedy_coverage | stacked_discipline | 36% | +0.3 [-7.7, +6.3] | +0.7 [+0.4, +0.9] | no |
-| 2 | greedy_coverage | subject_competence | 41% | +0.3 [-7.2, +6.3] | +0.5 [+0.2, +0.8] | no |
-| 3 | greedy_coverage | dawid_skene | 22% | +0.6 [-4.4, +5.9] | -0.8 [-1.2, -0.5] | no |
-| 3 | greedy_coverage | dependence_adjusted | 20% | +1.3 [-1.2, +7.1] | -0.6 [-0.9, -0.3] | no |
-| 3 | greedy_coverage | discipline_competence | 32% | +0.9 [-5.1, +7.3] | -0.1 [-0.4, +0.3] | no |
-| 3 | greedy_coverage | stacked_discipline | 33% | +0.9 [-5.1, +7.3] | -0.1 [-0.5, +0.2] | no |
-| 3 | greedy_coverage | stacked_logistic | 20% | +1.3 [-1.2, +7.1] | -0.6 [-0.9, -0.3] | no |
-| 3 | greedy_coverage | subject_competence | 34% | +0.9 [-6.1, +7.0] | -0.2 [-0.5, +0.2] | no |
-| 5 | — | none | | | | |
-| 8 | — | none | | | | |
-
-### Best overall combination vs top-k + plurality
-
-| k | best (selector, aggregator) | accuracy | overall gap | worst-group gap (BCa) |
+| k | best | acc | Δ overall | Δ worst |
 |---|---|---|---|---|
-| 2 | greedy_coverage + discipline_competence | 0.881 | +0.7 [+0.4, +0.9] | +0.3 [-7.7, +6.3] |
-| 3 | topk_accuracy + stacked_discipline | 0.884 | +0.3 [+0.0, +0.5] | +0.5 [-6.3, +5.2] |
-| 5 | topk_accuracy + stacked_discipline | 0.887 | +0.3 [+0.1, +0.5] | +0.5 [-4.1, +3.5] |
-| 8 | topk_accuracy + stacked_discipline | 0.891 | +0.4 [+0.2, +0.6] | +0.8 [-4.2, +4.7] |
+| 2 | greedy_coverage + discipline_competence | 0.881 | +0.7 [+0.3, +1.0] | +0.3 [-6.8, +8.2] |
+| 3 | topk_accuracy + stacked_discipline | 0.884 | +0.3 [-0.1, +0.6] | +0.5 [-4.7, +8.0] |
+| 5 | topk_accuracy + stacked_discipline | 0.887 | +0.3 [+0.1, +0.6] | +0.5 [-2.4, +7.2] |
+| 8 | topk_accuracy + stacked_discipline | 0.891 | +0.4 [+0.1, +0.7] | +0.8 [-3.1, +6.8] |
 
 ## LLMRouterBench small pool (20 open 7–9B models, 18 datasets)
 
-### Accuracy overall / worst-group / worst-5, and suppression recovery vs plurality (mean of 5 seeds)
+### Named contrasts vs top-k + plurality (fixed list; shared-question bootstrap, 95% percentile CI, pp)
 
+| k | contrast | acc | worst | Δ overall | Δ worst-group | Δ worst-5 | Δ overall vs best single | Δ worst vs best single | Δ worst vs pool routing |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | *reference: top-k + plurality* | 0.718 | 0.370 | | | | | | |
+| 2 | *best single* / *pool routing* | 0.714 / 0.740 | 0.370 / 0.364 | | | | | | |
+| 2 | greedy_coverage+subject_competence | 0.724 | 0.370 | +0.5 [+0.0, +1.0] | +0.0 [+0.0, +0.6] | +0.3 [-0.8, +1.5] | +1.0 [+0.5, +1.5] | +0.0 [+0.0, +1.8] | +0.6 [-2.8, +3.9] |
+| 2 | greedy_coverage+subject_exp_weighted | 0.723 | 0.360 | +0.5 [-0.0, +1.0] | -1.0 [-3.6, +1.7] | +0.1 [-1.1, +1.5] | +0.9 [+0.4, +1.4] | -1.0 [-3.6, +1.9] | -0.4 [-3.1, +2.2] |
+| 2 | greedy_coverage+group_routing | 0.723 | 0.360 | +0.5 [-0.0, +1.0] | -1.0 [-3.6, +1.7] | +0.1 [-1.1, +1.5] | +0.9 [+0.4, +1.4] | -1.0 [-3.6, +1.9] | -0.4 [-3.1, +2.2] |
+| 2 | pairwise_diverse+stacked_logistic | 0.714 | 0.370 | -0.4 [-0.5, -0.2] | +0.0 [-1.4, +0.0] | -0.4 [-1.3, -0.0] | +0.0 [+0.0, +0.1] | +0.0 [+0.0, +0.0] | +0.6 [-2.9, +3.8] |
+| 2 | topk_accuracy+subject_competence | 0.724 | 0.370 | +0.5 [+0.0, +1.0] | +0.0 [+0.0, +0.6] | +0.3 [-0.8, +1.5] | +1.0 [+0.5, +1.5] | +0.0 [+0.0, +1.8] | +0.6 [-2.8, +3.9] |
+| 2 | topk_accuracy+stacked_logistic | 0.718 | 0.370 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.4 [+0.3, +0.6] | +0.0 [+0.0, +1.4] | +0.6 [-2.8, +3.8] |
+| 3 | *reference: top-k + plurality* | 0.720 | 0.368 | | | | | | |
+| 3 | *best single* / *pool routing* | 0.714 / 0.740 | 0.370 / 0.364 | | | | | | |
+| 3 | greedy_coverage+subject_competence | 0.738 | 0.370 | +1.9 [+1.3, +2.5] | +0.1 [-1.3, +8.4] | +9.3 [+5.9, +11.1] | +2.5 [+1.8, +3.1] | +0.0 [+0.0, +2.0] | +0.6 [-3.1, +3.9] |
+| 3 | greedy_coverage+subject_exp_weighted | 0.739 | 0.381 | +2.0 [+1.4, +2.6] | +1.3 [+0.1, +9.4] | +9.6 [+6.4, +11.6] | +2.5 [+1.9, +3.3] | +1.2 [-1.7, +4.2] | +1.7 [-1.4, +4.6] |
+| 3 | greedy_coverage+group_routing | 0.739 | 0.360 | +1.9 [+1.3, +2.5] | -0.9 [-2.2, +7.4] | +9.1 [+5.8, +11.0] | +2.5 [+1.8, +3.2] | -1.0 [-3.4, +2.0] | -0.4 [-3.0, +2.3] |
+| 3 | pairwise_diverse+stacked_logistic | 0.716 | 0.370 | -0.3 [-0.9, +0.2] | +0.1 [-1.5, +8.2] | +5.7 [+2.7, +7.2] | +0.2 [+0.1, +0.4] | +0.0 [+0.0, +0.2] | +0.6 [-3.4, +3.8] |
+| 3 | topk_accuracy+subject_competence | 0.733 | 0.370 | +1.4 [+0.9, +1.9] | +0.1 [-1.3, +8.2] | +6.7 [+4.0, +8.2] | +1.9 [+1.5, +2.5] | +0.0 [+0.0, +1.5] | +0.6 [-3.1, +3.9] |
+| 3 | topk_accuracy+stacked_logistic | 0.720 | 0.368 | +0.1 [-0.0, +0.2] | +0.0 [+0.0, +0.0] | -0.0 [-0.4, +0.0] | +0.6 [+0.1, +1.2] | -0.1 [-8.2, +1.5] | +0.4 [-8.0, +2.0] |
+| 5 | *reference: top-k + plurality* | 0.722 | 0.317 | | | | | | |
+| 5 | *best single* / *pool routing* | 0.714 / 0.740 | 0.370 / 0.364 | | | | | | |
+| 5 | greedy_coverage+subject_competence | 0.746 | 0.370 | +2.4 [+1.8, +3.0] | +5.3 [+0.8, +15.3] | +12.4 [+8.8, +14.1] | +3.2 [+2.6, +3.8] | +0.0 [+0.0, +1.7] | +0.6 [-2.8, +4.4] |
+| 5 | greedy_coverage+subject_exp_weighted | 0.747 | 0.393 | +2.5 [+1.9, +3.0] | +7.6 [+3.4, +17.1] | +12.7 [+9.4, +14.5] | +3.3 [+2.6, +4.0] | +2.3 [-0.7, +5.7] | +2.9 [-0.3, +6.0] |
+| 5 | greedy_coverage+group_routing | 0.738 | 0.360 | +1.6 [+0.9, +2.2] | +4.2 [+0.4, +13.9] | +10.9 [+7.5, +12.7] | +2.4 [+1.8, +3.0] | -1.0 [-3.4, +1.9] | -0.4 [-2.9, +2.3] |
+| 5 | pairwise_diverse+stacked_logistic | 0.716 | 0.370 | -0.6 [-1.3, +0.0] | +5.3 [+0.6, +15.1] | +7.8 [+4.5, +9.2] | +0.2 [+0.1, +0.3] | +0.0 [+0.0, +0.0] | +0.6 [-3.1, +4.1] |
+| 5 | topk_accuracy+subject_competence | 0.743 | 0.370 | +2.1 [+1.6, +2.6] | +5.3 [+0.8, +14.2] | +9.1 [+6.7, +10.9] | +2.9 [+2.3, +3.5] | +0.0 [-2.4, +1.3] | +0.6 [-3.5, +4.3] |
+| 5 | topk_accuracy+stacked_logistic | 0.726 | 0.367 | +0.4 [+0.0, +0.8] | +5.0 [+1.0, +10.1] | +3.2 [+1.8, +4.6] | +1.3 [+0.7, +1.9] | -0.3 [-8.5, +1.9] | +0.3 [-8.0, +2.5] |
+| 8 | *reference: top-k + plurality* | 0.728 | 0.279 | | | | | | |
+| 8 | *best single* / *pool routing* | 0.714 / 0.740 | 0.370 / 0.364 | | | | | | |
+| 8 | greedy_coverage+subject_competence | 0.754 | 0.370 | +2.5 [+2.0, +3.1] | +9.1 [+3.8, +18.4] | +12.8 [+9.7, +14.5] | +4.0 [+3.3, +4.6] | +0.0 [-0.8, +1.4] | +0.6 [-3.0, +3.9] |
+| 8 | greedy_coverage+subject_exp_weighted | 0.747 | 0.390 | +1.9 [+1.4, +2.4] | +11.1 [+5.9, +19.4] | +10.6 [+8.0, +12.7] | +3.4 [+2.7, +4.0] | +2.0 [-2.0, +4.8] | +2.6 [-1.4, +5.0] |
+| 8 | greedy_coverage+group_routing | 0.738 | 0.358 | +1.0 [+0.3, +1.7] | +7.9 [+2.9, +17.5] | +11.5 [+8.1, +13.5] | +2.4 [+1.7, +3.1] | -1.2 [-3.4, +1.5] | -0.6 [-2.7, +1.7] |
+| 8 | pairwise_diverse+stacked_logistic | 0.723 | 0.381 | -0.6 [-1.2, +0.1] | +10.3 [+4.9, +19.3] | +9.4 [+6.0, +10.8] | +0.9 [+0.6, +1.2] | +1.2 [-0.4, +2.9] | +1.7 [-2.0, +4.9] |
+| 8 | topk_accuracy+subject_competence | 0.747 | 0.370 | +1.9 [+1.4, +2.4] | +9.1 [+3.6, +17.7] | +10.5 [+7.8, +12.6] | +3.3 [+2.6, +4.0] | +0.0 [-2.7, +1.1] | +0.6 [-3.7, +3.7] |
+| 8 | topk_accuracy+stacked_logistic | 0.728 | 0.351 | -0.1 [-0.5, +0.4] | +7.2 [+1.8, +11.1] | +2.1 [+0.3, +3.8] | +1.4 [+0.8, +2.0] | -1.9 [-11.6, +0.8] | -1.3 [-11.7, +1.4] |
 
-**k = 2** (oracle coverage: topk_accuracy 0.789, greedy_coverage 0.789, pairwise_diverse 0.767, kpes2 0.759)
+### Suppression types under plurality (share of suppressed questions: outvoted / fragmented correct support / lost tie)
 
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
+| k | selector | overall | by format |
+|---|---|---|---|
+| 3 | topk_accuracy | 60 / 0 / 40 | code: 63/0/37 (n=412); label: 51/0/49 (n=586); math: 40/0/60 (n=62); multiple_choice: 75/0/25 (n=378) |
+| 3 | greedy_coverage | 51 / 0 / 49 | code: 38/0/62 (n=341); label: 44/0/56 (n=630); math: 29/0/71 (n=75); multiple_choice: 74/0/26 (n=446) |
+| 3 | pairwise_diverse | 50 / 0 / 50 | code: 11/0/89 (n=289); label: 50/0/50 (n=523); math: 24/0/76 (n=72); multiple_choice: 76/0/24 (n=527) |
+| 3 | kpes2 | 49 / 0 / 51 | code: 19/0/81 (n=365); label: 52/0/48 (n=548); math: 21/0/79 (n=126); multiple_choice: 74/0/26 (n=519) |
+| 8 | topk_accuracy | 68 / 13 / 19 | code: 42/36/22 (n=721); label: 78/2/20 (n=810); math: 60/15/26 (n=129); multiple_choice: 90/0/10 (n=557) |
+| 8 | greedy_coverage | 64 / 16 / 20 | code: 35/43/22 (n=739); label: 70/4/25 (n=867); math: 57/20/23 (n=132); multiple_choice: 89/0/11 (n=637) |
+| 8 | pairwise_diverse | 67 / 13 / 19 | code: 35/46/19 (n=585); label: 75/3/22 (n=937); math: 53/15/32 (n=145); multiple_choice: 88/0/12 (n=673) |
+| 8 | kpes2 | 63 / 15 / 22 | code: 30/45/25 (n=708); label: 69/5/26 (n=997); math: 47/15/37 (n=177); multiple_choice: 91/0/9 (n=755) |
+
+### Decomposition with plurality (pp): accuracy gap top-k − selector = Δ unavailable + Δ suppressed; suppression share of top-k error
+
+| k | top-k suppression share | greedy_coverage: gap / ΔU / ΔS | pairwise_diverse: gap / ΔU / ΔS | kpes2: gap / ΔU / ΔS |
 |---|---|---|---|---|
-| plurality | 0.718 / 0.370 / 0.521 | 0.718 / 0.370 / 0.521 | 0.715 / 0.370 / 0.517 | 0.683 / 0.358 / 0.454 |
-| acc_weighted | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.715 / 0.370 / 0.517; rec 0% / brk 0.0% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
-| subject_competence | 0.724 / 0.370 / 0.524; rec 41% / brk 3.3% | 0.724 / 0.370 / 0.524; rec 41% / brk 3.3% | 0.714 / 0.370 / 0.513; rec 4% / brk 0.5% | 0.700 / 0.358 / 0.508; rec 39% / brk 1.8% |
-| discipline_competence | 0.717 / 0.370 / 0.521; rec 11% / brk 1.3% | 0.717 / 0.370 / 0.521; rec 11% / brk 1.3% | 0.715 / 0.370 / 0.517; rec 0% / brk 0.0% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
-| dawid_skene | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.715 / 0.370 / 0.517; rec 0% / brk 0.0% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
-| dependence_adjusted | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.715 / 0.370 / 0.517; rec 0% / brk 0.0% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
-| stacked_logistic | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.714 / 0.370 / 0.517; rec 0% / brk 0.1% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
-| stacked_discipline | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.714 / 0.370 / 0.517; rec 0% / brk 0.1% | 0.691 / 0.390 / 0.476; rec 27% / brk 1.8% |
+| 2 | 25.1% | +0.0 / +0.0 / +0.0 | +0.4 / +2.2 / -1.8 | +3.5 / +3.0 / +0.6 |
+| 3 | 36.5% | -0.3 / -0.7 / +0.4 | +2.2 / +2.4 / -0.2 | +3.4 / +2.5 / +0.9 |
+| 5 | 47.7% | +0.6 / -0.9 / +1.5 | +3.0 / +3.2 / -0.2 | +2.9 / +1.0 / +1.9 |
+| 8 | 58.2% | +0.7 / -0.4 / +1.1 | +2.9 / +2.1 / +0.9 | +3.7 / +0.7 / +3.0 |
 
-**k = 3** (oracle coverage: topk_accuracy 0.822, greedy_coverage 0.829, pairwise_diverse 0.799, kpes2 0.797)
+### O6 (coverage/diversity selector + aggregator; 18 candidates per k; passes listed)
 
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.720 / 0.368 / 0.461 | 0.723 / 0.380 / 0.527 | 0.698 / 0.353 / 0.507 | 0.686 / 0.381 / 0.464 |
-| acc_weighted | 0.720 / 0.368 / 0.461; rec 0% / brk 0.0% | 0.723 / 0.380 / 0.527; rec 0% / brk 0.0% | 0.717 / 0.370 / 0.519; rec 31% / brk 1.8% | 0.689 / 0.371 / 0.458; rec 19% / brk 2.6% |
-| subject_competence | 0.733 / 0.370 / 0.529; rec 28% / brk 2.1% | 0.738 / 0.370 / 0.554; rec 43% / brk 4.1% | 0.723 / 0.370 / 0.530; rec 45% / brk 2.9% | 0.709 / 0.364 / 0.515; rec 40% / brk 3.3% |
-| discipline_competence | 0.731 / 0.370 / 0.530; rec 24% / brk 1.8% | 0.719 / 0.370 / 0.523; rec 9% / brk 1.9% | 0.717 / 0.370 / 0.519; rec 31% / brk 1.8% | 0.690 / 0.364 / 0.466; rec 22% / brk 3.1% |
-| dawid_skene | 0.720 / 0.368 / 0.461; rec 0% / brk 0.0% | 0.723 / 0.380 / 0.527; rec 0% / brk 0.0% | 0.717 / 0.370 / 0.519; rec 31% / brk 1.8% | 0.689 / 0.381 / 0.462; rec 9% / brk 1.0% |
-| dependence_adjusted | 0.720 / 0.368 / 0.461; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 14% / brk 2.7% | 0.717 / 0.370 / 0.519; rec 31% / brk 1.8% | 0.687 / 0.364 / 0.454; rec 21% / brk 3.2% |
-| stacked_logistic | 0.720 / 0.368 / 0.461; rec 1% / brk 0.1% | 0.723 / 0.378 / 0.524; rec 3% / brk 0.5% | 0.716 / 0.370 / 0.517; rec 31% / brk 1.9% | 0.689 / 0.371 / 0.458; rec 19% / brk 2.6% |
-| stacked_discipline | 0.720 / 0.365 / 0.463; rec 6% / brk 0.8% | 0.719 / 0.380 / 0.527; rec 6% / brk 1.4% | 0.721 / 0.370 / 0.525; rec 47% / brk 3.4% | 0.696 / 0.384 / 0.486; rec 24% / brk 2.5% |
-
-**k = 5** (oracle coverage: topk_accuracy 0.855, greedy_coverage 0.864, pairwise_diverse 0.823, kpes2 0.845)
-
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.723 / 0.317 / 0.440 | 0.717 / 0.335 / 0.461 | 0.692 / 0.344 / 0.461 | 0.693 / 0.330 / 0.451 |
-| acc_weighted | 0.724 / 0.335 / 0.449; rec 3% / brk 0.2% | 0.718 / 0.333 / 0.459; rec 6% / brk 1.1% | 0.717 / 0.370 / 0.517; rec 33% / brk 2.7% | 0.698 / 0.332 / 0.453; rec 8% / brk 1.3% |
-| subject_competence | 0.743 / 0.370 / 0.531; rec 27% / brk 2.1% | 0.746 / 0.370 / 0.563; rec 34% / brk 2.9% | 0.721 / 0.370 / 0.524; rec 36% / brk 2.7% | 0.718 / 0.361 / 0.522; rec 32% / brk 3.4% |
-| discipline_competence | 0.733 / 0.370 / 0.516; rec 23% / brk 2.7% | 0.728 / 0.370 / 0.530; rec 24% / brk 3.5% | 0.716 / 0.370 / 0.518; rec 33% / brk 2.8% | 0.705 / 0.365 / 0.495; rec 26% / brk 4.2% |
-| dawid_skene | 0.724 / 0.336 / 0.449; rec 3% / brk 0.3% | 0.717 / 0.339 / 0.462; rec 3% / brk 0.6% | 0.714 / 0.371 / 0.509; rec 30% / brk 2.5% | 0.695 / 0.326 / 0.448; rec 4% / brk 0.7% |
-| dependence_adjusted | 0.724 / 0.363 / 0.484; rec 17% / brk 2.9% | 0.722 / 0.368 / 0.510; rec 22% / brk 4.0% | 0.717 / 0.370 / 0.518; rec 33% / brk 2.7% | 0.689 / 0.319 / 0.444; rec 19% / brk 4.9% |
-| stacked_logistic | 0.727 / 0.367 / 0.471; rec 14% / brk 1.9% | 0.717 / 0.332 / 0.459; rec 11% / brk 2.3% | 0.716 / 0.370 / 0.517; rec 33% / brk 2.9% | 0.704 / 0.366 / 0.476; rec 19% / brk 2.7% |
-| stacked_discipline | 0.730 / 0.371 / 0.493; rec 24% / brk 3.3% | 0.724 / 0.381 / 0.504; rec 18% / brk 2.8% | 0.719 / 0.370 / 0.523; rec 37% / brk 3.1% | 0.709 / 0.409 / 0.519; rec 27% / brk 3.7% |
-
-**k = 8** (oracle coverage: topk_accuracy 0.886, greedy_coverage 0.890, pairwise_diverse 0.866, kpes2 0.879)
-
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.729 / 0.279 / 0.434 | 0.721 / 0.299 / 0.440 | 0.700 / 0.333 / 0.426 | 0.692 / 0.318 / 0.422 |
-| acc_weighted | 0.730 / 0.302 / 0.441; rec 3% / brk 0.5% | 0.725 / 0.322 / 0.448; rec 7% / brk 1.0% | 0.716 / 0.366 / 0.468; rec 17% / brk 1.7% | 0.699 / 0.283 / 0.426; rec 10% / brk 1.5% |
-| subject_competence | 0.748 / 0.370 / 0.550; rec 27% / brk 3.2% | 0.754 / 0.370 / 0.562; rec 30% / brk 2.6% | 0.726 / 0.370 / 0.526; rec 32% / brk 4.0% | 0.731 / 0.363 / 0.545; rec 35% / brk 3.8% |
-| discipline_competence | 0.741 / 0.370 / 0.523; rec 21% / brk 2.8% | 0.735 / 0.370 / 0.517; rec 23% / brk 3.4% | 0.726 / 0.370 / 0.527; rec 32% / brk 3.9% | 0.716 / 0.363 / 0.511; rec 31% / brk 5.0% |
-| dawid_skene | 0.730 / 0.302 / 0.439; rec 2% / brk 0.4% | 0.723 / 0.323 / 0.446; rec 4% / brk 0.7% | 0.705 / 0.336 / 0.428; rec 7% / brk 0.9% | 0.696 / 0.339 / 0.435; rec 5% / brk 0.6% |
-| dependence_adjusted | 0.724 / 0.368 / 0.470; rec 15% / brk 3.8% | 0.725 / 0.364 / 0.471; rec 15% / brk 3.1% | 0.719 / 0.370 / 0.522; rec 33% / brk 5.1% | 0.694 / 0.260 / 0.417; rec 21% / brk 5.5% |
-| stacked_logistic | 0.728 / 0.351 / 0.455; rec 14% / brk 3.2% | 0.725 / 0.357 / 0.470; rec 17% / brk 3.5% | 0.722 / 0.381 / 0.527; rec 34% / brk 4.8% | 0.711 / 0.350 / 0.479; rec 26% / brk 4.1% |
-| stacked_discipline | 0.732 / 0.381 / 0.501; rec 27% / brk 5.4% | 0.725 / 0.374 / 0.482; rec 20% / brk 4.2% | 0.724 / 0.381 / 0.519; rec 33% / brk 4.4% | 0.717 / 0.409 / 0.520; rec 31% / brk 4.7% |
-
-### Decomposition with plurality: top-k minus selector (pp)
-
-| k | selector | acc gap (top-k − sel) | Δ unavailable (sel − top-k) | Δ suppressed (sel − top-k) | suppression share of sel error |
+| k | selector + aggregator | recovered | Δ worst-group | Δ overall | passes with CI |
 |---|---|---|---|---|---|
-| 2 | greedy_coverage | +0.0 | +0.0 | +0.0 | 25% |
-| 2 | pairwise_diverse | +0.3 | +2.2 | -1.8 | 18% |
-| 2 | kpes2 | +3.5 | +3.0 | +0.6 | 24% |
-| 3 | greedy_coverage | -0.3 | -0.7 | +0.4 | 38% |
-| 3 | pairwise_diverse | +2.2 | +2.4 | -0.2 | 33% |
-| 3 | kpes2 | +3.4 | +2.5 | +0.9 | 35% |
-| 5 | greedy_coverage | +0.6 | -0.9 | +1.5 | 52% |
-| 5 | pairwise_diverse | +3.0 | +3.2 | -0.2 | 42% |
-| 5 | kpes2 | +2.9 | +1.0 | +1.9 | 49% |
-| 8 | greedy_coverage | +0.8 | -0.4 | +1.1 | 61% |
-| 8 | pairwise_diverse | +2.9 | +2.1 | +0.8 | 55% |
-| 8 | kpes2 | +3.7 | +0.7 | +2.9 | 61% |
+| 2 | none | | | | |
+| 3 | greedy_coverage + dependence_adjusted | 14% | +0.1 [-1.3, +8.2] | -0.1 [-0.7, +0.4] | no |
+| 3 | greedy_coverage + subject_competence | 43% | +0.1 [-1.3, +8.4] | +1.9 [+1.3, +2.5] | no |
+| 3 | greedy_coverage + subject_exp_weighted | 35% | +1.3 [+0.1, +9.4] | +2.0 [+1.4, +2.6] | yes |
+| 3 | pairwise_diverse + acc_weighted | 31% | +0.1 [-1.5, +8.2] | -0.3 [-0.9, +0.3] | no |
+| 3 | pairwise_diverse + dawid_skene | 31% | +0.1 [-1.5, +8.2] | -0.3 [-0.9, +0.3] | no |
+| 3 | pairwise_diverse + dependence_adjusted | 31% | +0.1 [-1.5, +8.2] | -0.3 [-0.9, +0.3] | no |
+| 3 | pairwise_diverse + discipline_competence | 31% | +0.1 [-1.5, +8.2] | -0.3 [-0.9, +0.3] | no |
+| 3 | pairwise_diverse + group_routing | 45% | +0.1 [-1.5, +8.2] | +0.3 [-0.3, +0.8] | no |
+| 3 | pairwise_diverse + stacked_discipline | 46% | +0.1 [-1.6, +8.1] | +0.1 [-0.5, +0.7] | no |
+| 3 | pairwise_diverse + stacked_logistic | 31% | +0.1 [-1.5, +8.2] | -0.3 [-0.9, +0.2] | no |
+| 3 | pairwise_diverse + subject_competence | 45% | +0.1 [-1.5, +8.2] | +0.3 [-0.3, +0.8] | no |
+| 5 | greedy_coverage + dependence_adjusted | 22% | +5.1 [+0.7, +13.9] | -0.0 [-0.6, +0.5] | yes |
+| 5 | greedy_coverage + discipline_competence | 24% | +5.3 [+0.8, +15.1] | +0.6 [+0.0, +1.2] | yes |
+| 5 | greedy_coverage + group_routing | 42% | +4.2 [+0.4, +13.9] | +1.6 [+0.9, +2.2] | yes |
+| 5 | greedy_coverage + stacked_discipline | 20% | +6.4 [+1.7, +13.5] | +0.1 [-0.4, +0.6] | yes |
+| 5 | greedy_coverage + stacked_logistic | 11% | +1.5 [-1.3, +7.1] | -0.6 [-1.0, -0.1] | no |
+| 5 | greedy_coverage + subject_competence | 34% | +5.3 [+0.8, +15.3] | +2.4 [+1.8, +3.0] | yes |
+| 5 | greedy_coverage + subject_exp_weighted | 29% | +7.6 [+3.4, +17.1] | +2.5 [+1.9, +3.0] | yes |
+| 5 | pairwise_diverse + acc_weighted | 33% | +5.3 [+0.6, +15.1] | -0.6 [-1.2, +0.1] | no |
+| 5 | pairwise_diverse + dawid_skene | 30% | +5.4 [+0.8, +15.1] | -0.9 [-1.5, -0.2] | no |
+| 5 | pairwise_diverse + dependence_adjusted | 33% | +5.3 [+0.6, +15.1] | -0.6 [-1.2, +0.1] | no |
+| 5 | pairwise_diverse + discipline_competence | 33% | +5.3 [+0.6, +15.1] | -0.6 [-1.3, +0.1] | no |
+| 5 | pairwise_diverse + group_routing | 38% | +5.3 [+0.6, +15.1] | +0.0 [-0.6, +0.7] | yes |
+| 5 | pairwise_diverse + stacked_discipline | 37% | +5.3 [+0.6, +15.1] | -0.4 [-1.0, +0.2] | no |
+| 5 | pairwise_diverse + stacked_logistic | 33% | +5.3 [+0.6, +15.1] | -0.6 [-1.3, +0.0] | no |
+| 5 | pairwise_diverse + subject_competence | 36% | +5.3 [+0.6, +14.9] | -0.2 [-0.8, +0.5] | yes |
+| 5 | pairwise_diverse + subject_exp_weighted | 31% | +2.7 [-2.0, +12.0] | -0.5 [-1.1, +0.2] | no |
+| 8 | greedy_coverage + dependence_adjusted | 15% | +8.5 [+3.0, +13.6] | -0.4 [-0.9, +0.1] | yes |
+| 8 | greedy_coverage + discipline_competence | 23% | +9.1 [+3.9, +17.5] | +0.7 [+0.2, +1.2] | yes |
+| 8 | greedy_coverage + group_routing | 38% | +7.9 [+2.9, +17.5] | +1.0 [+0.3, +1.7] | yes |
+| 8 | greedy_coverage + stacked_discipline | 20% | +9.5 [+4.2, +14.6] | -0.4 [-0.9, +0.2] | yes |
+| 8 | greedy_coverage + stacked_logistic | 17% | +7.8 [+2.8, +13.6] | -0.4 [-0.9, +0.1] | yes |
+| 8 | greedy_coverage + subject_competence | 30% | +9.1 [+3.8, +18.4] | +2.5 [+2.0, +3.1] | yes |
+| 8 | greedy_coverage + subject_exp_weighted | 22% | +11.1 [+5.9, +19.4] | +1.9 [+1.4, +2.4] | yes |
+| 8 | pairwise_diverse + dependence_adjusted | 33% | +9.1 [+3.9, +18.6] | -1.0 [-1.6, -0.3] | no |
+| 8 | pairwise_diverse + discipline_competence | 32% | +9.1 [+3.9, +18.6] | -0.3 [-1.0, +0.4] | yes |
+| 8 | pairwise_diverse + group_routing | 37% | +9.1 [+3.9, +18.5] | -0.3 [-0.9, +0.4] | yes |
+| 8 | pairwise_diverse + stacked_discipline | 33% | +10.3 [+5.0, +18.7] | -0.5 [-1.1, +0.2] | no |
+| 8 | pairwise_diverse + stacked_logistic | 34% | +10.3 [+4.9, +19.3] | -0.6 [-1.2, +0.1] | no |
+| 8 | pairwise_diverse + subject_competence | 33% | +9.1 [+3.9, +18.3] | -0.3 [-0.9, +0.4] | yes |
+| 8 | pairwise_diverse + subject_exp_weighted | 21% | +10.5 [+5.1, +18.4] | -0.7 [-1.3, -0.1] | no |
 
-### O6 candidates that pass on point estimates (coverage/diversity selector + non-plurality aggregator)
+### Exploratory: best combination per k (selected on test)
 
-| k | selector | aggregator | recovered | worst-acc gap vs top-k+plurality (BCa) | overall gap | passes with CIs |
-|---|---|---|---|---|---|---|
-| 2 | — | none | | | | |
-| 3 | greedy_coverage | dependence_adjusted | 14% | +0.1 [-2.0, +1.2] | -0.1 [-0.5, +0.3] | no |
-| 3 | greedy_coverage | subject_competence | 43% | +0.1 [-2.0, +1.2] | +1.9 [+1.4, +2.3] | no |
-| 3 | pairwise_diverse | acc_weighted | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
-| 3 | pairwise_diverse | dawid_skene | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
-| 3 | pairwise_diverse | dependence_adjusted | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
-| 3 | pairwise_diverse | discipline_competence | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
-| 3 | pairwise_diverse | stacked_discipline | 47% | +0.1 [-4.4, +1.3] | +0.1 [-0.3, +0.6] | no |
-| 3 | pairwise_diverse | stacked_logistic | 31% | +0.1 [-2.0, +1.2] | -0.4 [-0.8, +0.0] | no |
-| 3 | pairwise_diverse | subject_competence | 45% | +0.1 [-2.0, +1.2] | +0.3 [-0.1, +0.7] | no |
-| 5 | greedy_coverage | dependence_adjusted | 22% | +5.1 [+0.0, +8.8] | -0.1 [-0.5, +0.3] | yes |
-| 5 | greedy_coverage | discipline_competence | 24% | +5.3 [-0.2, +8.7] | +0.6 [+0.1, +1.0] | no |
-| 5 | greedy_coverage | stacked_discipline | 18% | +6.4 [+1.5, +10.7] | +0.1 [-0.3, +0.5] | yes |
-| 5 | greedy_coverage | stacked_logistic | 11% | +1.5 [-2.4, +4.2] | -0.6 [-1.0, -0.2] | no |
-| 5 | greedy_coverage | subject_competence | 34% | +5.3 [+0.3, +8.7] | +2.4 [+1.9, +2.8] | yes |
-| 5 | pairwise_diverse | acc_weighted | 33% | +5.3 [-0.1, +9.0] | -0.6 [-1.1, -0.1] | no |
-| 5 | pairwise_diverse | dawid_skene | 30% | +5.4 [-0.4, +9.0] | -0.9 [-1.4, -0.4] | no |
-| 5 | pairwise_diverse | dependence_adjusted | 33% | +5.3 [-0.1, +9.0] | -0.6 [-1.1, -0.1] | no |
-| 5 | pairwise_diverse | discipline_competence | 33% | +5.3 [-0.1, +9.0] | -0.6 [-1.1, -0.2] | no |
-| 5 | pairwise_diverse | stacked_discipline | 37% | +5.3 [-0.1, +9.0] | -0.4 [-0.9, +0.0] | no |
-| 5 | pairwise_diverse | stacked_logistic | 33% | +5.3 [-0.1, +9.0] | -0.7 [-1.2, -0.2] | no |
-| 5 | pairwise_diverse | subject_competence | 36% | +5.3 [-0.1, +9.0] | -0.2 [-0.6, +0.2] | no |
-| 8 | greedy_coverage | dependence_adjusted | 15% | +8.5 [+4.7, +13.6] | -0.4 [-0.8, -0.0] | yes |
-| 8 | greedy_coverage | discipline_competence | 23% | +9.1 [+3.3, +13.7] | +0.7 [+0.2, +1.1] | yes |
-| 8 | greedy_coverage | stacked_discipline | 20% | +9.5 [+5.7, +15.2] | -0.4 [-0.8, +0.0] | yes |
-| 8 | greedy_coverage | stacked_logistic | 17% | +7.8 [+3.3, +12.4] | -0.4 [-0.8, -0.0] | yes |
-| 8 | greedy_coverage | subject_competence | 30% | +9.1 [+2.1, +13.6] | +2.5 [+2.1, +2.9] | yes |
-| 8 | pairwise_diverse | dependence_adjusted | 33% | +9.1 [+2.1, +13.6] | -1.0 [-1.5, -0.5] | no |
-| 8 | pairwise_diverse | discipline_competence | 32% | +9.1 [+2.1, +13.6] | -0.3 [-0.8, +0.2] | yes |
-| 8 | pairwise_diverse | stacked_discipline | 33% | +10.3 [+4.9, +14.8] | -0.5 [-1.0, +0.0] | yes |
-| 8 | pairwise_diverse | stacked_logistic | 34% | +10.3 [+3.8, +15.0] | -0.6 [-1.1, -0.1] | no |
-| 8 | pairwise_diverse | subject_competence | 32% | +9.1 [+2.1, +13.7] | -0.3 [-0.8, +0.2] | yes |
-
-### Best overall combination vs top-k + plurality
-
-| k | best (selector, aggregator) | accuracy | overall gap | worst-group gap (BCa) |
+| k | best | acc | Δ overall | Δ worst |
 |---|---|---|---|---|
-| 2 | topk_accuracy + subject_competence | 0.724 | +0.5 [+0.1, +0.9] | +0.0 [+0.0, +0.4] |
-| 3 | greedy_coverage + subject_competence | 0.738 | +1.9 [+1.4, +2.3] | +0.1 [-2.0, +1.2] |
-| 5 | greedy_coverage + subject_competence | 0.746 | +2.4 [+1.9, +2.8] | +5.3 [+0.3, +8.7] |
-| 8 | greedy_coverage + subject_competence | 0.754 | +2.5 [+2.1, +2.9] | +9.1 [+2.1, +13.6] |
+| 2 | greedy_coverage + subject_competence | 0.724 | +0.5 [+0.0, +1.0] | +0.0 [+0.0, +0.6] |
+| 3 | greedy_coverage + subject_exp_weighted | 0.739 | +2.0 [+1.4, +2.6] | +1.3 [+0.1, +9.4] |
+| 5 | greedy_coverage + subject_exp_weighted | 0.747 | +2.5 [+1.9, +3.0] | +7.6 [+3.4, +17.1] |
+| 8 | greedy_coverage + subject_competence | 0.754 | +2.5 [+2.0, +3.1] | +9.1 [+3.8, +18.4] |
 
 ## LLMRouterBench flagship pool (12 frontier models, 8 datasets)
 
-### Accuracy overall / worst-group / worst-5, and suppression recovery vs plurality (mean of 5 seeds)
+### Named contrasts vs top-k + plurality (fixed list; shared-question bootstrap, 95% percentile CI, pp)
 
+| k | contrast | acc | worst | Δ overall | Δ worst-group | Δ worst-5 | Δ overall vs best single | Δ worst vs best single | Δ worst vs pool routing |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | *reference: top-k + plurality* | 0.590 | 0.268 | | | | | | |
+| 2 | *best single* / *pool routing* | 0.590 / 0.614 | 0.268 / 0.268 | | | | | | |
+| 2 | greedy_coverage+subject_competence | 0.616 | 0.268 | +2.6 [+1.7, +3.5] | +0.0 [+0.0, +0.0] | +1.5 [+1.0, +2.2] | +2.6 [+1.7, +3.6] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 2 | greedy_coverage+subject_exp_weighted | 0.616 | 0.268 | +2.6 [+1.7, +3.5] | +0.0 [+0.0, +0.0] | +1.5 [+1.0, +2.2] | +2.6 [+1.7, +3.6] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 2 | greedy_coverage+group_routing | 0.616 | 0.268 | +2.6 [+1.7, +3.5] | +0.0 [+0.0, +0.0] | +1.5 [+1.0, +2.2] | +2.6 [+1.7, +3.6] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 2 | pairwise_diverse+stacked_logistic | 0.590 | 0.268 | +0.0 [-0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.2 [+0.0, +0.7] | +0.1 [+0.0, +0.1] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 2 | topk_accuracy+subject_competence | 0.616 | 0.268 | +2.5 [+1.7, +3.4] | +0.0 [+0.0, +0.0] | +1.1 [+0.4, +1.8] | +2.6 [+1.8, +3.4] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 2 | topk_accuracy+stacked_logistic | 0.600 | 0.219 | +0.9 [-0.2, +2.0] | -4.8 [-7.7, -2.2] | -7.5 [-9.9, -4.4] | +1.0 [-0.1, +2.1] | -4.8 [-7.7, -2.2] | -4.8 [-7.7, -2.2] |
+| 3 | *reference: top-k + plurality* | 0.606 | 0.242 | | | | | | |
+| 3 | *best single* / *pool routing* | 0.590 / 0.614 | 0.268 / 0.268 | | | | | | |
+| 3 | greedy_coverage+subject_competence | 0.614 | 0.268 | +0.8 [+0.2, +1.4] | +2.5 [+1.4, +3.8] | +0.6 [-0.2, +1.4] | +2.4 [+1.6, +3.2] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 3 | greedy_coverage+subject_exp_weighted | 0.608 | 0.242 | +0.2 [+0.0, +0.3] | +0.0 [+0.0, +0.0] | -0.1 [-0.7, +0.5] | +1.8 [+1.0, +2.4] | -2.5 [-3.8, -1.4] | -2.5 [-3.8, -1.4] |
+| 3 | greedy_coverage+group_routing | 0.614 | 0.268 | +0.8 [+0.1, +1.4] | +2.5 [+1.4, +3.8] | +0.4 [-0.6, +1.1] | +2.4 [+1.6, +3.1] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 3 | pairwise_diverse+stacked_logistic | 0.637 | 0.251 | +3.1 [+2.3, +3.8] | +0.9 [-0.5, +2.3] | -2.5 [-4.6, -0.1] | +4.7 [+3.9, +5.4] | -1.6 [-2.6, -0.7] | -1.6 [-2.6, -0.7] |
+| 3 | topk_accuracy+subject_competence | 0.614 | 0.268 | +0.8 [+0.2, +1.4] | +2.5 [+1.4, +3.8] | +0.6 [-0.2, +1.4] | +2.4 [+1.6, +3.2] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 3 | topk_accuracy+stacked_logistic | 0.602 | 0.231 | -0.4 [-0.7, -0.1] | -1.1 [-2.3, -0.0] | -2.9 [-4.1, -1.4] | +1.2 [+0.5, +1.9] | -3.7 [-5.3, -2.1] | -3.7 [-5.3, -2.1] |
+| 5 | *reference: top-k + plurality* | 0.567 | 0.205 | | | | | | |
+| 5 | *best single* / *pool routing* | 0.590 / 0.614 | 0.268 / 0.268 | | | | | | |
+| 5 | greedy_coverage+subject_competence | 0.613 | 0.268 | +4.7 [+4.0, +5.4] | +6.3 [+4.6, +8.0] | +3.3 [+2.4, +4.2] | +2.3 [+1.5, +3.2] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 5 | greedy_coverage+subject_exp_weighted | 0.586 | 0.227 | +1.9 [+1.5, +2.3] | +2.2 [+1.2, +3.3] | +1.6 [+0.9, +2.4] | -0.4 [-1.2, +0.4] | -4.0 [-5.6, -2.7] | -4.0 [-5.6, -2.7] |
+| 5 | greedy_coverage+group_routing | 0.614 | 0.268 | +4.7 [+3.9, +5.5] | +6.3 [+4.6, +8.0] | +3.1 [+1.4, +4.1] | +2.4 [+1.5, +3.1] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 5 | pairwise_diverse+stacked_logistic | 0.635 | 0.257 | +6.8 [+6.0, +7.7] | +5.2 [+3.3, +7.2] | +0.4 [-2.3, +2.4] | +4.5 [+3.8, +5.3] | -1.1 [-2.6, +0.5] | -1.1 [-2.6, +0.5] |
+| 5 | topk_accuracy+subject_competence | 0.613 | 0.268 | +4.7 [+4.0, +5.4] | +6.3 [+4.6, +8.0] | +3.6 [+2.7, +4.4] | +2.3 [+1.5, +3.2] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 5 | topk_accuracy+stacked_logistic | 0.606 | 0.227 | +3.9 [+3.2, +4.7] | +2.2 [+0.3, +4.3] | -2.5 [-4.6, +0.1] | +1.6 [+0.9, +2.4] | -4.0 [-6.1, -1.9] | -4.0 [-6.1, -1.9] |
+| 8 | *reference: top-k + plurality* | 0.539 | 0.175 | | | | | | |
+| 8 | *best single* / *pool routing* | 0.590 / 0.614 | 0.268 / 0.268 | | | | | | |
+| 8 | greedy_coverage+subject_competence | 0.613 | 0.268 | +7.4 [+6.5, +8.2] | +9.2 [+7.3, +11.2] | +6.0 [+4.3, +7.4] | +2.3 [+1.4, +3.1] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 8 | greedy_coverage+subject_exp_weighted | 0.570 | 0.212 | +3.1 [+2.6, +3.6] | +3.7 [+2.6, +5.0] | +3.4 [+1.8, +4.8] | -2.0 [-2.8, -1.2] | -5.5 [-7.2, -3.8] | -5.5 [-7.2, -3.8] |
+| 8 | greedy_coverage+group_routing | 0.614 | 0.268 | +7.5 [+6.6, +8.3] | +9.2 [+7.3, +11.2] | +5.9 [+4.2, +7.2] | +2.4 [+1.6, +3.1] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 8 | pairwise_diverse+stacked_logistic | 0.650 | 0.250 | +11.2 [+10.2, +12.1] | +7.5 [+5.1, +9.5] | +3.7 [+0.8, +6.1] | +6.0 [+5.2, +6.9] | -1.8 [-3.2, -0.2] | -1.8 [-3.2, -0.2] |
+| 8 | topk_accuracy+subject_competence | 0.612 | 0.268 | +7.4 [+6.5, +8.1] | +9.2 [+7.3, +11.2] | +6.0 [+4.9, +7.0] | +2.2 [+1.3, +3.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] |
+| 8 | topk_accuracy+stacked_logistic | 0.638 | 0.245 | +10.0 [+9.0, +11.0] | +6.9 [+4.3, +9.2] | +1.2 [-1.2, +3.8] | +4.9 [+4.0, +5.7] | -2.3 [-4.5, -0.4] | -2.3 [-4.5, -0.4] |
 
-**k = 2** (oracle coverage: topk_accuracy 0.693, greedy_coverage 0.690, pairwise_diverse 0.690, kpes2 0.693)
+### Suppression types under plurality (share of suppressed questions: outvoted / fragmented correct support / lost tie)
 
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
+| k | selector | overall | by format |
+|---|---|---|---|
+| 3 | topk_accuracy | 78 / 0 / 22 | code: 0/0/100 (n=43); math: 20/0/80 (n=5); multiple_choice: 78/0/22 (n=148); open_text: 80/0/20 (n=1399) |
+| 3 | greedy_coverage | 78 / 0 / 22 | code: 0/0/100 (n=43); math: 20/0/80 (n=5); multiple_choice: 78/0/22 (n=148); open_text: 80/0/20 (n=1399) |
+| 3 | pairwise_diverse | 87 / 0 / 13 | code: 0/0/100 (n=29); math: 100/0/0 (n=3); multiple_choice: 83/0/17 (n=144); open_text: 89/0/11 (n=1708) |
+| 3 | kpes2 | 80 / 0 / 20 | code: 0/0/100 (n=52); math: 25/0/75 (n=4); multiple_choice: 88/0/12 (n=139); open_text: 82/0/18 (n=1446) |
+| 8 | topk_accuracy | 86 / 3 / 11 | code: 0/0/100 (n=64); math: 75/0/25 (n=8); multiple_choice: 91/0/9 (n=215); open_text: 88/3/9 (n=2554) |
+| 8 | greedy_coverage | 87 / 3 / 11 | code: 0/0/100 (n=65); math: 88/0/12 (n=8); multiple_choice: 93/0/7 (n=224); open_text: 88/3/9 (n=2571) |
+| 8 | pairwise_diverse | 88 / 3 / 9 | code: 0/0/100 (n=64); math: 73/27/0 (n=11); multiple_choice: 95/0/5 (n=222); open_text: 90/3/7 (n=2747) |
+| 8 | kpes2 | 87 / 2 / 10 | code: 0/0/100 (n=64); math: 88/12/0 (n=8); multiple_choice: 90/0/10 (n=223); open_text: 89/3/8 (n=2685) |
+
+### Decomposition with plurality (pp): accuracy gap top-k − selector = Δ unavailable + Δ suppressed; suppression share of top-k error
+
+| k | top-k suppression share | greedy_coverage: gap / ΔU / ΔS | pairwise_diverse: gap / ΔU / ΔS | kpes2: gap / ΔU / ΔS |
 |---|---|---|---|---|
-| plurality | 0.591 / 0.269 / 0.580 | 0.591 / 0.269 / 0.581 | 0.591 / 0.269 / 0.581 | 0.591 / 0.269 / 0.580 |
-| acc_weighted | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% |
-| subject_competence | 0.616 / 0.269 / 0.591; rec 67% / brk 7.3% | 0.616 / 0.269 / 0.595; rec 84% / brk 9.8% | 0.616 / 0.269 / 0.595; rec 84% / brk 9.8% | 0.616 / 0.269 / 0.591; rec 67% / brk 7.3% |
-| discipline_competence | 0.604 / 0.222 / 0.576; rec 97% / brk 14.5% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.604 / 0.222 / 0.576; rec 97% / brk 14.5% |
-| dawid_skene | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% |
-| dependence_adjusted | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% |
-| stacked_logistic | 0.601 / 0.222 / 0.508; rec 100% / brk 15.7% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.601 / 0.222 / 0.508; rec 100% / brk 15.7% |
-| stacked_discipline | 0.604 / 0.222 / 0.576; rec 100% / brk 15.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.604 / 0.222 / 0.576; rec 100% / brk 15.0% |
+| 2 | 25.1% | -0.0 / +0.3 / -0.3 | -0.0 / +0.3 / -0.3 | +0.0 / +0.0 / +0.0 |
+| 3 | 35.7% | +0.0 / +0.0 / +0.0 | +6.8 / +4.2 / +2.6 | +4.0 / +3.6 / +0.4 |
+| 5 | 47.1% | -0.1 / +0.0 / -0.1 | +3.0 / +0.7 / +2.3 | +3.5 / +3.1 / +0.4 |
+| 8 | 54.4% | +0.0 / -0.2 / +0.2 | +1.8 / -0.0 / +1.8 | +1.5 / +0.3 / +1.2 |
 
-**k = 3** (oracle coverage: topk_accuracy 0.747, greedy_coverage 0.747, pairwise_diverse 0.704, kpes2 0.711)
+### O6 (coverage/diversity selector + aggregator; 18 candidates per k; passes listed)
 
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.606 / 0.243 / 0.586 | 0.606 / 0.243 / 0.586 | 0.539 / 0.218 / 0.538 | 0.566 / 0.250 / 0.566 |
-| acc_weighted | 0.606 / 0.243 / 0.586; rec 0% / brk 0.0% | 0.606 / 0.243 / 0.586; rec 0% / brk 0.0% | 0.539 / 0.218 / 0.538; rec 0% / brk 0.0% | 0.566 / 0.250 / 0.566; rec 0% / brk 0.0% |
-| subject_competence | 0.614 / 0.269 / 0.592; rec 29% / brk 5.6% | 0.614 / 0.269 / 0.592; rec 29% / brk 5.6% | 0.615 / 0.269 / 0.595; rec 54% / brk 2.6% | 0.616 / 0.269 / 0.596; rec 43% / brk 2.2% |
-| discipline_competence | 0.602 / 0.212 / 0.578; rec 13% / brk 3.8% | 0.602 / 0.212 / 0.578; rec 13% / brk 3.8% | 0.591 / 0.269 / 0.581; rec 39% / brk 2.3% | 0.604 / 0.222 / 0.576; rec 55% / brk 7.2% |
-| dawid_skene | 0.606 / 0.243 / 0.586; rec 0% / brk 0.0% | 0.606 / 0.243 / 0.586; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 39% / brk 2.3% | 0.566 / 0.250 / 0.566; rec 0% / brk 0.0% |
-| dependence_adjusted | 0.591 / 0.269 / 0.580; rec 21% / brk 7.4% | 0.591 / 0.269 / 0.580; rec 21% / brk 7.4% | 0.591 / 0.269 / 0.581; rec 39% / brk 2.3% | 0.591 / 0.269 / 0.580; rec 31% / brk 3.6% |
-| stacked_logistic | 0.602 / 0.231 / 0.545; rec 9% / brk 2.8% | 0.602 / 0.231 / 0.545; rec 9% / brk 2.8% | 0.637 / 0.252 / 0.562; rec 83% / brk 7.5% | 0.625 / 0.241 / 0.517; rec 88% / brk 12.0% |
-| stacked_discipline | 0.602 / 0.212 / 0.579; rec 15% / brk 4.3% | 0.602 / 0.212 / 0.579; rec 15% / brk 4.3% | 0.638 / 0.252 / 0.569; rec 84% / brk 7.5% | 0.629 / 0.241 / 0.588; rec 88% / brk 11.4% |
-
-**k = 5** (oracle coverage: topk_accuracy 0.771, greedy_coverage 0.770, pairwise_diverse 0.763, kpes2 0.740)
-
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.567 / 0.206 / 0.561 | 0.568 / 0.204 / 0.558 | 0.537 / 0.195 / 0.544 | 0.532 / 0.235 / 0.543 |
-| acc_weighted | 0.580 / 0.208 / 0.568; rec 8% / brk 0.7% | 0.581 / 0.206 / 0.567; rec 8% / brk 0.7% | 0.596 / 0.211 / 0.575; rec 28% / brk 1.0% | 0.562 / 0.245 / 0.558; rec 16% / brk 0.7% |
-| subject_competence | 0.614 / 0.269 / 0.595; rec 37% / brk 5.2% | 0.614 / 0.269 / 0.592; rec 37% / brk 5.2% | 0.615 / 0.269 / 0.592; rec 43% / brk 3.7% | 0.615 / 0.269 / 0.592; rec 47% / brk 2.9% |
-| discipline_competence | 0.602 / 0.212 / 0.577; rec 28% / brk 4.1% | 0.602 / 0.212 / 0.577; rec 28% / brk 4.1% | 0.602 / 0.212 / 0.579; rec 37% / brk 3.6% | 0.604 / 0.222 / 0.575; rec 53% / brk 7.3% |
-| dawid_skene | 0.568 / 0.207 / 0.561; rec 1% / brk 0.1% | 0.573 / 0.205 / 0.563; rec 3% / brk 0.2% | 0.598 / 0.201 / 0.576; rec 30% / brk 1.1% | 0.561 / 0.237 / 0.559; rec 15% / brk 0.5% |
-| dependence_adjusted | 0.596 / 0.259 / 0.582; rec 29% / brk 5.4% | 0.600 / 0.253 / 0.584; rec 28% / brk 4.3% | 0.606 / 0.243 / 0.586; rec 35% / brk 1.7% | 0.591 / 0.269 / 0.580; rec 39% / brk 4.1% |
-| stacked_logistic | 0.607 / 0.229 / 0.535; rec 36% / brk 6.0% | 0.607 / 0.234 / 0.550; rec 35% / brk 5.5% | 0.636 / 0.258 / 0.565; rec 57% / brk 5.8% | 0.623 / 0.244 / 0.516; rec 73% / brk 11.5% |
-| stacked_discipline | 0.608 / 0.218 / 0.581; rec 36% / brk 5.7% | 0.607 / 0.221 / 0.584; rec 35% / brk 5.8% | 0.637 / 0.239 / 0.606; rec 58% / brk 6.0% | 0.627 / 0.246 / 0.585; rec 73% / brk 10.7% |
-
-**k = 8** (oracle coverage: topk_accuracy 0.789, greedy_coverage 0.792, pairwise_diverse 0.790, kpes2 0.787)
-
-| aggregator | topk_accuracy | greedy_coverage | pairwise_diverse | kpes2 |
-|---|---|---|---|---|
-| plurality | 0.540 / 0.180 / 0.534 | 0.540 / 0.181 / 0.535 | 0.522 / 0.161 / 0.512 | 0.524 / 0.179 / 0.526 |
-| acc_weighted | 0.550 / 0.188 / 0.543; rec 6% / brk 0.7% | 0.550 / 0.188 / 0.541; rec 6% / brk 0.8% | 0.546 / 0.183 / 0.545; rec 11% / brk 0.8% | 0.542 / 0.194 / 0.536; rec 8% / brk 0.9% |
-| subject_competence | 0.613 / 0.269 / 0.591; rec 41% / brk 5.3% | 0.613 / 0.269 / 0.591; rec 40% / brk 5.3% | 0.614 / 0.269 / 0.587; rec 43% / brk 4.3% | 0.613 / 0.269 / 0.591; rec 43% / brk 4.7% |
-| discipline_competence | 0.602 / 0.212 / 0.572; rec 33% / brk 3.8% | 0.602 / 0.212 / 0.577; rec 33% / brk 3.8% | 0.602 / 0.212 / 0.577; rec 36% / brk 3.2% | 0.602 / 0.214 / 0.579; rec 38% / brk 4.2% |
-| dawid_skene | 0.549 / 0.176 / 0.539; rec 5% / brk 0.7% | 0.549 / 0.180 / 0.541; rec 5% / brk 0.8% | 0.557 / 0.160 / 0.536; rec 15% / brk 1.1% | 0.543 / 0.180 / 0.536; rec 9% / brk 0.8% |
-| dependence_adjusted | 0.606 / 0.243 / 0.586; rec 32% / brk 2.5% | 0.606 / 0.242 / 0.586; rec 32% / brk 2.6% | 0.605 / 0.237 / 0.585; rec 36% / brk 2.3% | 0.604 / 0.244 / 0.583; rec 35% / brk 2.6% |
-| stacked_logistic | 0.639 / 0.246 / 0.543; rec 55% / brk 7.1% | 0.640 / 0.256 / 0.552; rec 55% / brk 7.0% | 0.651 / 0.250 / 0.568; rec 60% / brk 6.0% | 0.633 / 0.247 / 0.535; rec 56% / brk 7.3% |
-| stacked_discipline | 0.616 / 0.216 / 0.587; rec 43% / brk 5.5% | 0.618 / 0.225 / 0.586; rec 42% / brk 5.4% | 0.646 / 0.231 / 0.609; rec 57% / brk 5.5% | 0.629 / 0.237 / 0.591; rec 51% / brk 5.7% |
-
-### Decomposition with plurality: top-k minus selector (pp)
-
-| k | selector | acc gap (top-k − sel) | Δ unavailable (sel − top-k) | Δ suppressed (sel − top-k) | suppression share of sel error |
+| k | selector + aggregator | recovered | Δ worst-group | Δ overall | passes with CI |
 |---|---|---|---|---|---|
-| 2 | greedy_coverage | -0.0 | +0.3 | -0.3 | 24% |
-| 2 | pairwise_diverse | -0.0 | +0.3 | -0.3 | 24% |
-| 2 | kpes2 | +0.0 | +0.0 | +0.0 | 25% |
-| 3 | greedy_coverage | +0.0 | +0.0 | +0.0 | 36% |
-| 3 | pairwise_diverse | +6.8 | +4.2 | +2.6 | 36% |
-| 3 | kpes2 | +4.0 | +3.6 | +0.4 | 33% |
-| 5 | greedy_coverage | -0.1 | +0.0 | -0.1 | 47% |
-| 5 | pairwise_diverse | +3.0 | +0.7 | +2.3 | 49% |
-| 5 | kpes2 | +3.5 | +3.1 | +0.4 | 44% |
-| 8 | greedy_coverage | +0.0 | -0.2 | +0.2 | 55% |
-| 8 | pairwise_diverse | +1.8 | -0.0 | +1.8 | 56% |
-| 8 | kpes2 | +1.6 | +0.3 | +1.3 | 55% |
+| 2 | none | | | | |
+| 3 | greedy_coverage + group_routing | 32% | +2.5 [+1.4, +3.8] | +0.8 [+0.1, +1.4] | yes |
+| 3 | greedy_coverage + subject_competence | 29% | +2.5 [+1.4, +3.8] | +0.8 [+0.2, +1.4] | yes |
+| 3 | pairwise_diverse + group_routing | 57% | +2.5 [+1.4, +3.8] | +1.0 [+0.2, +1.7] | yes |
+| 3 | pairwise_diverse + stacked_discipline | 84% | +0.9 [-0.5, +2.3] | +3.2 [+2.5, +4.0] | no |
+| 3 | pairwise_diverse + stacked_logistic | 83% | +0.9 [-0.5, +2.3] | +3.1 [+2.3, +3.8] | no |
+| 3 | pairwise_diverse + subject_competence | 54% | +2.5 [+1.4, +3.8] | +0.9 [+0.1, +1.6] | yes |
+| 3 | pairwise_diverse + subject_exp_weighted | 54% | +2.5 [+1.4, +3.8] | +0.9 [+0.1, +1.6] | yes |
+| 5 | greedy_coverage + dependence_adjusted | 28% | +4.7 [+3.2, +6.2] | +3.3 [+2.7, +4.0] | yes |
+| 5 | greedy_coverage + discipline_competence | 28% | +0.5 [-1.5, +2.5] | +3.4 [+2.7, +4.1] | no |
+| 5 | greedy_coverage + group_routing | 40% | +6.3 [+4.6, +8.0] | +4.7 [+3.9, +5.5] | yes |
+| 5 | greedy_coverage + stacked_discipline | 34% | +1.3 [-0.5, +3.2] | +4.0 [+3.2, +4.7] | no |
+| 5 | greedy_coverage + stacked_logistic | 35% | +2.7 [+0.9, +4.8] | +4.0 [+3.3, +4.7] | yes |
+| 5 | greedy_coverage + subject_competence | 37% | +6.3 [+4.6, +8.0] | +4.7 [+4.0, +5.4] | yes |
+| 5 | greedy_coverage + subject_exp_weighted | 10% | +2.2 [+1.2, +3.3] | +1.9 [+1.5, +2.3] | yes |
+| 5 | pairwise_diverse + acc_weighted | 28% | +0.4 [-1.0, +1.8] | +2.8 [+2.2, +3.5] | no |
+| 5 | pairwise_diverse + dependence_adjusted | 35% | +3.7 [+2.3, +5.2] | +3.9 [+3.3, +4.6] | yes |
+| 5 | pairwise_diverse + discipline_competence | 37% | +0.5 [-1.5, +2.5] | +3.4 [+2.7, +4.1] | no |
+| 5 | pairwise_diverse + group_routing | 45% | +6.3 [+4.6, +8.0] | +4.7 [+3.9, +5.5] | yes |
+| 5 | pairwise_diverse + stacked_discipline | 57% | +3.4 [+1.5, +5.4] | +7.0 [+6.1, +7.7] | yes |
+| 5 | pairwise_diverse + stacked_logistic | 57% | +5.2 [+3.3, +7.2] | +6.8 [+6.0, +7.7] | yes |
+| 5 | pairwise_diverse + subject_competence | 43% | +6.3 [+4.6, +8.0] | +4.8 [+4.0, +5.5] | yes |
+| 5 | pairwise_diverse + subject_exp_weighted | 32% | +2.7 [+1.2, +4.2] | +3.7 [+3.1, +4.3] | yes |
+| 8 | greedy_coverage + dependence_adjusted | 32% | +6.5 [+4.9, +8.3] | +6.7 [+6.0, +7.4] | yes |
+| 8 | greedy_coverage + discipline_competence | 33% | +3.4 [+1.3, +5.5] | +6.2 [+5.5, +7.0] | yes |
+| 8 | greedy_coverage + group_routing | 43% | +9.2 [+7.3, +11.2] | +7.5 [+6.6, +8.3] | yes |
+| 8 | greedy_coverage + stacked_discipline | 41% | +4.8 [+2.8, +6.8] | +7.7 [+6.8, +8.5] | yes |
+| 8 | greedy_coverage + stacked_logistic | 55% | +8.1 [+5.8, +10.3] | +10.1 [+9.2, +11.1] | yes |
+| 8 | greedy_coverage + subject_competence | 40% | +9.2 [+7.3, +11.2] | +7.4 [+6.5, +8.2] | yes |
+| 8 | greedy_coverage + subject_exp_weighted | 15% | +3.7 [+2.6, +5.0] | +3.1 [+2.6, +3.6] | yes |
+| 8 | pairwise_diverse + acc_weighted | 11% | +0.5 [-0.7, +1.8] | +0.6 [+0.1, +1.1] | no |
+| 8 | pairwise_diverse + dependence_adjusted | 36% | +6.1 [+4.5, +7.8] | +6.6 [+5.9, +7.3] | yes |
+| 8 | pairwise_diverse + discipline_competence | 36% | +3.4 [+1.3, +5.5] | +6.2 [+5.5, +7.0] | yes |
+| 8 | pairwise_diverse + group_routing | 46% | +9.2 [+7.3, +11.2] | +7.5 [+6.6, +8.3] | yes |
+| 8 | pairwise_diverse + stacked_discipline | 57% | +5.6 [+3.6, +7.6] | +10.8 [+9.8, +11.7] | yes |
+| 8 | pairwise_diverse + stacked_logistic | 60% | +7.5 [+5.1, +9.5] | +11.2 [+10.2, +12.1] | yes |
+| 8 | pairwise_diverse + subject_competence | 43% | +9.2 [+7.3, +11.2] | +7.5 [+6.6, +8.3] | yes |
+| 8 | pairwise_diverse + subject_exp_weighted | 19% | +2.5 [+1.1, +3.8] | +2.8 [+2.1, +3.4] | yes |
 
-### O6 candidates that pass on point estimates (coverage/diversity selector + non-plurality aggregator)
+### Exploratory: best combination per k (selected on test)
 
-| k | selector | aggregator | recovered | worst-acc gap vs top-k+plurality (BCa) | overall gap | passes with CIs |
-|---|---|---|---|---|---|---|
-| 2 | — | none | | | | |
-| 3 | greedy_coverage | subject_competence | 29% | +2.5 [+1.7, +3.5] | +0.8 [+0.3, +1.3] | yes |
-| 3 | pairwise_diverse | stacked_discipline | 84% | +0.9 [-0.2, +1.8] | +3.2 [+2.6, +3.8] | no |
-| 3 | pairwise_diverse | stacked_logistic | 83% | +0.9 [-0.2, +1.8] | +3.1 [+2.5, +3.6] | no |
-| 3 | pairwise_diverse | subject_competence | 54% | +2.5 [+1.7, +3.5] | +0.9 [+0.3, +1.5] | yes |
-| 5 | greedy_coverage | dependence_adjusted | 28% | +4.6 [+3.6, +6.1] | +3.3 [+2.8, +3.8] | yes |
-| 5 | greedy_coverage | discipline_competence | 28% | +0.5 [-1.1, +2.1] | +3.4 [+2.9, +3.9] | no |
-| 5 | greedy_coverage | stacked_discipline | 35% | +1.4 [-0.1, +3.1] | +4.0 [+3.4, +4.6] | no |
-| 5 | greedy_coverage | stacked_logistic | 35% | +2.7 [+1.1, +4.1] | +4.0 [+3.4, +4.6] | yes |
-| 5 | greedy_coverage | subject_competence | 37% | +6.2 [+4.9, +7.8] | +4.6 [+4.0, +5.2] | yes |
-| 5 | pairwise_diverse | acc_weighted | 28% | +0.4 [-0.7, +1.5] | +2.8 [+2.4, +3.3] | no |
-| 5 | pairwise_diverse | dependence_adjusted | 35% | +3.7 [+2.5, +4.9] | +3.9 [+3.4, +4.3] | yes |
-| 5 | pairwise_diverse | discipline_competence | 37% | +0.5 [-1.1, +2.1] | +3.4 [+2.9, +3.9] | no |
-| 5 | pairwise_diverse | stacked_discipline | 58% | +3.3 [+1.7, +4.9] | +6.9 [+6.3, +7.5] | yes |
-| 5 | pairwise_diverse | stacked_logistic | 57% | +5.2 [+3.5, +6.9] | +6.9 [+6.2, +7.5] | yes |
-| 5 | pairwise_diverse | subject_competence | 43% | +6.2 [+4.9, +7.8] | +4.7 [+4.1, +5.3] | yes |
-| 8 | greedy_coverage | dependence_adjusted | 32% | +6.2 [+4.9, +7.6] | +6.6 [+6.1, +7.1] | yes |
-| 8 | greedy_coverage | discipline_competence | 33% | +3.2 [+1.6, +4.8] | +6.2 [+5.6, +6.8] | yes |
-| 8 | greedy_coverage | stacked_discipline | 42% | +4.5 [+2.9, +6.1] | +7.8 [+7.1, +8.4] | yes |
-| 8 | greedy_coverage | stacked_logistic | 55% | +7.7 [+5.9, +9.5] | +10.0 [+9.2, +10.7] | yes |
-| 8 | greedy_coverage | subject_competence | 40% | +8.9 [+7.5, +10.5] | +7.3 [+6.6, +7.9] | yes |
-| 8 | pairwise_diverse | acc_weighted | 11% | +0.4 [-0.6, +1.3] | +0.6 [+0.2, +1.0] | no |
-| 8 | pairwise_diverse | dependence_adjusted | 36% | +5.8 [+4.4, +7.2] | +6.5 [+6.0, +7.0] | yes |
-| 8 | pairwise_diverse | discipline_competence | 36% | +3.2 [+1.6, +4.8] | +6.2 [+5.6, +6.7] | yes |
-| 8 | pairwise_diverse | stacked_discipline | 57% | +5.1 [+3.8, +6.7] | +10.7 [+10.0, +11.3] | yes |
-| 8 | pairwise_diverse | stacked_logistic | 60% | +7.0 [+5.5, +8.8] | +11.1 [+10.4, +11.7] | yes |
-| 8 | pairwise_diverse | subject_competence | 43% | +8.9 [+7.5, +10.5] | +7.4 [+6.7, +8.0] | yes |
-
-### Best overall combination vs top-k + plurality
-
-| k | best (selector, aggregator) | accuracy | overall gap | worst-group gap (BCa) |
+| k | best | acc | Δ overall | Δ worst |
 |---|---|---|---|---|
-| 2 | greedy_coverage + subject_competence | 0.616 | +2.6 [+1.9, +3.2] | +0.0 [+0.0, +0.0] |
-| 3 | pairwise_diverse + stacked_discipline | 0.638 | +3.2 [+2.6, +3.8] | +0.9 [-0.2, +1.8] |
-| 5 | pairwise_diverse + stacked_discipline | 0.637 | +6.9 [+6.3, +7.5] | +3.3 [+1.7, +4.9] |
-| 8 | pairwise_diverse + stacked_logistic | 0.651 | +11.1 [+10.4, +11.7] | +7.0 [+5.5, +8.8] |
+| 2 | greedy_coverage + group_routing | 0.616 | +2.6 [+1.7, +3.5] | +0.0 [+0.0, +0.0] |
+| 3 | pairwise_diverse + stacked_discipline | 0.638 | +3.2 [+2.5, +4.0] | +0.9 [-0.5, +2.3] |
+| 5 | pairwise_diverse + stacked_discipline | 0.636 | +7.0 [+6.1, +7.7] | +3.4 [+1.5, +5.4] |
+| 8 | pairwise_diverse + stacked_logistic | 0.650 | +11.2 [+10.2, +12.1] | +7.5 [+5.1, +9.5] |
+
+## Sensitivity: small pool restricted to aime, gpqa, livecodebench, livemathbench
+
+### Named contrasts vs top-k + plurality (fixed list; shared-question bootstrap, 95% percentile CI, pp)
+
+| k | contrast | acc | worst | Δ overall | Δ worst-group | Δ worst-5 | Δ overall vs best single | Δ worst vs best single | Δ worst vs pool routing |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | *reference: top-k + plurality* | 0.716 | 0.587 | | | | | | |
+| 2 | *best single* / *pool routing* | 0.693 / 0.718 | 0.579 / 0.590 | | | | | | |
+| 2 | greedy_coverage+subject_competence | 0.716 | 0.592 | +0.0 [-0.7, +0.8] | +0.5 [-4.2, +4.2] | -0.1 [-1.5, +1.3] | +2.3 [+1.2, +3.4] | +1.3 [-2.1, +5.9] | +0.2 [-6.1, +6.0] |
+| 2 | greedy_coverage+subject_exp_weighted | 0.716 | 0.592 | +0.0 [-0.7, +0.8] | +0.5 [-4.2, +4.2] | -0.1 [-1.5, +1.3] | +2.3 [+1.2, +3.4] | +1.3 [-2.1, +5.9] | +0.2 [-6.1, +6.0] |
+| 2 | greedy_coverage+group_routing | 0.716 | 0.592 | +0.0 [-0.7, +0.8] | +0.5 [-4.2, +4.2] | -0.1 [-1.5, +1.3] | +2.3 [+1.2, +3.4] | +1.3 [-2.1, +5.9] | +0.2 [-6.1, +6.0] |
+| 2 | pairwise_diverse+stacked_logistic | 0.693 | 0.579 | -2.3 [-3.4, -1.4] | -0.8 [-5.1, +0.0] | -1.9 [-3.3, -0.8] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | -1.1 [-9.5, +5.4] |
+| 2 | topk_accuracy+subject_competence | 0.716 | 0.590 | -0.1 [-1.2, +1.2] | +0.3 [-6.6, +7.4] | -0.1 [-2.1, +2.1] | +2.2 [+0.8, +3.8] | +1.1 [-5.4, +9.5] | +0.0 [-0.2, +0.0] |
+| 2 | topk_accuracy+stacked_logistic | 0.716 | 0.587 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +2.3 [+1.4, +3.4] | +0.8 [+0.0, +5.1] | -0.3 [-7.5, +6.6] |
+| 3 | *reference: top-k + plurality* | 0.718 | 0.587 | | | | | | |
+| 3 | *best single* / *pool routing* | 0.693 / 0.718 | 0.579 / 0.590 | | | | | | |
+| 3 | greedy_coverage+subject_competence | 0.723 | 0.630 | +0.6 [-0.3, +1.7] | +4.3 [-1.5, +10.2] | +1.9 [-0.2, +4.8] | +3.0 [+1.5, +4.7] | +5.1 [-1.5, +13.1] | +4.0 [-0.7, +8.0] |
+| 3 | greedy_coverage+subject_exp_weighted | 0.725 | 0.640 | +0.7 [-0.2, +1.9] | +5.3 [-0.8, +12.0] | +2.1 [+0.0, +5.1] | +3.1 [+1.8, +4.8] | +6.1 [+0.2, +13.2] | +5.0 [-1.2, +10.9] |
+| 3 | greedy_coverage+group_routing | 0.717 | 0.590 | -0.1 [-1.1, +1.1] | +0.3 [-5.6, +7.0] | +0.2 [-1.7, +2.4] | +2.4 [+0.9, +4.1] | +1.1 [-4.9, +8.7] | +0.0 [+0.0, +0.0] |
+| 3 | pairwise_diverse+stacked_logistic | 0.695 | 0.584 | -2.3 [-3.7, -1.0] | -0.3 [-6.3, +4.2] | -1.5 [-3.4, +0.4] | +0.1 [+0.0, +0.4] | +0.5 [+0.0, +1.6] | -0.6 [-8.2, +5.5] |
+| 3 | topk_accuracy+subject_competence | 0.715 | 0.575 | -0.3 [-0.9, +0.4] | -1.2 [-5.1, +3.8] | -0.5 [-1.7, +0.8] | +2.2 [+0.8, +3.7] | -0.4 [-6.5, +7.6] | -1.5 [-6.3, +3.0] |
+| 3 | topk_accuracy+stacked_logistic | 0.719 | 0.535 | +0.1 [-1.6, +1.9] | -5.2 [-10.3, -0.1] | -2.3 [-5.1, +0.2] | +2.6 [+0.5, +4.8] | -4.4 [-10.7, +3.6] | -5.5 [-13.3, +2.0] |
+| 5 | *reference: top-k + plurality* | 0.719 | 0.597 | | | | | | |
+| 5 | *best single* / *pool routing* | 0.693 / 0.718 | 0.579 / 0.590 | | | | | | |
+| 5 | greedy_coverage+subject_competence | 0.718 | 0.590 | -0.1 [-0.9, +0.7] | -0.7 [-4.7, +4.3] | -0.0 [-1.6, +1.4] | +2.5 [+1.0, +4.2] | +1.1 [-4.7, +8.9] | -0.0 [-4.7, +5.2] |
+| 5 | greedy_coverage+subject_exp_weighted | 0.720 | 0.600 | +0.1 [-0.7, +0.9] | +0.3 [-3.9, +4.9] | +0.2 [-1.3, +1.8] | +2.6 [+1.1, +4.2] | +2.1 [-4.3, +9.5] | +1.0 [-4.8, +7.1] |
+| 5 | greedy_coverage+group_routing | 0.718 | 0.590 | -0.1 [-1.2, +1.1] | -0.7 [-7.3, +6.2] | -0.8 [-3.6, +1.5] | +2.5 [+0.9, +4.2] | +1.1 [-6.1, +8.8] | +0.0 [+0.0, +0.0] |
+| 5 | pairwise_diverse+stacked_logistic | 0.715 | 0.625 | -0.4 [-1.7, +1.0] | +2.8 [-4.3, +9.0] | -0.4 [-3.0, +1.9] | +2.2 [+0.8, +3.5] | +4.6 [-0.5, +9.1] | +3.5 [-2.8, +9.3] |
+| 5 | topk_accuracy+subject_competence | 0.718 | 0.595 | -0.1 [-0.7, +0.6] | -0.2 [-3.2, +3.6] | -0.1 [-1.2, +1.0] | +2.5 [+1.1, +4.0] | +1.6 [-3.6, +9.0] | +0.5 [-4.7, +6.6] |
+| 5 | topk_accuracy+stacked_logistic | 0.715 | 0.545 | -0.4 [-2.5, +1.7] | -5.2 [-11.8, +1.7] | -3.6 [-7.2, -0.1] | +2.2 [-0.2, +4.6] | -3.4 [-10.8, +4.7] | -4.5 [-13.4, +3.9] |
+| 8 | *reference: top-k + plurality* | 0.722 | 0.615 | | | | | | |
+| 8 | *best single* / *pool routing* | 0.693 / 0.718 | 0.579 / 0.590 | | | | | | |
+| 8 | greedy_coverage+subject_competence | 0.718 | 0.595 | -0.4 [-1.4, +0.5] | -2.0 [-7.1, +3.4] | -0.9 [-2.6, +0.8] | +2.4 [+1.0, +3.9] | +1.6 [-3.9, +9.1] | +0.5 [-4.8, +6.3] |
+| 8 | greedy_coverage+subject_exp_weighted | 0.721 | 0.615 | -0.1 [-1.0, +0.8] | +0.0 [-5.2, +4.7] | -0.4 [-2.0, +1.2] | +2.7 [+1.1, +4.2] | +3.6 [-3.1, +11.1] | +2.5 [-3.9, +8.9] |
+| 8 | greedy_coverage+group_routing | 0.718 | 0.590 | -0.3 [-1.6, +0.9] | -2.5 [-9.6, +4.5] | -1.4 [-4.1, +1.2] | +2.5 [+0.9, +4.1] | +1.1 [-5.2, +8.7] | +0.0 [+0.0, +0.0] |
+| 8 | pairwise_diverse+stacked_logistic | 0.716 | 0.621 | -0.6 [-2.2, +1.1] | +0.6 [-6.7, +7.7] | -0.4 [-2.9, +2.2] | +2.3 [+0.4, +4.2] | +4.2 [-2.3, +11.7] | +3.1 [-3.0, +8.7] |
+| 8 | topk_accuracy+subject_competence | 0.718 | 0.595 | -0.3 [-1.2, +0.5] | -2.0 [-7.0, +3.3] | -0.7 [-2.3, +0.9] | +2.5 [+1.1, +3.9] | +1.6 [-3.5, +9.2] | +0.5 [-4.6, +6.6] |
+| 8 | topk_accuracy+stacked_logistic | 0.679 | 0.485 | -4.3 [-6.6, -1.9] | -13.0 [-20.8, -5.8] | -9.1 [-13.6, -4.8] | -1.4 [-4.0, +1.3] | -9.4 [-17.7, -0.5] | -10.5 [-19.3, -2.6] |
+
+### Suppression types under plurality (share of suppressed questions: outvoted / fragmented correct support / lost tie)
+
+| k | selector | overall | by format |
+|---|---|---|---|
+| 3 | topk_accuracy | 28 / 0 / 72 | code: 0/0/100 (n=60); math: 29/0/71 (n=7); multiple_choice: 75/0/25 (n=36) |
+| 3 | greedy_coverage | 23 / 0 / 77 | code: 0/0/100 (n=61); math: 29/0/71 (n=7); multiple_choice: 61/0/39 (n=36) |
+| 3 | pairwise_diverse | 43 / 0 / 57 | code: 0/0/100 (n=4); math: 100/0/0 (n=1); multiple_choice: 50/0/50 (n=18) |
+| 3 | kpes2 | 23 / 0 / 77 | code: 0/0/100 (n=61); math: 29/0/71 (n=7); multiple_choice: 61/0/39 (n=36) |
+| 8 | topk_accuracy | 39 / 1 / 59 | code: 0/3/97 (n=78); math: 67/0/33 (n=9); multiple_choice: 88/0/12 (n=58) |
+| 8 | greedy_coverage | 39 / 1 / 60 | code: 0/0/100 (n=75); math: 46/8/46 (n=13); multiple_choice: 84/0/16 (n=64) |
+| 8 | pairwise_diverse | 48 / 1 / 51 | code: 5/0/95 (n=55); math: 54/8/38 (n=13); multiple_choice: 87/0/13 (n=60) |
+| 8 | kpes2 | 43 / 2 / 55 | code: 0/3/97 (n=79); math: 60/10/30 (n=10); multiple_choice: 94/0/6 (n=64) |
+
+### Decomposition with plurality (pp): accuracy gap top-k − selector = Δ unavailable + Δ suppressed; suppression share of top-k error
+
+| k | top-k suppression share | greedy_coverage: gap / ΔU / ΔS | pairwise_diverse: gap / ΔU / ΔS | kpes2: gap / ΔU / ΔS |
+|---|---|---|---|---|
+| 2 | 17.3% | +0.0 / -0.2 / +0.2 | +2.3 / +6.8 / -4.5 | +2.8 / +2.4 / +0.4 |
+| 3 | 25.3% | -0.6 / -0.7 / +0.1 | +2.8 / +8.4 / -5.6 | -0.6 / -0.7 / +0.1 |
+| 5 | 34.8% | -0.3 / +0.6 / -1.0 | +1.0 / +5.4 / -4.4 | +0.0 / +0.0 / +0.0 |
+| 8 | 36.3% | +0.0 / -0.5 / +0.5 | +1.5 / +2.7 / -1.2 | +0.2 / -0.3 / +0.6 |
+
+### O6 (coverage/diversity selector + aggregator; 18 candidates per k; passes listed)
+
+| k | selector + aggregator | recovered | Δ worst-group | Δ overall | passes with CI |
+|---|---|---|---|---|---|
+| 2 | none | | | | |
+| 3 | greedy_coverage + discipline_competence | 10% | +4.2 [-1.7, +9.8] | +0.6 [-0.3, +1.6] | no |
+| 3 | greedy_coverage + group_routing | 15% | +0.3 [-5.6, +7.0] | -0.1 [-1.1, +1.1] | no |
+| 3 | greedy_coverage + stacked_discipline | 54% | +5.3 [-1.0, +11.4] | +0.3 [-1.9, +2.5] | no |
+| 3 | greedy_coverage + stacked_logistic | 60% | +5.3 [-1.5, +11.5] | +0.4 [-1.7, +2.6] | no |
+| 3 | greedy_coverage + subject_competence | 10% | +4.3 [-1.5, +10.2] | +0.6 [-0.3, +1.7] | no |
+| 5 | greedy_coverage + stacked_discipline | 54% | +1.8 [-3.6, +6.8] | +1.2 [-0.7, +3.1] | no |
+| 5 | pairwise_diverse + discipline_competence | 25% | +0.0 [-5.5, +6.0] | -0.6 [-1.6, +0.5] | no |
+| 5 | pairwise_diverse + group_routing | 25% | +0.0 [-5.5, +6.0] | -0.6 [-1.6, +0.5] | no |
+| 5 | pairwise_diverse + stacked_logistic | 48% | +2.8 [-4.3, +9.0] | -0.4 [-1.7, +1.0] | no |
+| 5 | pairwise_diverse + subject_competence | 25% | +0.0 [-5.5, +6.0] | -0.6 [-1.6, +0.5] | no |
+| 8 | greedy_coverage + stacked_discipline | 47% | +2.0 [-4.1, +7.6] | +0.1 [-2.0, +2.3] | no |
+| 8 | pairwise_diverse + acc_weighted | 25% | +2.0 [-4.8, +7.8] | +0.3 [-0.8, +1.4] | no |
+| 8 | pairwise_diverse + dawid_skene | 27% | +1.2 [-5.6, +7.1] | +0.1 [-0.9, +1.2] | no |
+| 8 | pairwise_diverse + stacked_logistic | 59% | +0.6 [-6.7, +7.7] | -0.6 [-2.2, +1.1] | no |
+| 8 | pairwise_diverse + subject_exp_weighted | 22% | +0.5 [-6.1, +6.2] | -0.0 [-1.1, +1.1] | no |
+
+### Exploratory: best combination per k (selected on test)
+
+| k | best | acc | Δ overall | Δ worst |
+|---|---|---|---|---|
+| 2 | greedy_coverage + acc_weighted | 0.716 | +0.0 [-0.5, +0.6] | +0.5 [-3.2, +1.7] |
+| 3 | topk_accuracy + stacked_discipline | 0.728 | +1.0 [-0.5, +2.7] | -0.7 [-4.5, +3.8] |
+| 5 | greedy_coverage + stacked_discipline | 0.731 | +1.2 [-0.7, +3.1] | +1.8 [-3.6, +6.8] |
+| 8 | pairwise_diverse + acc_weighted | 0.725 | +0.3 [-0.8, +1.4] | +2.0 [-4.8, +7.8] |
+
+## Sensitivity: flagship pool restricted to the same 4 datasets
+
+### Named contrasts vs top-k + plurality (fixed list; shared-question bootstrap, 95% percentile CI, pp)
+
+| k | contrast | acc | worst | Δ overall | Δ worst-group | Δ worst-5 | Δ overall vs best single | Δ worst vs best single | Δ worst vs pool routing |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | *reference: top-k + plurality* | 0.856 | 0.789 | | | | | | |
+| 2 | *best single* / *pool routing* | 0.852 / 0.856 | 0.742 / 0.789 | | | | | | |
+| 2 | greedy_coverage+subject_competence | 0.855 | 0.774 | -0.1 [-0.4, +0.0] | -1.5 [-4.7, +0.0] | -0.4 [-1.4, +0.0] | +0.3 [+0.0, +0.7] | +3.3 [+0.0, +7.8] | -1.5 [-4.7, +0.0] |
+| 2 | greedy_coverage+subject_exp_weighted | 0.855 | 0.774 | -0.1 [-0.4, +0.0] | -1.5 [-4.7, +0.0] | -0.4 [-1.4, +0.0] | +0.3 [+0.0, +0.7] | +3.3 [+0.0, +7.8] | -1.5 [-4.7, +0.0] |
+| 2 | greedy_coverage+group_routing | 0.855 | 0.774 | -0.1 [-0.4, +0.0] | -1.5 [-4.7, +0.0] | -0.4 [-1.4, +0.0] | +0.3 [+0.0, +0.7] | +3.3 [+0.0, +7.8] | -1.5 [-4.7, +0.0] |
+| 2 | pairwise_diverse+stacked_logistic | 0.847 | 0.697 | -1.0 [-2.3, +0.4] | -9.3 [-14.9, +0.4] | -3.0 [-6.7, -0.1] | -0.6 [-2.0, +0.9] | -4.5 [-12.9, +6.0] | -9.3 [-14.9, +0.4] |
+| 2 | topk_accuracy+subject_competence | 0.856 | 0.789 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.4 [+0.0, +1.0] | +4.8 [+0.0, +9.7] | +0.0 [+0.0, +0.0] |
+| 2 | topk_accuracy+stacked_logistic | 0.856 | 0.789 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.4 [+0.0, +1.0] | +4.8 [+0.0, +9.7] | +0.0 [+0.0, +0.0] |
+| 3 | *reference: top-k + plurality* | 0.861 | 0.783 | | | | | | |
+| 3 | *best single* / *pool routing* | 0.852 / 0.856 | 0.742 / 0.789 | | | | | | |
+| 3 | greedy_coverage+subject_competence | 0.860 | 0.774 | -0.1 [-0.4, +0.1] | -0.8 [-4.5, +0.5] | -0.6 [-1.7, +0.2] | +0.8 [+0.1, +1.7] | +3.3 [-0.8, +9.4] | -1.5 [-3.2, +3.4] |
+| 3 | greedy_coverage+subject_exp_weighted | 0.860 | 0.774 | -0.1 [-0.4, +0.1] | -0.8 [-4.5, +0.5] | -0.6 [-1.7, +0.2] | +0.8 [+0.1, +1.7] | +3.3 [-0.8, +9.4] | -1.5 [-3.2, +3.4] |
+| 3 | greedy_coverage+group_routing | 0.856 | 0.783 | -0.6 [-1.4, +0.0] | -0.0 [-5.7, +1.6] | -1.3 [-3.0, +0.0] | +0.3 [+0.0, +0.8] | +4.1 [+0.0, +8.8] | -0.7 [-2.2, +0.0] |
+| 3 | pairwise_diverse+stacked_logistic | 0.858 | 0.737 | -0.3 [-1.9, +1.1] | -4.6 [-11.4, +2.8] | -1.5 [-4.0, +1.1] | +0.6 [-1.0, +2.1] | -0.5 [-7.9, +8.5] | -5.3 [-9.6, +3.1] |
+| 3 | topk_accuracy+subject_competence | 0.861 | 0.783 | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.0 [+0.0, +0.0] | +0.9 [+0.2, +1.9] | +4.1 [-0.6, +11.5] | -0.7 [-1.8, +5.2] |
+| 3 | topk_accuracy+stacked_logistic | 0.849 | 0.617 | -1.3 [-2.6, +0.0] | -16.6 [-22.6, -6.6] | -4.4 [-6.7, -2.3] | -0.3 [-1.8, +1.1] | -12.5 [-19.3, -1.1] | -17.3 [-22.9, -4.7] |
+| 5 | *reference: top-k + plurality* | 0.865 | 0.791 | | | | | | |
+| 5 | *best single* / *pool routing* | 0.852 / 0.856 | 0.742 / 0.789 | | | | | | |
+| 5 | greedy_coverage+subject_competence | 0.860 | 0.783 | -0.5 [-0.9, -0.1] | -0.8 [-4.3, +0.0] | -1.2 [-2.5, -0.2] | +0.8 [+0.1, +1.5] | +4.1 [-0.9, +10.6] | -0.7 [-2.8, +4.5] |
+| 5 | greedy_coverage+subject_exp_weighted | 0.859 | 0.783 | -0.6 [-1.1, -0.1] | -0.8 [-4.7, +0.0] | -1.4 [-2.8, -0.2] | +0.7 [+0.1, +1.4] | +4.1 [-1.1, +10.4] | -0.7 [-2.8, +4.0] |
+| 5 | greedy_coverage+group_routing | 0.856 | 0.783 | -0.9 [-1.8, -0.1] | -0.8 [-7.8, +1.9] | -2.3 [-4.3, -0.5] | +0.3 [+0.0, +0.8] | +4.1 [+0.0, +8.7] | -0.7 [-2.4, +0.0] |
+| 5 | pairwise_diverse+stacked_logistic | 0.833 | 0.592 | -3.2 [-5.0, -1.4] | -19.9 [-28.8, -9.2] | -9.9 [-13.8, -6.4] | -2.0 [-3.9, -0.0] | -15.0 [-23.9, -4.2] | -19.8 [-27.1, -7.6] |
+| 5 | topk_accuracy+subject_competence | 0.864 | 0.791 | -0.1 [-0.2, +0.0] | +0.0 [-2.5, +0.0] | -0.4 [-1.3, +0.0] | +1.2 [+0.3, +2.2] | +4.9 [-0.3, +12.2] | +0.2 [-2.3, +6.8] |
+| 5 | topk_accuracy+stacked_logistic | 0.844 | 0.642 | -2.1 [-4.3, -0.0] | -14.9 [-23.3, -3.4] | -5.1 [-8.2, -2.2] | -0.8 [-3.1, +1.3] | -10.0 [-17.7, +1.3] | -14.8 [-20.8, -2.2] |
+| 8 | *reference: top-k + plurality* | 0.860 | 0.782 | | | | | | |
+| 8 | *best single* / *pool routing* | 0.852 / 0.856 | 0.742 / 0.789 | | | | | | |
+| 8 | greedy_coverage+subject_competence | 0.862 | 0.787 | +0.2 [-0.2, +0.6] | +0.5 [-0.6, +2.1] | +0.4 [-0.3, +1.2] | +1.0 [+0.2, +1.8] | +4.5 [-0.8, +12.8] | -0.3 [-2.8, +6.5] |
+| 8 | greedy_coverage+subject_exp_weighted | 0.861 | 0.785 | +0.1 [-0.2, +0.5] | +0.3 [-1.0, +1.6] | +0.3 [-0.4, +0.9] | +0.9 [+0.2, +1.7] | +4.3 [-0.9, +12.5] | -0.4 [-2.9, +6.3] |
+| 8 | greedy_coverage+group_routing | 0.856 | 0.789 | -0.3 [-1.0, +0.3] | +0.8 [-5.9, +3.1] | -1.2 [-3.0, +0.6] | +0.4 [+0.0, +1.0] | +4.8 [+0.0, +9.8] | +0.0 [+0.0, +0.0] |
+| 8 | pairwise_diverse+stacked_logistic | 0.831 | 0.617 | -2.9 [-5.2, -0.5] | -16.5 [-25.8, -4.2] | -6.6 [-10.6, -2.9] | -2.1 [-4.4, +0.1] | -12.5 [-21.4, +0.1] | -17.3 [-24.0, -3.4] |
+| 8 | topk_accuracy+subject_competence | 0.861 | 0.787 | +0.1 [+0.0, +0.4] | +0.5 [+0.0, +1.7] | +0.2 [+0.0, +0.7] | +0.9 [+0.2, +1.8] | +4.5 [-0.8, +12.5] | -0.3 [-2.8, +6.4] |
+| 8 | topk_accuracy+stacked_logistic | 0.842 | 0.583 | -1.8 [-4.2, +0.3] | -19.8 [-28.7, -7.2] | -5.4 [-8.7, -2.2] | -1.0 [-3.4, +1.2] | -15.8 [-24.2, -2.2] | -20.6 [-27.1, -6.3] |
+
+### Suppression types under plurality (share of suppressed questions: outvoted / fragmented correct support / lost tie)
+
+| k | selector | overall | by format |
+|---|---|---|---|
+| 3 | topk_accuracy | 11 / 0 / 89 | code: 0/0/100 (n=50); math: 20/0/80 (n=5); multiple_choice: 60/0/40 (n=10) |
+| 3 | greedy_coverage | 11 / 0 / 89 | code: 0/0/100 (n=50); math: 20/0/80 (n=5); multiple_choice: 67/0/33 (n=9) |
+| 3 | pairwise_diverse | 16 / 0 / 84 | code: 0/0/100 (n=36); math: 0/0/100 (n=9); multiple_choice: 59/0/41 (n=17) |
+| 3 | kpes2 | 20 / 0 / 80 | code: 0/0/100 (n=44); math: 25/0/75 (n=4); multiple_choice: 92/0/8 (n=12) |
+| 8 | topk_accuracy | 30 / 0 / 70 | code: 0/0/100 (n=60); math: 75/0/25 (n=8); multiple_choice: 100/0/0 (n=21) |
+| 8 | greedy_coverage | 29 / 0 / 71 | code: 0/0/100 (n=58); math: 75/0/25 (n=8); multiple_choice: 100/0/0 (n=18) |
+| 8 | pairwise_diverse | 30 / 0 / 70 | code: 0/0/100 (n=58); math: 58/0/42 (n=12); multiple_choice: 95/0/5 (n=21) |
+| 8 | kpes2 | 29 / 0 / 71 | code: 0/0/100 (n=57); math: 62/0/38 (n=8); multiple_choice: 100/0/0 (n=19) |
+
+### Decomposition with plurality (pp): accuracy gap top-k − selector = Δ unavailable + Δ suppressed; suppression share of top-k error
+
+| k | top-k suppression share | greedy_coverage: gap / ΔU / ΔS | pairwise_diverse: gap / ΔU / ΔS | kpes2: gap / ΔU / ΔS |
+|---|---|---|---|---|
+| 2 | 28.2% | +0.1 / +0.6 / -0.4 | +0.0 / +2.2 / -2.2 | +0.0 / +0.9 / -0.9 |
+| 3 | 32.3% | +0.1 / +0.2 / -0.1 | +1.0 / +1.2 / -0.2 | +0.5 / +0.8 / -0.3 |
+| 5 | 37.4% | +0.4 / +0.3 / +0.1 | +0.7 / +0.5 / +0.2 | +0.6 / +0.3 / +0.3 |
+| 8 | 44.2% | +0.0 / +0.3 / -0.3 | +0.3 / +0.2 / +0.1 | -0.1 / +0.3 / -0.3 |
+
+### O6 (coverage/diversity selector + aggregator; 18 candidates per k; passes listed)
+
+| k | selector + aggregator | recovered | Δ worst-group | Δ overall | passes with CI |
+|---|---|---|---|---|---|
+| 2 | none | | | | |
+| 3 | pairwise_diverse + stacked_discipline | 65% | +0.8 [-4.4, +2.2] | +0.3 [-1.1, +1.5] | no |
+| 3 | pairwise_diverse + subject_exp_weighted | 17% | +0.7 [-5.3, +1.8] | -0.5 [-1.4, +0.2] | no |
+| 5 | pairwise_diverse + stacked_discipline | 67% | +0.5 [-4.3, +4.4] | +0.5 [-1.2, +2.3] | no |
+| 8 | greedy_coverage + stacked_discipline | 67% | +0.4 [-4.5, +4.8] | -0.7 [-2.8, +1.3] | no |
+| 8 | pairwise_diverse + stacked_discipline | 69% | +0.8 [-5.0, +6.6] | -0.5 [-2.5, +1.5] | no |
+
+### Exploratory: best combination per k (selected on test)
+
+| k | best | acc | Δ overall | Δ worst |
+|---|---|---|---|---|
+| 2 | pairwise_diverse + stacked_discipline | 0.862 | +0.6 [-0.3, +1.4] | +0.0 [-0.3, +0.6] |
+| 3 | topk_accuracy + stacked_discipline | 0.867 | +0.6 [-1.1, +2.0] | -0.6 [-1.8, +1.0] |
+| 5 | pairwise_diverse + stacked_discipline | 0.870 | +0.5 [-1.2, +2.3] | +0.5 [-4.3, +4.4] |
+| 8 | greedy_coverage + discipline_competence | 0.862 | +0.2 [-0.2, +0.6] | +0.5 [-0.6, +2.1] |

@@ -187,3 +187,16 @@ def test_bootstrap_overall_gap_equals_mean_difference_with_unequal_groups():
     assert r["lo"] < a.mean() - b.mean() < r["hi"]
     rb = paired_bootstrap_gap([a], [b], [g], 4, "worst", n_boot=300, ci="bca")
     assert rb["lo"] <= rb["hi"]
+
+
+def test_shared_bootstrap_matches_point_and_widens_with_repeats():
+    from kpes.protocol import paired_bootstrap_shared
+    rng = np.random.default_rng(3)
+    g = np.repeat(np.arange(3), [30, 60, 110])
+    q = np.arange(200)
+    a = (rng.random(200) < 0.7).astype(float); b = (rng.random(200) < 0.6).astype(float)
+    one = paired_bootstrap_shared([a], [b], [q], [g], 3, "overall", 500)
+    assert one["gap"] == pytest.approx(a.mean() - b.mean())
+    rep = paired_bootstrap_shared([a] * 5, [b] * 5, [q] * 5, [g] * 5, 3, "overall", 500)
+    naive = paired_bootstrap_gap([a] * 5, [b] * 5, [g] * 5, 3, "overall", 500)
+    assert (rep["hi"] - rep["lo"]) > 1.5 * (naive["hi"] - naive["lo"])  # repeats are not independent

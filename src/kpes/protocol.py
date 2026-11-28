@@ -98,15 +98,30 @@ def vote_correct(b: Bench, S, rank_acc: np.ndarray) -> np.ndarray:
     score[:, C] = -np.inf  # negative codes never win
     if b.invalid >= 0:
         score[:, b.invalid] = -np.inf  # unparseable answers never win
-    return answer_correct(b, score.argmax(1))
+    return answer_correct(b, score.argmax(1), S, rank_acc)
 
 
-def answer_correct(b: Bench, pred: np.ndarray) -> np.ndarray:
-    """An aggregate answer is correct iff some model that gave exactly that answer is
-    scored correct on the question (free-form tasks can have several distinct correct
-    strings, so comparing with one reference string would under-count)."""
-    ok = (b.codes == pred[:, None]) & (b.E == 0) & (pred[:, None] >= 0)
-    return ok.any(1).astype(float)
+def answer_correct(b: Bench, pred: np.ndarray, S=None, rank_acc=None) -> np.ndarray:
+    """Correctness of an aggregate answer code per question.
+
+    With S and rank_acc: the answer is scored by its *representative*, the
+    highest-calibration-accuracy member of S that gave exactly that answer (so a
+    cached score is never transferred from another model). Without S: correct iff
+    some model that gave exactly that answer is scored correct (used for training
+    targets). Answers are full, case-sensitive strings, so distinct outputs never merge.
+    """
+    pred = np.asarray(pred)
+    if S is None:
+        ok = (b.codes == pred[:, None]) & (b.E == 0) & (pred[:, None] >= 0)
+        return ok.any(1).astype(float)
+    S = sorted(S, key=lambda m: -rank_acc[m])
+    out = np.zeros(b.n)
+    done = np.zeros(b.n, dtype=bool)
+    for m in S:
+        hit = (~done) & (b.codes[:, m] == pred) & (pred >= 0)
+        out[hit] = 1.0 - b.E[hit, m]
+        done |= hit
+    return out
 
 
 def group_means(x: np.ndarray, g: np.ndarray, G: int) -> np.ndarray:
@@ -184,3 +199,36 @@ def paired_bootstrap_gap(xs_a: list, xs_b: list, gs: list, G: int, stat: str = "
         return {"gap": float(point), "lo": float(lo), "hi": float(hi), "ci": "bca"}
     lo, hi = np.percentile(boots, [2.5, 97.5])
     return {"gap": float(point), "lo": float(lo), "hi": float(hi)}
+
+
+def paired_bootstrap_shared(xs_a: list, xs_b: list, qids: list, gs: list, G: int, stat: str = "worst",
+                            n_boot: int = 1000, seed: int = 0) -> dict:
+    """Paired bootstrap with ONE Poisson(1) weight per question, shared by every seed /
+    replicate in which that question appears (test sets overlap across seeds and E5
+    repeats test questions across calibration draws). stat(a) - stat(b) is averaged
+    over lists, as in `paired_bootstrap_gap`. Percentile CI; for min statistics
+    (worst / worst5) percentile intervals are somewhat biased, which we report."""
+    rng = np.random.default_rng(seed)
+    uq = np.unique(np.concatenate(qids))
+    pos = {q: i for i, q in enumerate(uq)}
+    W = rng.poisson(1.0, size=(n_boot, len(uq))).astype(float)
+
+    def stat_rows(sums, cnts):  # (B, G) -> (B,)
+        obs = cnts > 0
+        if stat == "overall":
+            return sums.sum(1) / cnts.sum(1)
+        means = np.where(obs, sums / np.maximum(cnts, 1e-12), np.inf)
+        srt = np.sort(means, axis=1)
+        return srt[:, 0] if stat == "worst" else srt[:, :5].mean(1)
+
+    point, boots = 0.0, np.zeros(n_boot)
+    for a, bb, q, g in zip(xs_a, xs_b, qids, gs):
+        H = np.zeros((len(g), G)); H[np.arange(len(g)), g] = 1
+        w = W[:, [pos[x] for x in q]]
+        cnt = w @ H
+        boots += stat_rows((w * a) @ H, cnt) - stat_rows((w * bb) @ H, cnt)
+        one = np.ones((1, len(g)))
+        point += (stat_rows((one * a) @ H, one @ H) - stat_rows((one * bb) @ H, one @ H))[0]
+    point /= len(xs_a); boots /= len(xs_a)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return {"gap": float(point), "lo": float(lo), "hi": float(hi), "ci": "shared-question Poisson bootstrap, percentile"}

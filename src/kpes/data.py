@@ -97,7 +97,7 @@ def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 
         by_m = {m: {str(r["index"]): r for r in data[ds][m]} for m in models}
         common = sorted(set.intersection(*(set(v) for v in by_m.values())), key=lambda s: (len(s), s))
         for q in common:
-            preds = [str(by_m[m][q].get("prediction") or "").strip().lower()[:500] for m in models]
+            preds = [str(by_m[m][q].get("prediction") or "").strip() for m in models]  # full, case-sensitive
             vocab = {p: i for i, p in enumerate(dict.fromkeys(p for p in preds if p))}
             c = [vocab[p] if p else -1 for p in preds]
             e = [0 if by_m[m][q].get("score") is not None and float(by_m[m][q]["score"]) == 1.0 else 1 for m in models]  # missing score = wrong

@@ -1,0 +1,155 @@
+{
+ "bench": "llmrouterbench",
+ "by_k": {
+  "3": {
+   "topk_accuracy": {
+    "cal_worst": 0.5512544802867383,
+    "test_worst": 0.520863309352518,
+    "optimism": 0.030391170934220346,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.520863309352518
+   },
+   "greedy_coverage": {
+    "cal_worst": 0.5440860215053764,
+    "test_worst": 0.5107913669064749,
+    "optimism": 0.0332946545989015,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.5107913669064749
+   },
+   "pairwise_diverse": {
+    "cal_worst": 0.5240143369175627,
+    "test_worst": 0.5223021582733813,
+    "optimism": 0.0017121786441814057,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.5223021582733813
+   },
+   "saturate": {
+    "cal_worst": 0.5637992831541219,
+    "test_worst": 0.516546762589928,
+    "optimism": 0.0472525205641938,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.516546762589928
+   },
+   "kpes2": {
+    "cal_worst": 0.581899641577061,
+    "test_worst": 0.5294964028776978,
+    "optimism": 0.05240323869936312,
+    "share_same_worst_group": 0.8,
+    "test_cov_of_cal_worst_group": 0.5715827338129496
+   },
+   "kpes2_blend": {
+    "cal_worst": 0.5772401433691756,
+    "test_worst": 0.5266187050359712,
+    "optimism": 0.05062143833320443,
+    "share_same_worst_group": 0.8,
+    "test_cov_of_cal_worst_group": 0.568705035971223
+   },
+   "kpes2_minus_pairwise_diverse_test_worst": {
+    "gap": 0.007194244604316525,
+    "lo": -0.052898278254424426,
+    "hi": 0.0434868715344941,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "5": {
+   "topk_accuracy": {
+    "cal_worst": 0.6118279569892473,
+    "test_worst": 0.5942446043165468,
+    "optimism": 0.01758335267270057,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.5942446043165468
+   },
+   "greedy_coverage": {
+    "cal_worst": 0.6028673835125449,
+    "test_worst": 0.5827338129496402,
+    "optimism": 0.020133570562904546,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.5827338129496402
+   },
+   "pairwise_diverse": {
+    "cal_worst": 0.5806451612903226,
+    "test_worst": 0.5899280575539568,
+    "optimism": -0.009282896263634233,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.5899280575539568
+   },
+   "saturate": {
+    "cal_worst": 0.6397849462365592,
+    "test_worst": 0.5913669064748202,
+    "optimism": 0.048418039761738994,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.5913669064748202
+   },
+   "kpes2": {
+    "cal_worst": 0.6536559139784945,
+    "test_worst": 0.6071942446043166,
+    "optimism": 0.04646166937417806,
+    "share_same_worst_group": 0.8,
+    "test_cov_of_cal_worst_group": 0.6210532374100719
+   },
+   "kpes2_blend": {
+    "cal_worst": 0.6508960573476703,
+    "test_worst": 0.6100719424460432,
+    "optimism": 0.04082411490162707,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.6100719424460432
+   },
+   "kpes2_minus_pairwise_diverse_test_worst": {
+    "gap": 0.01726618705035974,
+    "lo": -0.013258553240488694,
+    "hi": 0.08373290090529885,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "8": {
+   "topk_accuracy": {
+    "cal_worst": 0.6666666666666667,
+    "test_worst": 0.6575539568345323,
+    "optimism": 0.00911270983213428,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.6575539568345323
+   },
+   "greedy_coverage": {
+    "cal_worst": 0.6749103942652329,
+    "test_worst": 0.6546762589928058,
+    "optimism": 0.02023413527242719,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.6546762589928058
+   },
+   "pairwise_diverse": {
+    "cal_worst": 0.6648745519713263,
+    "test_worst": 0.6619798561151079,
+    "optimism": 0.0028946958562182656,
+    "share_same_worst_group": 0.8,
+    "test_cov_of_cal_worst_group": 0.6676258992805755
+   },
+   "saturate": {
+    "cal_worst": 0.7,
+    "test_worst": 0.6719424460431656,
+    "optimism": 0.028057553956834534,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.6719424460431656
+   },
+   "kpes2": {
+    "cal_worst": 0.7089605734767026,
+    "test_worst": 0.6762589928057554,
+    "optimism": 0.032701580670947104,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.6762589928057554
+   },
+   "kpes2_blend": {
+    "cal_worst": 0.7057347670250896,
+    "test_worst": 0.6733812949640289,
+    "optimism": 0.03235347206106083,
+    "share_same_worst_group": 1.0,
+    "test_cov_of_cal_worst_group": 0.6733812949640289
+   },
+   "kpes2_minus_pairwise_diverse_test_worst": {
+    "gap": 0.014279136690647464,
+    "lo": -0.015094122755258229,
+    "hi": 0.05815297608683469,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  }
+ }
+}

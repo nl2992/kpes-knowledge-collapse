@@ -1,0 +1,90 @@
+{
+ "fit_quality": {
+  "1": {
+   "heldout_logloss": 0.32152118517469896,
+   "mean_abs_err_rate_gap": 0.00640174419587462
+  },
+  "2": {
+   "heldout_logloss": 0.31349255506132384,
+   "mean_abs_err_rate_gap": 0.005518404915472371
+  },
+  "3": {
+   "heldout_logloss": 0.3101515929499047,
+   "mean_abs_err_rate_gap": 0.005032237529959062
+  }
+ },
+ "by_k": {
+  "3": {
+   "n_subsets": 430,
+   "median_r_emp": 0.10073351374448083,
+   "median_ratio_pair": 0.9591819774372521,
+   "median_ratio_irt1": 1.067514035259147,
+   "q10_q90_ratio_irt1": [
+    0.9159472110112516,
+    1.2127587306516767
+   ],
+   "median_abs_log_ratio_irt1": 0.08797470323834308,
+   "median_ratio_irt2": 1.0342050476010387,
+   "q10_q90_ratio_irt2": [
+    0.9373816208164476,
+    1.1238874270794752
+   ],
+   "median_abs_log_ratio_irt2": 0.05241170146290558,
+   "median_ratio_irt3": 1.0253667625294525,
+   "q10_q90_ratio_irt3": [
+    0.9505103559898221,
+    1.1074808963418143
+   ],
+   "median_abs_log_ratio_irt3": 0.04361056155550047,
+   "median_abs_log_ratio_pair": 0.04167446756198096
+  },
+  "5": {
+   "n_subsets": 445,
+   "median_r_emp": 0.062384275744195986,
+   "median_ratio_pair": 0.8743028156583955,
+   "median_ratio_irt1": 1.0830785705930586,
+   "q10_q90_ratio_irt1": [
+    0.9416683591750414,
+    1.2999725206513482
+   ],
+   "median_abs_log_ratio_irt1": 0.08992524759798153,
+   "median_ratio_irt2": 1.0359929605166895,
+   "q10_q90_ratio_irt2": [
+    0.9446275836130287,
+    1.1668783894402326
+   ],
+   "median_abs_log_ratio_irt2": 0.05468601608819568,
+   "median_ratio_irt3": 1.0297838331461668,
+   "q10_q90_ratio_irt3": [
+    0.9500448416652517,
+    1.1438006863173018
+   ],
+   "median_abs_log_ratio_irt3": 0.04849325317294722,
+   "median_abs_log_ratio_pair": 0.13432849232879096
+  },
+  "8": {
+   "n_subsets": 397,
+   "median_r_emp": 0.04144708730950007,
+   "median_ratio_pair": 0.8046864494704471,
+   "median_ratio_irt1": 1.1464728971519709,
+   "q10_q90_ratio_irt1": [
+    0.9626079246743553,
+    1.3643237638861763
+   ],
+   "median_abs_log_ratio_irt1": 0.13807370279387082,
+   "median_ratio_irt2": 1.064443994313432,
+   "q10_q90_ratio_irt2": [
+    0.9697926619579239,
+    1.2451965226009485
+   ],
+   "median_abs_log_ratio_irt2": 0.06705834516005038,
+   "median_ratio_irt3": 1.0655687539032928,
+   "q10_q90_ratio_irt3": [
+    0.9704613374955757,
+    1.2099646702569533
+   ],
+   "median_abs_log_ratio_irt3": 0.07147410548744473,
+   "median_abs_log_ratio_pair": 0.21730258120328766
+  }
+ }
+}

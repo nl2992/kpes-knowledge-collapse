@@ -38,3 +38,50 @@ def suppression_recovery(b: Bench, S, correct: np.ndarray, plurality_correct: np
     return {"recovered": float(correct[supp].mean()) if supp.any() else 0.0,
             "broken": float((1 - correct[ok]).mean()) if ok.any() else 0.0,
             "n_suppressed_by_plurality": int(supp.sum())}
+
+
+def suppression_types(b: Bench, S, plurality_pred: np.ndarray, plurality_correct: np.ndarray) -> dict:
+    """Classify plurality-suppressed questions (some member right, plurality wrong):
+      outvoted    the winning wrong answer has more votes than ALL correct members together
+      fragmented  correct members together match or outnumber the winner, but are split
+                  across distinct correct strings, each with fewer votes than the winner
+      tie_lost    the best correct string ties the winner and loses the tie-break
+    Returns per-question type codes (-1 = not suppressed) and overall shares."""
+    S = list(S)
+    codes, E = b.codes[:, S], b.E[:, S]
+    cov = (E == 0).any(1)
+    supp = cov & (plurality_correct == 0)
+    t = np.full(b.n, -1)
+    for i in np.flatnonzero(supp):
+        row, ok = codes[i], E[i] == 0
+        valid = row >= 0
+        if b.invalid >= 0:
+            valid &= row != b.invalid
+        w = int((row[valid] == plurality_pred[i]).sum())
+        corr_codes = row[ok & valid]
+        if len(corr_codes) == 0:  # only unparseable correct answers
+            t[i] = 0
+            continue
+        best_c = max(int((row[valid] == cc).sum()) for cc in set(corr_codes))
+        tot_c = int((ok & valid).sum())
+        t[i] = 2 if best_c == w else (1 if tot_c >= w else 0)
+    n = max(1, supp.sum())
+    return {"types": t, "outvoted": float((t == 0).sum() / n), "fragmented": float((t == 1).sum() / n),
+            "tie_lost": float((t == 2).sum() / n), "n_suppressed": int(supp.sum())}
+
+
+FORMAT = {
+    **{d: "multiple_choice" for d in ["arcc", "gpqa", "mmlupro", "medqa", "winogrande"]},
+    **{d: "label" for d in ["emorynlp", "meld", "bbh", "kandk", "korbench"]},
+    **{d: "math" for d in ["aime", "math500", "mathbench", "livemathbench", "finqa"]},
+    **{d: "code" for d in ["humaneval", "mbpp", "livecodebench"]},
+    **{d: "open_text" for d in ["hle", "simpleqa", "arc-agi"]},
+}
+
+
+def answer_format(b: Bench) -> np.ndarray:
+    """Per-group answer format. MMLU subjects are all 4-way multiple choice; LRB datasets
+    use the map above (bbh / kandk / korbench are short-label tasks)."""
+    if b.invalid == 4:
+        return np.array(["multiple_choice"] * b.G)
+    return np.array([FORMAT.get(str(g), "open_text") for g in b.group_names])

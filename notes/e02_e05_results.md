@@ -344,6 +344,52 @@ Worst-group test coverage, E5 natural sampling (mean of 50 replicates); full-cal
 - So the pooled diversity statistic carries the generalisation, and the worst-group term adds nothing measurable on held-out subjects.
 - At full calibration (E4), neither variant beats the strongest baseline by 2 pp on any bench, so O3 stays a fail.
 
+
+## C3 evidence: calibration-vs-test optimism of selection (`experiments/e04_optimism*.py`, full calibration, 5 seeds)
+
+Optimism = mean (worst-group coverage on calibration − worst-group coverage on test). "Same worst group" = share of seeds where the calibration-worst group is also the test-worst group. Held-out *questions* within represented groups (not held-out subjects).
+
+| bench | k | selector | cal worst | test worst | optimism | same worst group |
+|---|---|---|---|---|---|---|
+| HELM | 3 | topk_accuracy | 0.623 | 0.591 | +3.2 pp | 80% |
+| HELM | 3 | greedy_coverage | 0.708 | 0.683 | +2.6 pp | 40% |
+| HELM | 3 | pairwise_diverse | 0.726 | 0.695 | +3.1 pp | 60% |
+| HELM | 3 | saturate | 0.761 | 0.655 | +10.6 pp | 40% |
+| HELM | 3 | kpes2 | 0.778 | 0.657 | +12.1 pp | 0% |
+| HELM | 3 | kpes2_blend | 0.773 | 0.657 | +11.6 pp | 20% |
+| HELM | 5 | topk_accuracy | 0.633 | 0.629 | +0.4 pp | 80% |
+| HELM | 5 | greedy_coverage | 0.765 | 0.780 | -1.5 pp | 80% |
+| HELM | 5 | pairwise_diverse | 0.770 | 0.781 | -1.1 pp | 40% |
+| HELM | 5 | saturate | 0.809 | 0.772 | +3.7 pp | 40% |
+| HELM | 5 | kpes2 | 0.827 | 0.769 | +5.8 pp | 20% |
+| HELM | 5 | kpes2_blend | 0.818 | 0.741 | +7.7 pp | 20% |
+| HELM | 8 | topk_accuracy | 0.641 | 0.630 | +1.0 pp | 100% |
+| HELM | 8 | greedy_coverage | 0.791 | 0.804 | -1.3 pp | 80% |
+| HELM | 8 | pairwise_diverse | 0.805 | 0.822 | -1.8 pp | 80% |
+| HELM | 8 | saturate | 0.835 | 0.811 | +2.4 pp | 60% |
+| HELM | 8 | kpes2 | 0.853 | 0.791 | +6.2 pp | 60% |
+| HELM | 8 | kpes2_blend | 0.853 | 0.805 | +4.8 pp | 80% |
+| LRB small | 3 | topk_accuracy | 0.551 | 0.521 | +3.0 pp | 100% |
+| LRB small | 3 | greedy_coverage | 0.544 | 0.511 | +3.3 pp | 100% |
+| LRB small | 3 | pairwise_diverse | 0.524 | 0.522 | +0.2 pp | 100% |
+| LRB small | 3 | saturate | 0.564 | 0.517 | +4.7 pp | 100% |
+| LRB small | 3 | kpes2 | 0.582 | 0.529 | +5.2 pp | 80% |
+| LRB small | 3 | kpes2_blend | 0.577 | 0.527 | +5.1 pp | 80% |
+| LRB small | 5 | topk_accuracy | 0.612 | 0.594 | +1.8 pp | 100% |
+| LRB small | 5 | greedy_coverage | 0.603 | 0.583 | +2.0 pp | 100% |
+| LRB small | 5 | pairwise_diverse | 0.581 | 0.590 | -0.9 pp | 100% |
+| LRB small | 5 | saturate | 0.640 | 0.591 | +4.8 pp | 100% |
+| LRB small | 5 | kpes2 | 0.654 | 0.607 | +4.6 pp | 80% |
+| LRB small | 5 | kpes2_blend | 0.651 | 0.610 | +4.1 pp | 100% |
+| LRB small | 8 | topk_accuracy | 0.667 | 0.658 | +0.9 pp | 100% |
+| LRB small | 8 | greedy_coverage | 0.675 | 0.655 | +2.0 pp | 100% |
+| LRB small | 8 | pairwise_diverse | 0.665 | 0.662 | +0.3 pp | 80% |
+| LRB small | 8 | saturate | 0.700 | 0.672 | +2.8 pp | 100% |
+| LRB small | 8 | kpes2 | 0.709 | 0.676 | +3.3 pp | 100% |
+| LRB small | 8 | kpes2_blend | 0.706 | 0.673 | +3.2 pp | 100% |
+
+**Reading.** On HELM the minimax selectors (KPES-2, its blend, Saturate) are optimistic by +2.4 to +12.1 pp, while the pooled selectors (greedy coverage, pairwise-diverse) are within −1.8 to +3.1 pp, and KPES-2’s worst calibration subject is the worst test subject in only 0–60% of seeds. This is direct evidence that minimax selection over 57 small groups overfits the identity of the worst group. On LRB (18 larger groups) the optimism is smaller (+3 to +5 pp) and the worst group is stable (80–100%).
+
 ## What this means for the paper (honest reading)
 
 1. **Supported:**
