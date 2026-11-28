@@ -1,0 +1,18 @@
+key,role,title,venue,pdf_url
+kim2025correlated,foundational competitor,Correlated Errors in Large Language Models,ICML 2025,https://raw.githubusercontent.com/mlresearch/v267/main/assets/kim25e/kim25e.pdf
+wright2026whose,theme competitor,What and Whose Knowledge? (epistemic diversity),EMNLP 2026,https://aclanthology.org/2026.emnlp-main.1542.pdf
+correlation_mirage2026,rules out copula novelty,The Correlation Mirage,EMNLP 2026,https://aclanthology.org/2026.emnlp-main.2046.pdf
+tekin2026rlfocal,algorithmic competitor (essential baseline),RL-Focal,ICML 2026,https://raw.githubusercontent.com/mlresearch/v306/main/assets/tekin26a/tekin26a.pdf
+dfpe2026,direct baseline,DFPE: diversity-aware model selection,EACL Findings 2026,https://aclanthology.org/2026.findings-eacl.282.pdf
+complementary_moa2026,closest competitor (reproduce first),Mixture of Complementary Agents,arXiv 2605.24048,https://arxiv.org/pdf/2605.24048
+diversity_collapse2026,aggregation failures,Diversity Collapse in Multi-Agent LLM Systems,ACL Findings 2026,https://aclanthology.org/2026.findings-acl.13.pdf
+core2026,aggregation baseline,CoRE: consistency-based ensemble aggregation,EACL Findings 2026,https://aclanthology.org/2026.findings-eacl.182.pdf
+ijcai2026survey,taxonomy,Harnessing Multiple Large Language Models (survey),IJCAI 2026,https://www.ijcai.org/proceedings/2026/0867.pdf
+krause2008robust,robust coverage baseline (Saturate),Robust Submodular Observation Selection,JMLR 2008,https://www.jmlr.org/papers/volume9/krause08b/krause08b.pdf
+wang2024moa,baseline,Mixture-of-Agents Enhances Large Language Model Capabilities,arXiv 2406.04692,https://arxiv.org/pdf/2406.04692
+wang2023selfconsistency,baseline,Self-Consistency Improves Chain of Thought Reasoning,ICLR 2023,https://arxiv.org/pdf/2203.11171
+sagawa2020groupdro,method ingredient,Distributionally Robust Neural Networks (Group DRO),ICLR 2020,https://arxiv.org/pdf/1911.08731
+hu2024routerbench,dataset,RouterBench,arXiv 2403.12031,https://arxiv.org/pdf/2403.12031
+chiu2025culturalbench,dataset,CulturalBench,ACL 2025,https://aclanthology.org/2025.acl-long.1247.pdf
+myung2024blend,dataset,BLEnD,NeurIPS D&B 2024,https://arxiv.org/pdf/2406.09948
+singh2024globalmmlu,dataset,Global-MMLU,arXiv 2412.03304,https://arxiv.org/pdf/2412.03304

@@ -1,0 +1,18 @@
+key,status,url
+kim2025correlated,ok 5122KB,https://raw.githubusercontent.com/mlresearch/v267/main/assets/kim25e/kim25e.pdf
+wright2026whose,cached,https://aclanthology.org/2026.emnlp-main.1542.pdf
+correlation_mirage2026,cached,https://aclanthology.org/2026.emnlp-main.2046.pdf
+tekin2026rlfocal,ok 8391KB,https://raw.githubusercontent.com/mlresearch/v306/main/assets/tekin26a/tekin26a.pdf
+dfpe2026,cached,https://aclanthology.org/2026.findings-eacl.282.pdf
+complementary_moa2026,cached,https://arxiv.org/pdf/2605.24048
+diversity_collapse2026,cached,https://aclanthology.org/2026.findings-acl.13.pdf
+core2026,cached,https://aclanthology.org/2026.findings-eacl.182.pdf
+ijcai2026survey,cached,https://www.ijcai.org/proceedings/2026/0867.pdf
+krause2008robust,cached,https://www.jmlr.org/papers/volume9/krause08b/krause08b.pdf
+wang2024moa,cached,https://arxiv.org/pdf/2406.04692
+wang2023selfconsistency,cached,https://arxiv.org/pdf/2203.11171
+sagawa2020groupdro,cached,https://arxiv.org/pdf/1911.08731
+hu2024routerbench,cached,https://arxiv.org/pdf/2403.12031
+chiu2025culturalbench,cached,https://aclanthology.org/2025.acl-long.1247.pdf
+myung2024blend,cached,https://arxiv.org/pdf/2406.09948
+singh2024globalmmlu,cached,https://arxiv.org/pdf/2412.03304
