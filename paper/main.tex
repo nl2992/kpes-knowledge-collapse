@@ -156,7 +156,14 @@ suppression share, $k{=}8$ & 63\% & 58\% & 54\% \\
 \label{tab:decomp}
 \end{table}
 
-Table~\ref{tab:decomp} shows that suppression grows with $k$ and is the majority of error at $k{=}8$ everywhere. On the flagship pool, plurality over eight frontier models is \emph{worse} than the single best model (.539 vs .590).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_decomp.pdf}
+\caption{Ensemble error under plurality vote, split into unavailability (no selected model correct) and suppression (some selected model correct, vote wrong). In each pair, the left bar is top-$k$ by accuracy and the right bar is greedy coverage selection; test-set means over 5 seeds. Coverage selection shrinks unavailability on HELM, but the freed-up correct answers are largely suppressed.}
+\label{fig:decomp}
+\end{figure*}
+
+Table~\ref{tab:decomp} and Figure~\ref{fig:decomp} show that suppression grows with $k$ and is the majority of error at $k{=}8$ everywhere. On the flagship pool, plurality over eight frontier models is \emph{worse} than the single best model (.539 vs .590).
 On MMLU, the accuracy that top-$k$ gains over coverage-selected ensembles comes almost entirely from suppression: at $k{=}8$, greedy coverage has 2.0 points less unavailability than top-$k$ but 5.4 points more suppression.
 The mechanism depends on answer format. On multiple-choice questions, 74--95\% of suppressed answers are outvoted by a shared wrong letter; on code, most are lost ties among distinct correct programs, and at $k{=}8$ a further 36--46\% have correct support fragmented across strings.
 
@@ -194,5 +201,12 @@ Our evidence suggests that, in current model pools, knowledge preservation in en
 Limitations: we use cached outputs only; MMLU label noise caps some subjects (all 79 models together cover only 87\% of virology); LRB groups are whole datasets and the two pools cover different datasets; the Turkmen et al.\ baseline is adapted to multi-way answers and plurality decoding; and the best-combination tables in the appendix are selected on test and are exploratory.
 
 \bibliography{references}
+
+\appendix
+\section{Additional results}
+\label{sec:appendix}
+Tables~\ref{tab:e5}--\ref{tab:named} are generated from the tracked summary files by \texttt{experiments/make\_paper\_tables.py}.
+
+\input{tables_appendix}
 
 \end{document}
