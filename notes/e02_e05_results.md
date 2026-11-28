@@ -302,6 +302,48 @@ Per subject (k = 5, 20 subsets, 1,000 resamples):
 | 1000 | 5 | 0.598 | 0.598 | 0.597 | 0.597 | 0.597 | 0.590 | turkmen_greedy_mi 0.597 | +0.1 [-0.8, +1.1] |
 | 1000 | 8 | 0.660 | 0.662 | 0.662 | 0.662 | 0.662 | 0.658 | turkmen_greedy_mi 0.665 | -0.5 [-1.3, +0.3] |
 
+
+## Fix attempts for the negative O3/O4 results (added 2026-11-28, before ARIS round 1)
+
+The user asked for this before anything was written off: try pooling or regularising the group estimates.
+- `kpes2_discipline`: KPES-2 with the groups pooled into disciplines (4 MMLU categories; 5 LRB domains).
+- `kpes2_blend`: worst-group joint failure + λ × mean pairwise error correlation. λ ∈ {0, 0.25, 1} is chosen by worst-group coverage on a 75/25 split *inside calibration*, then the selection is refit on all calibration questions.
+
+Worst-group test coverage, E5 natural sampling (mean of 50 replicates); full-calibration results are in `e04_summary*.json`:
+
+| bench | n_cal | k | KPES-2 | KPES-3 | KPES-2 discipline | KPES-2 blend | pairwise-diverse | greedy coverage | top-k |
+|---|---|---|---|---|---|---|---|---|---|
+| HELM | 50 | 3 | 0.625 | 0.624 | 0.620 | 0.630 | 0.648 | 0.615 | 0.612 |
+| HELM | 50 | 5 | 0.674 | 0.672 | 0.667 | 0.715 | 0.728 | 0.662 | 0.645 |
+| HELM | 50 | 8 | 0.731 | 0.731 | 0.724 | 0.771 | 0.778 | 0.683 | 0.668 |
+| HELM | 100 | 3 | 0.628 | 0.630 | 0.623 | 0.618 | 0.675 | 0.623 | 0.604 |
+| HELM | 100 | 5 | 0.695 | 0.691 | 0.694 | 0.701 | 0.746 | 0.673 | 0.630 |
+| HELM | 100 | 8 | 0.726 | 0.724 | 0.728 | 0.766 | 0.797 | 0.696 | 0.654 |
+| HELM | 250 | 3 | 0.643 | 0.640 | 0.636 | 0.645 | 0.696 | 0.624 | 0.603 |
+| HELM | 250 | 5 | 0.701 | 0.702 | 0.701 | 0.708 | 0.773 | 0.688 | 0.625 |
+| HELM | 250 | 8 | 0.755 | 0.752 | 0.747 | 0.773 | 0.806 | 0.723 | 0.637 |
+| HELM | 1000 | 3 | 0.643 | 0.637 | 0.638 | 0.651 | 0.680 | 0.629 | 0.603 |
+| HELM | 1000 | 5 | 0.736 | 0.733 | 0.717 | 0.736 | 0.766 | 0.715 | 0.630 |
+| HELM | 1000 | 8 | 0.785 | 0.783 | 0.781 | 0.791 | 0.822 | 0.770 | 0.634 |
+| LRB small | 50 | 3 | 0.521 | 0.517 | 0.514 | 0.524 | 0.523 | 0.523 | 0.517 |
+| LRB small | 50 | 5 | 0.603 | 0.603 | 0.603 | 0.605 | 0.607 | 0.595 | 0.591 |
+| LRB small | 50 | 8 | 0.669 | 0.669 | 0.671 | 0.665 | 0.666 | 0.654 | 0.657 |
+| LRB small | 100 | 3 | 0.527 | 0.526 | 0.518 | 0.522 | 0.522 | 0.525 | 0.518 |
+| LRB small | 100 | 5 | 0.605 | 0.607 | 0.604 | 0.604 | 0.604 | 0.598 | 0.589 |
+| LRB small | 100 | 8 | 0.671 | 0.672 | 0.669 | 0.667 | 0.666 | 0.658 | 0.657 |
+| LRB small | 250 | 3 | 0.528 | 0.530 | 0.525 | 0.528 | 0.524 | 0.521 | 0.514 |
+| LRB small | 250 | 5 | 0.602 | 0.604 | 0.601 | 0.601 | 0.603 | 0.593 | 0.590 |
+| LRB small | 250 | 8 | 0.662 | 0.663 | 0.662 | 0.660 | 0.666 | 0.660 | 0.656 |
+| LRB small | 1000 | 3 | 0.533 | 0.526 | 0.531 | 0.529 | 0.523 | 0.525 | 0.518 |
+| LRB small | 1000 | 5 | 0.599 | 0.596 | 0.600 | 0.599 | 0.599 | 0.595 | 0.591 |
+| LRB small | 1000 | 8 | 0.657 | 0.655 | 0.662 | 0.661 | 0.665 | 0.656 | 0.661 |
+
+**Reading.**
+- Pooling into disciplines does not help: within ±1 pp of KPES-2. A discipline-level minimax still has to protect individual subjects it cannot see.
+- Blending with pairwise diversity helps under scarce calibration on HELM: +4.1 pp at n_cal = 50, k = 5 (0.674 → 0.715), and +4.0 pp at n_cal = 50 / 100, k = 8. It still stays below plain pairwise-diverse, and λ tends to the top of the grid.
+- So the pooled diversity statistic carries the generalisation, and the worst-group term adds nothing measurable on held-out subjects.
+- At full calibration (E4), neither variant beats the strongest baseline by 2 pp on any bench, so O3 stays a fail.
+
 ## What this means for the paper (honest reading)
 
 1. **Supported:**
