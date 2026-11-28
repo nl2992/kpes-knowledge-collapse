@@ -28,3 +28,17 @@ def test_counterexample_same_pairwise_different_joint_failure():
     assert np.isclose(pairwise_maxent_failure(E_b, S), 0.125, atol=1e-6)
     assert np.isclose(excess_over_pairwise(E_b, S), 0.125, atol=1e-6)
     assert np.isclose(excess_over_pairwise(E_a, S), 0.0, atol=1e-6)
+
+
+def test_batched_maxent_matches_single_fit():
+    import numpy as np
+
+    from kpes.dependence import maxent_allwrong_batch, pairwise_maxent_failure, pattern_index
+
+    rng = np.random.default_rng(5)
+    z = rng.normal(size=(3000, 1))
+    E = (z + rng.normal(size=(3000, 4)) > 0.8).astype(np.int8)
+    S = (0, 1, 2, 3)
+    probs = np.bincount(pattern_index(E, S), minlength=16)[None] / len(E)
+    r, resid, _ = maxent_allwrong_batch(probs, 4)
+    assert abs(r[0] - pairwise_maxent_failure(E, S)) < 1e-6 and resid[0] < 1e-8

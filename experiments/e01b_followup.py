@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from kpes.data import load_helm_mmlu
-from kpes.dependence import collective_failure, pairwise_maxent_failure
+from kpes.dependence import collective_failure, maxent_allwrong_batch, pairwise_maxent_failure, pattern_index
 from kpes.irt import fit_abilities, fit_irt, irt_collective_failure, irt_error_probs
 
 HERE = Path(__file__).resolve().parent
@@ -131,15 +131,117 @@ def part_redux(d, rng, ks=(3, 5, 8), n_subsets=300):
     return out
 
 
+def _boot_weights(n, n_boot, rng):
+    return rng.multinomial(n, np.full(n, 1 / n), size=n_boot).astype(float)  # (B, n)
+
+
+def _pooled_ratios(E, Q, subsets, k, W):
+    """Pooled-over-subsets R_emp, R_pair, R_irt for the point estimate (row 0) and each
+    bootstrap weight row of W. Returns dict of (1 + B,) arrays plus max residual."""
+    n = E.shape[0]
+    Wall = np.vstack([np.ones((1, n)), W])
+    tot = Wall.sum(1)
+    emp = np.zeros(len(Wall)); pair = np.zeros(len(Wall)); irt = np.zeros(len(Wall))
+    max_resid = 0.0
+    for S in subsets:
+        pat = pattern_index(E, S)
+        onehot = np.zeros((n, 2 ** k)); onehot[np.arange(n), pat] = 1
+        probs = (Wall @ onehot) / tot[:, None]
+        r, resid, _ = maxent_allwrong_batch(probs, k, iters=1000, tol=1e-8)
+        emp += probs[:, -1]
+        pair += r
+        irt += (Wall @ np.prod(Q[:, list(S)], axis=1)) / tot
+        max_resid = max(max_resid, float(resid.max()))
+    return emp, pair, irt, max_resid
+
+
+def _r1_task(args):
+    E, Q, subsets, k, n_boot, wseed = args
+    W = _boot_weights(E.shape[0], n_boot, np.random.default_rng(wseed))
+    return _pooled_ratios(E, Q, subsets, k, W)
+
+
+def _ci(x):
+    return [float(v) for v in np.percentile(x, [2.5, 97.5])]
+
+
+def part_r1(d, rng, ks=(3, 5, 8), n_global=(100, 100, 20), k_subj=5, n_subj_sets=20, n_boot=1000, folds=5, workers=20):
+    """R1: 2PL IRT (d=1, cross-fitted) vs pairwise max-ent vs empirical, globally and per
+    subject, 1,000 question-level bootstrap resamples (IRT item parameters held fixed
+    within the bootstrap; max-ent refitted in every resample, IPF capped at 1,000 sweeps), max-ent residuals logged."""
+    E = d.E.astype(np.int8)
+    A = 1.0 - E
+    M = E.shape[1]
+    fold_of = rng.permutation(np.arange(M) % folds)
+    Q = np.zeros(E.shape)
+    for f in range(folds):
+        tr, te = np.where(fold_of != f)[0], np.where(fold_of == f)[0]
+        alpha, c, _ = fit_irt(A[:, tr], d=1, seed=f)
+        Q[:, te] = irt_error_probs(alpha, c, fit_abilities(A[:, te], alpha, c))
+    print("IRT fitted")
+
+    def draw(k, count):
+        out = []
+        for t in range(count):
+            members = np.where(fold_of == t % folds)[0]
+            out.append(tuple(sorted(rng.choice(members, k, replace=False))))
+        return out
+
+    res = {"n_boot": n_boot, "irt": "2PL (d=1), 5-fold cross-fitted over models", "global": {}, "subjects": []}
+    from concurrent.futures import ProcessPoolExecutor
+    subsets = draw(k_subj, n_subj_sets)
+    subjects = list(np.unique(d.groups))
+    global_sets = {k: draw(k, cnt) for k, cnt in zip(ks, n_global)}
+    with ProcessPoolExecutor(workers) as ex:
+        subj_tasks = []
+        for si, subj in enumerate(subjects):
+            idx = np.where(d.groups == subj)[0]
+            subj_tasks.append(ex.submit(_r1_task, (E[idx], Q[idx], subsets, k_subj, n_boot, 1000 + si)))
+        glob_tasks = {k: [ex.submit(_r1_task, (E, Q, [S], k, n_boot, 50 + k)) for S in global_sets[k]] for k in ks}
+        for si, (subj, fut) in enumerate(zip(subjects, subj_tasks)):
+            emp, pair, irt, mr = fut.result()
+            rp, ri = emp / pair, emp / irt
+            row = dict(subject=subj, n=int((d.groups == subj).sum()), R_emp=emp[0] / n_subj_sets, ratio_pair=rp[0],
+                       ci_pair=_ci(rp[1:]), ratio_irt=ri[0], ci_irt=_ci(ri[1:]), max_maxent_residual=mr,
+                       better_fit="irt" if abs(np.log(ri[0])) < abs(np.log(rp[0])) else "pairwise")
+            res["subjects"].append(row)
+            print(f"{subj:40s} n={row['n']:5d} pair={rp[0]:.3f} {row['ci_pair']} irt={ri[0]:.3f} {row['ci_irt']} -> {row['better_fit']}", flush=True)
+        for k in ks:  # same bootstrap weights (seed 50 + k) across subsets of one k, so sums are paired
+            parts = [f.result() for f in glob_tasks[k]]
+            emp, pair, irt = (sum(p[i] for p in parts) for i in range(3))
+            mr = max(p[3] for p in parts)
+            cnt = len(parts)
+            rp, ri = emp / pair, emp / irt
+            res["global"][k] = {"n_subsets": cnt, "R_emp": emp[0] / cnt, "R_pair": pair[0] / cnt, "R_irt": irt[0] / cnt,
+                                "ratio_pair": rp[0], "ci_pair": _ci(rp[1:]), "ratio_irt": ri[0], "ci_irt": _ci(ri[1:]),
+                                "max_maxent_residual": mr}
+            print(k, res["global"][k], flush=True)
+    sj = res["subjects"]
+    res["subject_summary"] = {
+        "k": k_subj, "n_subsets": n_subj_sets, "n_subjects": len(sj),
+        "better_fit_counts": {m: sum(r["better_fit"] == m for r in sj) for m in ("irt", "pairwise")},
+        "n_emp_exceeds_both_ci_gt_1": sum(r["ci_pair"][0] > 1 and r["ci_irt"][0] > 1 for r in sj),
+        "n_emp_exceeds_pair_ci_gt_1": sum(r["ci_pair"][0] > 1 for r in sj),
+        "n_emp_exceeds_irt_ci_gt_1": sum(r["ci_irt"][0] > 1 for r in sj),
+        "n_emp_below_pair_ci_lt_1": sum(r["ci_pair"][1] < 1 for r in sj),
+        "n_emp_below_irt_ci_lt_1": sum(r["ci_irt"][1] < 1 for r in sj),
+        "median_ratio_pair": float(np.median([r["ratio_pair"] for r in sj])),
+        "median_ratio_irt": float(np.median([r["ratio_irt"] for r in sj])),
+        "max_maxent_residual": max(r["max_maxent_residual"] for r in sj),
+    }
+    pd.DataFrame(sj).to_parquet(OUT / "r1_subjects.parquet")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=["irt", "subject", "redux"], required=True)
+    ap.add_argument("--part", choices=["irt", "subject", "redux", "r1"], required=True)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(args.seed)
     d = load_helm_mmlu()
-    res = {"irt": part_irt, "subject": part_subject, "redux": part_redux}[args.part](d, rng)
+    res = {"irt": part_irt, "subject": part_subject, "redux": part_redux, "r1": part_r1}[args.part](d, rng)
     (HERE / f"e01b_{args.part}_summary.json").write_text(json.dumps(res, indent=1, default=float))
     print(json.dumps(res, indent=1, default=float))
 

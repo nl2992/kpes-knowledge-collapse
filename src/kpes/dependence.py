@@ -60,6 +60,35 @@ def pairwise_maxent_failure(E: np.ndarray, S, iters: int = 2000, tol: float = 1e
     return float(p[-1])  # last state = all ones = all wrong
 
 
+def pattern_index(E: np.ndarray, S) -> np.ndarray:
+    """(n,) index of each item's error pattern over S, in _states(k) order (all-wrong = 2^k - 1)."""
+    X = E[:, list(S)].astype(np.int64)
+    return X @ (1 << np.arange(X.shape[1])[::-1])
+
+
+def maxent_allwrong_batch(probs: np.ndarray, k: int, iters: int = 3000, tol: float = 1e-9):
+    """Batched pairwise max-ent fit. probs: (B, 2^k) empirical pattern distributions.
+    Returns (P(all wrong) (B,), final max moment residual (B,), sweeps used)."""
+    st = _states(k)
+    pairs = list(itertools.combinations(range(k), 2))
+    feats = np.concatenate([st] + [st[:, [a]] * st[:, [b]] for a, b in pairs], axis=1)
+    target = np.clip(probs @ feats, 1e-12, 1 - 1e-12)  # (B, F)
+    p = np.full(probs.shape, 1.0 / probs.shape[1])
+    for sweep in range(1, iters + 1):
+        for j in range(feats.shape[1]):
+            f = feats[:, j]
+            cur = np.clip(p @ f, 1e-12, 1 - 1e-12)
+            t = target[:, j]
+            lo = (1 - t) / (1 - cur)
+            p *= lo[:, None] + np.outer(t / cur - lo, f)
+        if sweep % 10 == 0 or sweep == iters:
+            resid = np.abs(p @ feats - target).max(1)
+            if resid.max() < tol:
+                break
+    resid = np.abs(p @ feats - target).max(1)
+    return p[:, -1], resid, sweep
+
+
 def excess_over_pairwise(E: np.ndarray, S) -> float:
     """Empirical R(S) minus the pairwise-max-ent prediction (positive = higher-order risk)."""
     return collective_failure(E, S) - pairwise_maxent_failure(E, S)
