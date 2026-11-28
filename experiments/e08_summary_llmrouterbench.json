@@ -76,6 +76,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7179194869967936,
+     "acc_worst": 0.3697841726618705,
+     "acc_worst5": 0.5208502542833549,
+     "cov_overall": 0.7889561809761311,
+     "dec_unavailable": 0.2110438190238689,
+     "dec_suppressed": 0.07103669397933737,
+     "dec_suppression_share_of_error": 0.2517384785252307,
+     "dec_worst_acc": 0.3697841726618705,
+     "dec_worst_unavailable": 0.5496402877697841,
+     "dec_worst_suppressed": 0.08057553956834532,
+     "recovered": 0.002162162162162162,
+     "broken": 0.00039545229856648536
+    },
     "stacked_logistic": {
      "acc_overall": 0.7180619878874243,
      "acc_worst": 0.3697841726618705,
@@ -175,6 +189,20 @@
      "dec_worst_suppressed": 0.1237410071942446,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.6909155682223014,
+     "acc_worst": 0.3899280575539568,
+     "acc_worst5": 0.47596349896145196,
+     "cov_overall": 0.759244745279658,
+     "dec_unavailable": 0.24075525472034204,
+     "dec_suppressed": 0.06832917705735661,
+     "dec_suppression_share_of_error": 0.22116403538346713,
+     "dec_worst_acc": 0.3899280575539568,
+     "dec_worst_unavailable": 0.5179856115107914,
+     "dec_worst_suppressed": 0.0920863309352518,
+     "recovered": 0.26862791765872407,
+     "broken": 0.018055075696400906
     },
     "stacked_logistic": {
      "acc_overall": 0.6825792661204132,
@@ -276,6 +304,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7143569647310295,
+     "acc_worst": 0.3697841726618705,
+     "acc_worst5": 0.5168487900980969,
+     "cov_overall": 0.7669397933737085,
+     "dec_unavailable": 0.2330602066262914,
+     "dec_suppressed": 0.05258282864267901,
+     "dec_suppression_share_of_error": 0.18414203928661824,
+     "dec_worst_acc": 0.3697841726618705,
+     "dec_worst_unavailable": 0.5410071942446043,
+     "dec_worst_suppressed": 0.08920863309352518,
+     "recovered": 0.0,
+     "broken": 0.001194840610474155
+    },
     "stacked_logistic": {
      "acc_overall": 0.7143569647310295,
      "acc_worst": 0.3697841726618705,
@@ -375,6 +417,20 @@
      "dec_worst_suppressed": 0.08057553956834532,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.7179194869967936,
+     "acc_worst": 0.3697841726618705,
+     "acc_worst5": 0.5208502542833549,
+     "cov_overall": 0.7889561809761311,
+     "dec_unavailable": 0.2110438190238689,
+     "dec_suppressed": 0.07103669397933737,
+     "dec_suppression_share_of_error": 0.2517384785252307,
+     "dec_worst_acc": 0.3697841726618705,
+     "dec_worst_unavailable": 0.5496402877697841,
+     "dec_worst_suppressed": 0.08057553956834532,
+     "recovered": 0.002162162162162162,
+     "broken": 0.00039545229856648536
     },
     "stacked_logistic": {
      "acc_overall": 0.7180619878874243,
@@ -478,6 +534,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7187032418952619,
+     "acc_worst": 0.37985611510791367,
+     "acc_worst5": 0.5268214529396245,
+     "cov_overall": 0.828927680798005,
+     "dec_unavailable": 0.171072319201995,
+     "dec_suppressed": 0.11022443890274314,
+     "dec_suppression_share_of_error": 0.39174191080106197,
+     "dec_worst_acc": 0.37985611510791367,
+     "dec_worst_unavailable": 0.48920863309352514,
+     "dec_worst_suppressed": 0.13093525179856114,
+     "recovered": 0.05755217543868611,
+     "broken": 0.013990979128960959
+    },
     "stacked_logistic": {
      "acc_overall": 0.7226220163876025,
      "acc_worst": 0.37841726618705035,
@@ -577,6 +647,20 @@
      "dec_worst_suppressed": 0.14820143884892087,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.6957605985037406,
+     "acc_worst": 0.3841726618705036,
+     "acc_worst5": 0.48634589944112616,
+     "cov_overall": 0.7967937299608122,
+     "dec_unavailable": 0.20320627003918776,
+     "dec_suppressed": 0.10110438190238688,
+     "dec_suppression_share_of_error": 0.3323447340308821,
+     "dec_worst_acc": 0.3841726618705036,
+     "dec_worst_unavailable": 0.47050359712230216,
+     "dec_worst_suppressed": 0.14532374100719425,
+     "recovered": 0.2430021045869673,
+     "broken": 0.02500816953239962
     },
     "stacked_logistic": {
      "acc_overall": 0.6891343070894193,
@@ -678,6 +762,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7209120057000356,
+     "acc_worst": 0.3697841726618705,
+     "acc_worst5": 0.5250335734032594,
+     "cov_overall": 0.798503740648379,
+     "dec_unavailable": 0.20149625935162097,
+     "dec_suppressed": 0.07759173494834343,
+     "dec_suppression_share_of_error": 0.2779944247403926,
+     "dec_worst_acc": 0.3697841726618705,
+     "dec_worst_unavailable": 0.4776978417266188,
+     "dec_worst_suppressed": 0.1525179856115108,
+     "recovered": 0.4661530666279208,
+     "broken": 0.0343959924219664
+    },
     "stacked_logistic": {
      "acc_overall": 0.7158532240826505,
      "acc_worst": 0.3697841726618705,
@@ -777,6 +875,20 @@
      "dec_worst_suppressed": 0.2699823917090104,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.7202707516921981,
+     "acc_worst": 0.3648136036625245,
+     "acc_worst5": 0.4627258719989725,
+     "cov_overall": 0.8220876380477378,
+     "dec_unavailable": 0.1779123619522622,
+     "dec_suppressed": 0.10181688635553972,
+     "dec_suppression_share_of_error": 0.36384700442494766,
+     "dec_worst_acc": 0.3648136036625245,
+     "dec_worst_unavailable": 0.43902332679311096,
+     "dec_worst_suppressed": 0.1961630695443645,
+     "recovered": 0.06381471931369959,
+     "broken": 0.008316548018688783
     },
     "stacked_logistic": {
      "acc_overall": 0.7203420021375134,
@@ -880,6 +992,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7236907730673316,
+     "acc_worst": 0.38094615216917377,
+     "acc_worst5": 0.5037034592336365,
+     "cov_overall": 0.8640541503384396,
+     "dec_unavailable": 0.13594584966156037,
+     "dec_suppressed": 0.14036337727110793,
+     "dec_suppression_share_of_error": 0.5078298047814488,
+     "dec_worst_acc": 0.38094615216917377,
+     "dec_worst_unavailable": 0.3566165249618487,
+     "dec_worst_suppressed": 0.26243732286897753,
+     "recovered": 0.18206522496761507,
+     "broken": 0.027826670162342193
+    },
     "stacked_logistic": {
      "acc_overall": 0.716708229426434,
      "acc_worst": 0.33216213043551174,
@@ -979,6 +1105,20 @@
      "dec_worst_suppressed": 0.4235401049789539,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.708941930887068,
+     "acc_worst": 0.4086330935251799,
+     "acc_worst5": 0.5189692904185572,
+     "cov_overall": 0.8448165301033133,
+     "dec_unavailable": 0.15518346989668685,
+     "dec_suppressed": 0.1358745992162451,
+     "dec_suppression_share_of_error": 0.4668539173388373,
+     "dec_worst_acc": 0.4086330935251799,
+     "dec_worst_unavailable": 0.39280575539568346,
+     "dec_worst_suppressed": 0.1985611510791367,
+     "recovered": 0.2714844676986954,
+     "broken": 0.03741636524721717
     },
     "stacked_logistic": {
      "acc_overall": 0.7036693979337371,
@@ -1080,6 +1220,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7186319914499466,
+     "acc_worst": 0.3697841726618705,
+     "acc_worst5": 0.5225926500989214,
+     "cov_overall": 0.8225863911649448,
+     "dec_unavailable": 0.17741360883505522,
+     "dec_suppressed": 0.10395439971499823,
+     "dec_suppression_share_of_error": 0.36957080659780217,
+     "dec_worst_acc": 0.3697841726618705,
+     "dec_worst_unavailable": 0.41007194244604317,
+     "dec_worst_suppressed": 0.22014388489208633,
+     "recovered": 0.366928238641552,
+     "broken": 0.03098347003203323
+    },
     "stacked_logistic": {
      "acc_overall": 0.7157819736373352,
      "acc_worst": 0.3697841726618705,
@@ -1179,6 +1333,20 @@
      "dec_worst_suppressed": 0.3995820965605138,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.7296045600285002,
+     "acc_worst": 0.3712230215827338,
+     "acc_worst5": 0.49257896556505437,
+     "cov_overall": 0.8547915924474528,
+     "dec_unavailable": 0.14520840755254721,
+     "dec_suppressed": 0.12518703241895263,
+     "dec_suppression_share_of_error": 0.46286145239856474,
+     "dec_worst_acc": 0.3712230215827338,
+     "dec_worst_unavailable": 0.4057553956834533,
+     "dec_worst_suppressed": 0.22302158273381295,
+     "recovered": 0.23502171199098515,
+     "broken": 0.03308975193883938
     },
     "stacked_logistic": {
      "acc_overall": 0.726540790879943,
@@ -1282,6 +1450,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7248307801923761,
+     "acc_worst": 0.3739263134946588,
+     "acc_worst5": 0.4815382566033136,
+     "cov_overall": 0.8902030637691485,
+     "dec_unavailable": 0.10979693623085145,
+     "dec_suppressed": 0.16537228357677236,
+     "dec_suppression_share_of_error": 0.6009581115212308,
+     "dec_worst_acc": 0.3739263134946588,
+     "dec_worst_unavailable": 0.22999781992587748,
+     "dec_worst_suppressed": 0.39607586657946375,
+     "recovered": 0.20285303986503722,
+     "broken": 0.04216944825068124
+    },
     "stacked_logistic": {
      "acc_overall": 0.7247595297470609,
      "acc_worst": 0.3566601264442991,
@@ -1381,6 +1563,20 @@
      "dec_worst_suppressed": 0.6195804195804195,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.7167794798717492,
+     "acc_worst": 0.4086330935251799,
+     "acc_worst5": 0.5203662678348527,
+     "cov_overall": 0.8790167438546492,
+     "dec_unavailable": 0.12098325614535091,
+     "dec_suppressed": 0.1622372639828999,
+     "dec_suppression_share_of_error": 0.5727681177382534,
+     "dec_worst_acc": 0.4086330935251799,
+     "dec_worst_unavailable": 0.3237410071942446,
+     "dec_worst_suppressed": 0.26762589928057556,
+     "recovered": 0.3082831250511774,
+     "broken": 0.04737937612068469
     },
     "stacked_logistic": {
      "acc_overall": 0.7112931955824724,
@@ -1482,6 +1678,20 @@
      "recovered": 0.0,
      "broken": 0.0
     },
+    "stacked_discipline": {
+     "acc_overall": 0.7240470252939081,
+     "acc_worst": 0.381294964028777,
+     "acc_worst5": 0.5194971029882558,
+     "cov_overall": 0.8657641610260065,
+     "dec_unavailable": 0.13423583897399358,
+     "dec_suppressed": 0.14171713573209832,
+     "dec_suppression_share_of_error": 0.5134232342855414,
+     "dec_worst_acc": 0.381294964028777,
+     "dec_worst_unavailable": 0.3323741007194244,
+     "dec_worst_suppressed": 0.28633093525179854,
+     "recovered": 0.3318120081311471,
+     "broken": 0.04392813405408073
+    },
     "stacked_logistic": {
      "acc_overall": 0.7223370146063413,
      "acc_worst": 0.381294964028777,
@@ -1581,6 +1791,20 @@
      "dec_worst_suppressed": 0.5890909090909091,
      "recovered": 0.0,
      "broken": 0.0
+    },
+    "stacked_discipline": {
+     "acc_overall": 0.7315995724973281,
+     "acc_worst": 0.38129496402877694,
+     "acc_worst5": 0.5013829381949325,
+     "cov_overall": 0.8864267901674385,
+     "dec_unavailable": 0.11357320983256144,
+     "dec_suppressed": 0.15482721767011043,
+     "dec_suppression_share_of_error": 0.5766025511144305,
+     "dec_worst_acc": 0.38129496402877694,
+     "dec_worst_unavailable": 0.3424460431654676,
+     "dec_worst_suppressed": 0.2762589928057554,
+     "recovered": 0.2693773474008931,
+     "broken": 0.0542811783715641
     },
     "stacked_logistic": {
      "acc_overall": 0.7279657997862486,
@@ -1768,6 +1992,25 @@
     },
     {
      "selector": "greedy_coverage",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.002162162162162162,
+     "broken": 0.00039545229856648536,
+     "worst_acc_gap": {
+      "gap": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": -0.00014250089063057026,
+      "lo": -0.0004292839330245922,
+      "hi": 0.0002137513359458337
+     },
+     "pass_point": false,
+     "pass_ci": false
+    },
+    {
+     "selector": "greedy_coverage",
      "aggregator": "stacked_logistic",
      "recovered": 0.0,
      "broken": 0.0,
@@ -1876,6 +2119,25 @@
       "gap": -0.002850017812611316,
       "lo": -0.0038493053081582107,
       "hi": -0.001781261132882061
+     },
+     "pass_point": false,
+     "pass_ci": false
+    },
+    {
+     "selector": "pairwise_diverse",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.0,
+     "broken": 0.001194840610474155,
+     "worst_acc_gap": {
+      "gap": 0.0,
+      "lo": -0.0050000000000000044,
+      "hi": 0.0,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": -0.0037050231563947158,
+      "lo": -0.00470431065194161,
+      "hi": -0.0025632347702173185
      },
      "pass_point": false,
      "pass_ci": false
@@ -2006,6 +2268,25 @@
     },
     {
      "selector": "greedy_coverage",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.05755217543868611,
+     "broken": 0.013990979128960959,
+     "worst_acc_gap": {
+      "gap": 0.011421576025892565,
+      "lo": -0.012704193429946256,
+      "hi": 0.022734751575641966,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": -0.0009975062344139696,
+      "lo": -0.004846811542572181,
+      "hi": 0.002992518703241887
+     },
+     "pass_point": false,
+     "pass_ci": false
+    },
+    {
+     "selector": "greedy_coverage",
      "aggregator": "stacked_logistic",
      "recovered": 0.03355704697986577,
      "broken": 0.005034550839091807,
@@ -2114,6 +2395,25 @@
       "gap": -0.002850017812611316,
       "lo": -0.007125044531528335,
       "hi": 0.0011417883861774198
+     },
+     "pass_point": true,
+     "pass_ci": false
+    },
+    {
+     "selector": "pairwise_diverse",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.4661530666279208,
+     "broken": 0.0343959924219664,
+     "worst_acc_gap": {
+      "gap": 0.0013496335798494185,
+      "lo": -0.044149588773540076,
+      "hi": 0.012579426300747298,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": 0.0012112575703598027,
+      "lo": -0.0029212682579266027,
+      "hi": 0.005700035625222633
      },
      "pass_point": true,
      "pass_ci": false
@@ -2244,6 +2544,25 @@
     },
     {
      "selector": "greedy_coverage",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.18206522496761507,
+     "broken": 0.027826670162342193,
+     "worst_acc_gap": {
+      "gap": 0.06370176586003926,
+      "lo": 0.015484552977203376,
+      "hi": 0.10679623119641793,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": 0.0011400071250445398,
+      "lo": -0.00320627003918772,
+      "hi": 0.005058781617385088
+     },
+     "pass_point": true,
+     "pass_ci": true
+    },
+    {
+     "selector": "greedy_coverage",
      "aggregator": "stacked_logistic",
      "recovered": 0.11291184289429317,
      "broken": 0.02306527491365907,
@@ -2352,6 +2671,25 @@
       "gap": -0.006127538297114344,
       "lo": -0.011116850730317094,
       "hi": -0.001636978981118612
+     },
+     "pass_point": true,
+     "pass_ci": false
+    },
+    {
+     "selector": "pairwise_diverse",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.366928238641552,
+     "broken": 0.03098347003203323,
+     "worst_acc_gap": {
+      "gap": 0.052539786352736005,
+      "lo": -0.0011984646986532427,
+      "hi": 0.08996993422441672,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": -0.003918774492340571,
+      "lo": -0.008551834698966873,
+      "hi": 0.0004987531172069964
      },
      "pass_point": true,
      "pass_ci": false
@@ -2482,6 +2820,25 @@
     },
     {
      "selector": "greedy_coverage",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.20285303986503722,
+     "broken": 0.04216944825068124,
+     "worst_acc_gap": {
+      "gap": 0.09513843470678002,
+      "lo": 0.05657780438965196,
+      "hi": 0.15155733014051168,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": -0.003847524047025308,
+      "lo": -0.007841111506946928,
+      "hi": 0.0004987531172069958
+     },
+     "pass_point": true,
+     "pass_ci": true
+    },
+    {
+     "selector": "greedy_coverage",
      "aggregator": "stacked_logistic",
      "recovered": 0.1730224525422647,
      "broken": 0.035385365273300856,
@@ -2590,6 +2947,25 @@
       "gap": -0.003063769148557194,
       "lo": -0.007980049875311711,
       "hi": 0.0020698254364089645
+     },
+     "pass_point": true,
+     "pass_ci": true
+    },
+    {
+     "selector": "pairwise_diverse",
+     "aggregator": "stacked_discipline",
+     "recovered": 0.3318120081311471,
+     "broken": 0.04392813405408073,
+     "worst_acc_gap": {
+      "gap": 0.1025070852408982,
+      "lo": 0.04900559719621993,
+      "hi": 0.1477906830001277,
+      "ci": "bca"
+     },
+     "overall_acc_gap": {
+      "gap": -0.004631278945493445,
+      "lo": -0.009620591378696107,
+      "hi": 0.0002885643035269015
      },
      "pass_point": true,
      "pass_ci": true

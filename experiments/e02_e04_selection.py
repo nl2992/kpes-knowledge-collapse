@@ -19,17 +19,17 @@ import pandas as pd
 from kpes.protocol import covered, evaluate, grouped_split, load_bench, paired_bootstrap_gap, vote_correct
 from kpes.select import baselines as bl
 from kpes.select import competitors as cp
-from kpes.select.robust import kpes2, kpes3
+from kpes.select.robust import kpes2, kpes2_blend_cv, kpes2_discipline, kpes3
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "e02_e04"
 
 E2_METHODS = ["best_single", "topk_accuracy", "random_k", "pairwise_diverse", "greedy_coverage", "exact_coverage"]
-E4_METHODS = ["turkmen_greedy_mi", "cmoa_truth_prediction", "saturate", "cvar_groups_greedy", "kpes2", "kpes3", "exact_worst_group"]
+E4_METHODS = ["turkmen_greedy_mi", "cmoa_truth_prediction", "saturate", "cvar_groups_greedy", "kpes2", "kpes3", "kpes2_discipline", "kpes2_blend", "exact_worst_group"]
 METRICS = ["cov_overall", "cov_worst", "cov_worst5", "vote_overall", "vote_worst", "vote_worst5"]
 
 
-def selectors(c, k, rng):
+def selectors(c, k, rng, seed=0):
     out = {
         "best_single": lambda: bl.best_single(c),
         "topk_accuracy": lambda: bl.topk_accuracy(c, k),
@@ -41,6 +41,8 @@ def selectors(c, k, rng):
         "cvar_groups_greedy": lambda: cp.cvar_groups_greedy(c, k),
         "kpes2": lambda: kpes2(c, k),
         "kpes3": lambda: kpes3(c, k),
+        "kpes2_discipline": lambda: kpes2_discipline(c, k),
+        "kpes2_blend": lambda: kpes2_blend_cv(c, k, grid=(0.0, 0.25, 1.0), seed=seed)[0],
     }
     if k <= 3:
         out["exact_coverage"] = lambda: bl.exact_coverage(c, k)
@@ -73,7 +75,7 @@ def main():
         c = bl.Cal(bc)
         rng = np.random.default_rng(1000 + seed)
         for k in args.ks:
-            for name, fn in selectors(c, k, rng).items():
+            for name, fn in selectors(c, k, rng, seed).items():
                 t0 = time.time()
                 S = fn()
                 r = evaluate(bt, S, c.acc)
@@ -114,12 +116,12 @@ def main():
     # ---- E4 / O3: KPES-2 vs every baseline and vs best of Turkmen / C-MoA / Saturate
     e4 = {"table": {k: {m: v for m, v in t.items() if m in E4_METHODS} for k, t in table.items()}, "O3": {}}
     for k in args.ks:
-        cands = [m for m in E2_METHODS + E4_METHODS if m not in ("kpes2", "kpes3", "exact_worst_group", "random_k", "best_single")
+        cands = [m for m in E2_METHODS + E4_METHODS if m not in ("kpes2", "kpes3", "kpes2_discipline", "kpes2_blend", "exact_worst_group", "random_k", "best_single")
                  and (m, k, 0) in ind]
         strongest = max(cands, key=lambda m: table[k][m]["cov_worst"])
         named = max(["turkmen_greedy_mi", "cmoa_truth_prediction", "saturate"], key=lambda m: table[k][m]["cov_worst"])
         entry = {"strongest_baseline": strongest, "best_named_competitor": named}
-        for ours in ("kpes2", "kpes3"):
+        for ours in ("kpes2", "kpes3", "kpes2_discipline", "kpes2_blend"):
             for label, ref in (("vs_strongest", strongest), ("vs_named", named)):
                 entry[f"{ours}_{label}"] = {
                     "worst_cov": gap(ours, ref, k, "worst"), "worst5_cov": gap(ours, ref, k, "worst5"),

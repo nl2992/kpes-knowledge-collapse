@@ -15,6 +15,8 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 1. `paired_bootstrap_gap(..., "overall")` sorted group means before weighting them by group size. Every earlier *overall*-gap CI was therefore wrong; worst-group and worst-5 CIs were unaffected. After the fix, E2/E4 change by a few tenths of a pp overall and **no O2/O3 verdict changes**. E5 is being rerun.
 2. On LLMRouterBench, an aggregate answer used to count as correct only if it matched the *first* correct model's string. 31% of small-pool questions and 11% of flagship questions (code, math, free-form answers) have several distinct correct strings, so this under-counted voted accuracy. An answer is now correct iff some model that gave exactly that answer is scored correct. HELM is unaffected because its answers are letters.
 
+**Added before the first review: two pre-planned variants the user asked to try.** (1) `stacked_discipline`: the stacker with a per-discipline copy of the model indicators. (2) Pooled and regularised KPES-2 (`kpes2_discipline`, `kpes2_blend`; see E4/E5). That makes 8 aggregators × 4 selectors × 4 k per bench. O6 ("some aggregator passes") is a maximum over about 14 candidates per k, so a single CI-pass is weak evidence. The consistent LRB passes, across k and pools, are the robust signal.
+
 ## Headline
 
 | | HELM | LRB small | LRB flagship |
@@ -49,6 +51,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.875 / 0.527 / 0.628; rec 48% / brk 1.2% | 0.872 / 0.530 / 0.639; rec 43% / brk 2.5% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
 | dependence_adjusted | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
 | stacked_logistic | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
+| stacked_discipline | 0.873 / 0.505 / 0.615; rec 21% / brk 0.7% | 0.881 / 0.508 / 0.645; rec 36% / brk 1.1% | 0.874 / 0.505 / 0.620; rec 0% / brk 0.0% | 0.870 / 0.484 / 0.589; rec 0% / brk 0.0% |
 
 **k = 3** (oracle coverage: topk_accuracy 0.930, greedy_coverage 0.940, pairwise_diverse 0.935, kpes2 0.920)
 
@@ -61,6 +64,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.882 / 0.514 / 0.637; rec 5% / brk 0.1% | 0.873 / 0.515 / 0.634; rec 22% / brk 1.7% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.821 / 0.439 / 0.530; rec 30% / brk 1.9% |
 | dependence_adjusted | 0.883 / 0.524 / 0.639; rec 8% / brk 0.2% | 0.875 / 0.522 / 0.621; rec 20% / brk 1.3% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.821 / 0.437 / 0.541; rec 31% / brk 2.1% |
 | stacked_logistic | 0.883 / 0.524 / 0.639; rec 8% / brk 0.2% | 0.875 / 0.522 / 0.621; rec 20% / brk 1.3% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.821 / 0.447 / 0.542; rec 27% / brk 1.6% |
+| stacked_discipline | 0.884 / 0.514 / 0.653; rec 27% / brk 1.2% | 0.880 / 0.518 / 0.643; rec 33% / brk 1.8% | 0.874 / 0.505 / 0.620; rec 64% / brk 1.0% | 0.824 / 0.442 / 0.542; rec 40% / brk 2.9% |
 
 **k = 5** (oracle coverage: topk_accuracy 0.948, greedy_coverage 0.966, pairwise_diverse 0.963, kpes2 0.950)
 
@@ -73,6 +77,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.884 / 0.552 / 0.650; rec 3% / brk 0.2% | 0.874 / 0.508 / 0.635; rec 21% / brk 1.4% | 0.842 / 0.477 / 0.577; rec 42% / brk 1.3% | 0.818 / 0.440 / 0.529; rec 16% / brk 1.5% |
 | dependence_adjusted | 0.886 / 0.552 / 0.653; rec 6% / brk 0.2% | 0.875 / 0.522 / 0.621; rec 31% / brk 2.4% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.450 / 0.558; rec 27% / brk 2.8% |
 | stacked_logistic | 0.885 / 0.545 / 0.651; rec 10% / brk 0.6% | 0.873 / 0.501 / 0.623; rec 24% / brk 1.9% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.470 / 0.555; rec 22% / brk 2.0% |
+| stacked_discipline | 0.887 / 0.555 / 0.665; rec 13% / brk 0.6% | 0.878 / 0.518 / 0.643; rec 32% / brk 2.2% | 0.874 / 0.505 / 0.620; rec 61% / brk 2.0% | 0.823 / 0.450 / 0.552; rec 23% / brk 2.2% |
 
 **k = 8** (oracle coverage: topk_accuracy 0.958, greedy_coverage 0.978, pairwise_diverse 0.980, kpes2 0.973)
 
@@ -85,6 +90,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.886 / 0.554 / 0.643; rec 6% / brk 0.5% | 0.869 / 0.524 / 0.624; rec 20% / brk 1.1% | 0.860 / 0.518 / 0.607; rec 23% / brk 1.4% | 0.815 / 0.450 / 0.521; rec 14% / brk 1.4% |
 | dependence_adjusted | 0.888 / 0.549 / 0.663; rec 11% / brk 0.7% | 0.880 / 0.536 / 0.645; rec 34% / brk 1.9% | 0.873 / 0.517 / 0.623; rec 37% / brk 2.1% | 0.830 / 0.468 / 0.551; rec 28% / brk 2.6% |
 | stacked_logistic | 0.888 / 0.549 / 0.661; rec 11% / brk 0.7% | 0.879 / 0.527 / 0.643; rec 33% / brk 1.8% | 0.873 / 0.515 / 0.618; rec 35% / brk 1.8% | 0.832 / 0.468 / 0.558; rec 27% / brk 2.2% |
+| stacked_discipline | 0.891 / 0.559 / 0.671; rec 15% / brk 0.7% | 0.882 / 0.530 / 0.651; rec 34% / brk 1.7% | 0.876 / 0.521 / 0.639; rec 38% / brk 1.9% | 0.832 / 0.462 / 0.550; rec 28% / brk 2.3% |
 
 ### Decomposition with plurality: top-k minus selector (pp)
 
@@ -109,10 +115,12 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 |---|---|---|---|---|---|---|
 | 2 | greedy_coverage | dawid_skene | 43% | +2.4 [+0.1, +8.1] | -0.2 [-0.5, +0.1] | yes |
 | 2 | greedy_coverage | discipline_competence | 36% | +0.3 [-7.7, +6.3] | +0.7 [+0.4, +0.9] | no |
+| 2 | greedy_coverage | stacked_discipline | 36% | +0.3 [-7.7, +6.3] | +0.7 [+0.4, +0.9] | no |
 | 2 | greedy_coverage | subject_competence | 41% | +0.3 [-7.2, +6.3] | +0.5 [+0.2, +0.8] | no |
 | 3 | greedy_coverage | dawid_skene | 22% | +0.6 [-4.4, +5.9] | -0.8 [-1.2, -0.5] | no |
 | 3 | greedy_coverage | dependence_adjusted | 20% | +1.3 [-1.2, +7.1] | -0.6 [-0.9, -0.3] | no |
 | 3 | greedy_coverage | discipline_competence | 32% | +0.9 [-5.1, +7.3] | -0.1 [-0.4, +0.3] | no |
+| 3 | greedy_coverage | stacked_discipline | 33% | +0.9 [-5.1, +7.3] | -0.1 [-0.5, +0.2] | no |
 | 3 | greedy_coverage | stacked_logistic | 20% | +1.3 [-1.2, +7.1] | -0.6 [-0.9, -0.3] | no |
 | 3 | greedy_coverage | subject_competence | 34% | +0.9 [-6.1, +7.0] | -0.2 [-0.5, +0.2] | no |
 | 5 | — | none | | | | |
@@ -123,9 +131,9 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | k | best (selector, aggregator) | accuracy | overall gap | worst-group gap (BCa) |
 |---|---|---|---|---|
 | 2 | greedy_coverage + discipline_competence | 0.881 | +0.7 [+0.4, +0.9] | +0.3 [-7.7, +6.3] |
-| 3 | topk_accuracy + subject_competence | 0.884 | +0.3 [+0.1, +0.4] | +1.5 [+0.0, +5.5] |
-| 5 | topk_accuracy + subject_competence | 0.887 | +0.3 [+0.1, +0.4] | -0.6 [-5.0, +2.0] |
-| 8 | topk_accuracy + subject_competence | 0.889 | +0.2 [+0.0, +0.3] | -2.6 [-7.5, -0.4] |
+| 3 | topk_accuracy + stacked_discipline | 0.884 | +0.3 [+0.0, +0.5] | +0.5 [-6.3, +5.2] |
+| 5 | topk_accuracy + stacked_discipline | 0.887 | +0.3 [+0.1, +0.5] | +0.5 [-4.1, +3.5] |
+| 8 | topk_accuracy + stacked_discipline | 0.891 | +0.4 [+0.2, +0.6] | +0.8 [-4.2, +4.7] |
 
 ## LLMRouterBench small pool (20 open 7–9B models, 18 datasets)
 
@@ -143,6 +151,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.715 / 0.370 / 0.517; rec 0% / brk 0.0% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
 | dependence_adjusted | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.715 / 0.370 / 0.517; rec 0% / brk 0.0% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
 | stacked_logistic | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.714 / 0.370 / 0.517; rec 0% / brk 0.1% | 0.683 / 0.358 / 0.454; rec 0% / brk 0.0% |
+| stacked_discipline | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 0% / brk 0.0% | 0.714 / 0.370 / 0.517; rec 0% / brk 0.1% | 0.691 / 0.390 / 0.476; rec 27% / brk 1.8% |
 
 **k = 3** (oracle coverage: topk_accuracy 0.822, greedy_coverage 0.829, pairwise_diverse 0.799, kpes2 0.797)
 
@@ -155,6 +164,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.720 / 0.368 / 0.461; rec 0% / brk 0.0% | 0.723 / 0.380 / 0.527; rec 0% / brk 0.0% | 0.717 / 0.370 / 0.519; rec 31% / brk 1.8% | 0.689 / 0.381 / 0.462; rec 9% / brk 1.0% |
 | dependence_adjusted | 0.720 / 0.368 / 0.461; rec 0% / brk 0.0% | 0.718 / 0.370 / 0.521; rec 14% / brk 2.7% | 0.717 / 0.370 / 0.519; rec 31% / brk 1.8% | 0.687 / 0.364 / 0.454; rec 21% / brk 3.2% |
 | stacked_logistic | 0.720 / 0.368 / 0.461; rec 1% / brk 0.1% | 0.723 / 0.378 / 0.524; rec 3% / brk 0.5% | 0.716 / 0.370 / 0.517; rec 31% / brk 1.9% | 0.689 / 0.371 / 0.458; rec 19% / brk 2.6% |
+| stacked_discipline | 0.720 / 0.365 / 0.463; rec 6% / brk 0.8% | 0.719 / 0.380 / 0.527; rec 6% / brk 1.4% | 0.721 / 0.370 / 0.525; rec 47% / brk 3.4% | 0.696 / 0.384 / 0.486; rec 24% / brk 2.5% |
 
 **k = 5** (oracle coverage: topk_accuracy 0.855, greedy_coverage 0.864, pairwise_diverse 0.823, kpes2 0.845)
 
@@ -167,6 +177,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.724 / 0.336 / 0.449; rec 3% / brk 0.3% | 0.717 / 0.339 / 0.462; rec 3% / brk 0.6% | 0.714 / 0.371 / 0.509; rec 30% / brk 2.5% | 0.695 / 0.326 / 0.448; rec 4% / brk 0.7% |
 | dependence_adjusted | 0.724 / 0.363 / 0.484; rec 17% / brk 2.9% | 0.722 / 0.368 / 0.510; rec 22% / brk 4.0% | 0.717 / 0.370 / 0.518; rec 33% / brk 2.7% | 0.689 / 0.319 / 0.444; rec 19% / brk 4.9% |
 | stacked_logistic | 0.727 / 0.367 / 0.471; rec 14% / brk 1.9% | 0.717 / 0.332 / 0.459; rec 11% / brk 2.3% | 0.716 / 0.370 / 0.517; rec 33% / brk 2.9% | 0.704 / 0.366 / 0.476; rec 19% / brk 2.7% |
+| stacked_discipline | 0.730 / 0.371 / 0.493; rec 24% / brk 3.3% | 0.724 / 0.381 / 0.504; rec 18% / brk 2.8% | 0.719 / 0.370 / 0.523; rec 37% / brk 3.1% | 0.709 / 0.409 / 0.519; rec 27% / brk 3.7% |
 
 **k = 8** (oracle coverage: topk_accuracy 0.886, greedy_coverage 0.890, pairwise_diverse 0.866, kpes2 0.879)
 
@@ -179,6 +190,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.730 / 0.302 / 0.439; rec 2% / brk 0.4% | 0.723 / 0.323 / 0.446; rec 4% / brk 0.7% | 0.705 / 0.336 / 0.428; rec 7% / brk 0.9% | 0.696 / 0.339 / 0.435; rec 5% / brk 0.6% |
 | dependence_adjusted | 0.724 / 0.368 / 0.470; rec 15% / brk 3.8% | 0.725 / 0.364 / 0.471; rec 15% / brk 3.1% | 0.719 / 0.370 / 0.522; rec 33% / brk 5.1% | 0.694 / 0.260 / 0.417; rec 21% / brk 5.5% |
 | stacked_logistic | 0.728 / 0.351 / 0.455; rec 14% / brk 3.2% | 0.725 / 0.357 / 0.470; rec 17% / brk 3.5% | 0.722 / 0.381 / 0.527; rec 34% / brk 4.8% | 0.711 / 0.350 / 0.479; rec 26% / brk 4.1% |
+| stacked_discipline | 0.732 / 0.381 / 0.501; rec 27% / brk 5.4% | 0.725 / 0.374 / 0.482; rec 20% / brk 4.2% | 0.724 / 0.381 / 0.519; rec 33% / brk 4.4% | 0.717 / 0.409 / 0.520; rec 31% / brk 4.7% |
 
 ### Decomposition with plurality: top-k minus selector (pp)
 
@@ -208,24 +220,29 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | 3 | pairwise_diverse | dawid_skene | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
 | 3 | pairwise_diverse | dependence_adjusted | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
 | 3 | pairwise_diverse | discipline_competence | 31% | +0.1 [-2.0, +1.2] | -0.3 [-0.7, +0.1] | no |
+| 3 | pairwise_diverse | stacked_discipline | 47% | +0.1 [-4.4, +1.3] | +0.1 [-0.3, +0.6] | no |
 | 3 | pairwise_diverse | stacked_logistic | 31% | +0.1 [-2.0, +1.2] | -0.4 [-0.8, +0.0] | no |
 | 3 | pairwise_diverse | subject_competence | 45% | +0.1 [-2.0, +1.2] | +0.3 [-0.1, +0.7] | no |
 | 5 | greedy_coverage | dependence_adjusted | 22% | +5.1 [+0.0, +8.8] | -0.1 [-0.5, +0.3] | yes |
 | 5 | greedy_coverage | discipline_competence | 24% | +5.3 [-0.2, +8.7] | +0.6 [+0.1, +1.0] | no |
+| 5 | greedy_coverage | stacked_discipline | 18% | +6.4 [+1.5, +10.7] | +0.1 [-0.3, +0.5] | yes |
 | 5 | greedy_coverage | stacked_logistic | 11% | +1.5 [-2.4, +4.2] | -0.6 [-1.0, -0.2] | no |
 | 5 | greedy_coverage | subject_competence | 34% | +5.3 [+0.3, +8.7] | +2.4 [+1.9, +2.8] | yes |
 | 5 | pairwise_diverse | acc_weighted | 33% | +5.3 [-0.1, +9.0] | -0.6 [-1.1, -0.1] | no |
 | 5 | pairwise_diverse | dawid_skene | 30% | +5.4 [-0.4, +9.0] | -0.9 [-1.4, -0.4] | no |
 | 5 | pairwise_diverse | dependence_adjusted | 33% | +5.3 [-0.1, +9.0] | -0.6 [-1.1, -0.1] | no |
 | 5 | pairwise_diverse | discipline_competence | 33% | +5.3 [-0.1, +9.0] | -0.6 [-1.1, -0.2] | no |
+| 5 | pairwise_diverse | stacked_discipline | 37% | +5.3 [-0.1, +9.0] | -0.4 [-0.9, +0.0] | no |
 | 5 | pairwise_diverse | stacked_logistic | 33% | +5.3 [-0.1, +9.0] | -0.7 [-1.2, -0.2] | no |
 | 5 | pairwise_diverse | subject_competence | 36% | +5.3 [-0.1, +9.0] | -0.2 [-0.6, +0.2] | no |
 | 8 | greedy_coverage | dependence_adjusted | 15% | +8.5 [+4.7, +13.6] | -0.4 [-0.8, -0.0] | yes |
 | 8 | greedy_coverage | discipline_competence | 23% | +9.1 [+3.3, +13.7] | +0.7 [+0.2, +1.1] | yes |
+| 8 | greedy_coverage | stacked_discipline | 20% | +9.5 [+5.7, +15.2] | -0.4 [-0.8, +0.0] | yes |
 | 8 | greedy_coverage | stacked_logistic | 17% | +7.8 [+3.3, +12.4] | -0.4 [-0.8, -0.0] | yes |
 | 8 | greedy_coverage | subject_competence | 30% | +9.1 [+2.1, +13.6] | +2.5 [+2.1, +2.9] | yes |
 | 8 | pairwise_diverse | dependence_adjusted | 33% | +9.1 [+2.1, +13.6] | -1.0 [-1.5, -0.5] | no |
 | 8 | pairwise_diverse | discipline_competence | 32% | +9.1 [+2.1, +13.6] | -0.3 [-0.8, +0.2] | yes |
+| 8 | pairwise_diverse | stacked_discipline | 33% | +10.3 [+4.9, +14.8] | -0.5 [-1.0, +0.0] | yes |
 | 8 | pairwise_diverse | stacked_logistic | 34% | +10.3 [+3.8, +15.0] | -0.6 [-1.1, -0.1] | no |
 | 8 | pairwise_diverse | subject_competence | 32% | +9.1 [+2.1, +13.7] | -0.3 [-0.8, +0.2] | yes |
 
@@ -254,6 +271,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% |
 | dependence_adjusted | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.580; rec 0% / brk 0.0% |
 | stacked_logistic | 0.601 / 0.222 / 0.508; rec 100% / brk 15.7% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.601 / 0.222 / 0.508; rec 100% / brk 15.7% |
+| stacked_discipline | 0.604 / 0.222 / 0.576; rec 100% / brk 15.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 0% / brk 0.0% | 0.604 / 0.222 / 0.576; rec 100% / brk 15.0% |
 
 **k = 3** (oracle coverage: topk_accuracy 0.747, greedy_coverage 0.747, pairwise_diverse 0.704, kpes2 0.711)
 
@@ -266,6 +284,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.606 / 0.243 / 0.586; rec 0% / brk 0.0% | 0.606 / 0.243 / 0.586; rec 0% / brk 0.0% | 0.591 / 0.269 / 0.581; rec 39% / brk 2.3% | 0.566 / 0.250 / 0.566; rec 0% / brk 0.0% |
 | dependence_adjusted | 0.591 / 0.269 / 0.580; rec 21% / brk 7.4% | 0.591 / 0.269 / 0.580; rec 21% / brk 7.4% | 0.591 / 0.269 / 0.581; rec 39% / brk 2.3% | 0.591 / 0.269 / 0.580; rec 31% / brk 3.6% |
 | stacked_logistic | 0.602 / 0.231 / 0.545; rec 9% / brk 2.8% | 0.602 / 0.231 / 0.545; rec 9% / brk 2.8% | 0.637 / 0.252 / 0.562; rec 83% / brk 7.5% | 0.625 / 0.241 / 0.517; rec 88% / brk 12.0% |
+| stacked_discipline | 0.602 / 0.212 / 0.579; rec 15% / brk 4.3% | 0.602 / 0.212 / 0.579; rec 15% / brk 4.3% | 0.638 / 0.252 / 0.569; rec 84% / brk 7.5% | 0.629 / 0.241 / 0.588; rec 88% / brk 11.4% |
 
 **k = 5** (oracle coverage: topk_accuracy 0.771, greedy_coverage 0.770, pairwise_diverse 0.763, kpes2 0.740)
 
@@ -278,6 +297,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.568 / 0.207 / 0.561; rec 1% / brk 0.1% | 0.573 / 0.205 / 0.563; rec 3% / brk 0.2% | 0.598 / 0.201 / 0.576; rec 30% / brk 1.1% | 0.561 / 0.237 / 0.559; rec 15% / brk 0.5% |
 | dependence_adjusted | 0.596 / 0.259 / 0.582; rec 29% / brk 5.4% | 0.600 / 0.253 / 0.584; rec 28% / brk 4.3% | 0.606 / 0.243 / 0.586; rec 35% / brk 1.7% | 0.591 / 0.269 / 0.580; rec 39% / brk 4.1% |
 | stacked_logistic | 0.607 / 0.229 / 0.535; rec 36% / brk 6.0% | 0.607 / 0.234 / 0.550; rec 35% / brk 5.5% | 0.636 / 0.258 / 0.565; rec 57% / brk 5.8% | 0.623 / 0.244 / 0.516; rec 73% / brk 11.5% |
+| stacked_discipline | 0.608 / 0.218 / 0.581; rec 36% / brk 5.7% | 0.607 / 0.221 / 0.584; rec 35% / brk 5.8% | 0.637 / 0.239 / 0.606; rec 58% / brk 6.0% | 0.627 / 0.246 / 0.585; rec 73% / brk 10.7% |
 
 **k = 8** (oracle coverage: topk_accuracy 0.789, greedy_coverage 0.792, pairwise_diverse 0.790, kpes2 0.787)
 
@@ -290,6 +310,7 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | dawid_skene | 0.549 / 0.176 / 0.539; rec 5% / brk 0.7% | 0.549 / 0.180 / 0.541; rec 5% / brk 0.8% | 0.557 / 0.160 / 0.536; rec 15% / brk 1.1% | 0.543 / 0.180 / 0.536; rec 9% / brk 0.8% |
 | dependence_adjusted | 0.606 / 0.243 / 0.586; rec 32% / brk 2.5% | 0.606 / 0.242 / 0.586; rec 32% / brk 2.6% | 0.605 / 0.237 / 0.585; rec 36% / brk 2.3% | 0.604 / 0.244 / 0.583; rec 35% / brk 2.6% |
 | stacked_logistic | 0.639 / 0.246 / 0.543; rec 55% / brk 7.1% | 0.640 / 0.256 / 0.552; rec 55% / brk 7.0% | 0.651 / 0.250 / 0.568; rec 60% / brk 6.0% | 0.633 / 0.247 / 0.535; rec 56% / brk 7.3% |
+| stacked_discipline | 0.616 / 0.216 / 0.587; rec 43% / brk 5.5% | 0.618 / 0.225 / 0.586; rec 42% / brk 5.4% | 0.646 / 0.231 / 0.609; rec 57% / brk 5.5% | 0.629 / 0.237 / 0.591; rec 51% / brk 5.7% |
 
 ### Decomposition with plurality: top-k minus selector (pp)
 
@@ -314,24 +335,29 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 |---|---|---|---|---|---|---|
 | 2 | — | none | | | | |
 | 3 | greedy_coverage | subject_competence | 29% | +2.5 [+1.7, +3.5] | +0.8 [+0.3, +1.3] | yes |
+| 3 | pairwise_diverse | stacked_discipline | 84% | +0.9 [-0.2, +1.8] | +3.2 [+2.6, +3.8] | no |
 | 3 | pairwise_diverse | stacked_logistic | 83% | +0.9 [-0.2, +1.8] | +3.1 [+2.5, +3.6] | no |
 | 3 | pairwise_diverse | subject_competence | 54% | +2.5 [+1.7, +3.5] | +0.9 [+0.3, +1.5] | yes |
 | 5 | greedy_coverage | dependence_adjusted | 28% | +4.6 [+3.6, +6.1] | +3.3 [+2.8, +3.8] | yes |
 | 5 | greedy_coverage | discipline_competence | 28% | +0.5 [-1.1, +2.1] | +3.4 [+2.9, +3.9] | no |
+| 5 | greedy_coverage | stacked_discipline | 35% | +1.4 [-0.1, +3.1] | +4.0 [+3.4, +4.6] | no |
 | 5 | greedy_coverage | stacked_logistic | 35% | +2.7 [+1.1, +4.1] | +4.0 [+3.4, +4.6] | yes |
 | 5 | greedy_coverage | subject_competence | 37% | +6.2 [+4.9, +7.8] | +4.6 [+4.0, +5.2] | yes |
 | 5 | pairwise_diverse | acc_weighted | 28% | +0.4 [-0.7, +1.5] | +2.8 [+2.4, +3.3] | no |
 | 5 | pairwise_diverse | dependence_adjusted | 35% | +3.7 [+2.5, +4.9] | +3.9 [+3.4, +4.3] | yes |
 | 5 | pairwise_diverse | discipline_competence | 37% | +0.5 [-1.1, +2.1] | +3.4 [+2.9, +3.9] | no |
+| 5 | pairwise_diverse | stacked_discipline | 58% | +3.3 [+1.7, +4.9] | +6.9 [+6.3, +7.5] | yes |
 | 5 | pairwise_diverse | stacked_logistic | 57% | +5.2 [+3.5, +6.9] | +6.9 [+6.2, +7.5] | yes |
 | 5 | pairwise_diverse | subject_competence | 43% | +6.2 [+4.9, +7.8] | +4.7 [+4.1, +5.3] | yes |
 | 8 | greedy_coverage | dependence_adjusted | 32% | +6.2 [+4.9, +7.6] | +6.6 [+6.1, +7.1] | yes |
 | 8 | greedy_coverage | discipline_competence | 33% | +3.2 [+1.6, +4.8] | +6.2 [+5.6, +6.8] | yes |
+| 8 | greedy_coverage | stacked_discipline | 42% | +4.5 [+2.9, +6.1] | +7.8 [+7.1, +8.4] | yes |
 | 8 | greedy_coverage | stacked_logistic | 55% | +7.7 [+5.9, +9.5] | +10.0 [+9.2, +10.7] | yes |
 | 8 | greedy_coverage | subject_competence | 40% | +8.9 [+7.5, +10.5] | +7.3 [+6.6, +7.9] | yes |
 | 8 | pairwise_diverse | acc_weighted | 11% | +0.4 [-0.6, +1.3] | +0.6 [+0.2, +1.0] | no |
 | 8 | pairwise_diverse | dependence_adjusted | 36% | +5.8 [+4.4, +7.2] | +6.5 [+6.0, +7.0] | yes |
 | 8 | pairwise_diverse | discipline_competence | 36% | +3.2 [+1.6, +4.8] | +6.2 [+5.6, +6.7] | yes |
+| 8 | pairwise_diverse | stacked_discipline | 57% | +5.1 [+3.8, +6.7] | +10.7 [+10.0, +11.3] | yes |
 | 8 | pairwise_diverse | stacked_logistic | 60% | +7.0 [+5.5, +8.8] | +11.1 [+10.4, +11.7] | yes |
 | 8 | pairwise_diverse | subject_competence | 43% | +8.9 [+7.5, +10.5] | +7.4 [+6.7, +8.0] | yes |
 
@@ -340,6 +366,6 @@ Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flag
 | k | best (selector, aggregator) | accuracy | overall gap | worst-group gap (BCa) |
 |---|---|---|---|---|
 | 2 | greedy_coverage + subject_competence | 0.616 | +2.6 [+1.9, +3.2] | +0.0 [+0.0, +0.0] |
-| 3 | pairwise_diverse + stacked_logistic | 0.637 | +3.1 [+2.5, +3.6] | +0.9 [-0.2, +1.8] |
-| 5 | pairwise_diverse + stacked_logistic | 0.636 | +6.9 [+6.2, +7.5] | +5.2 [+3.5, +6.9] |
+| 3 | pairwise_diverse + stacked_discipline | 0.638 | +3.2 [+2.6, +3.8] | +0.9 [-0.2, +1.8] |
+| 5 | pairwise_diverse + stacked_discipline | 0.637 | +6.9 [+6.3, +7.5] | +3.3 [+1.7, +4.9] |
 | 8 | pairwise_diverse + stacked_logistic | 0.651 | +11.1 [+10.4, +11.7] | +7.0 [+5.5, +8.8] |

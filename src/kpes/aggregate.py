@@ -205,12 +205,19 @@ class Stacked(Aggregator):
     "a is gold". Fit on calibration with L2 = 1; predict the highest-scoring candidate."""
     name = "stacked_logistic"
 
-    def __init__(self, l2=1.0):
-        self.l2 = l2
+    def __init__(self, l2=1.0, by_discipline=False):
+        self.l2, self.by_discipline = l2, by_discipline
+        if by_discipline:
+            self.name = "stacked_discipline"
 
     def _cands(self, b):
         X, qid, cand = [], [], []
         codes = b.codes[:, self.S]
+        if self.by_discipline:
+            disc = discipline_of(np.array(b.group_names)[b.g])
+            if not hasattr(self, "levels"):
+                self.levels = sorted(set(disc))
+            slot = np.array([self.levels.index(d) if d in self.levels else -1 for d in disc])
         for i in range(b.n):
             row = codes[i]
             ok = row >= 0
@@ -218,7 +225,13 @@ class Stacked(Aggregator):
                 ok &= row != b.invalid
             for a in np.unique(row[ok]):
                 ind = (row == a).astype(float)
-                X.append(np.concatenate([ind, [ind.mean()]]))
+                feat = [ind, [ind.mean()]]
+                if self.by_discipline:  # extra per-discipline copy of the indicators
+                    extra = np.zeros(len(self.levels) * len(ind))
+                    if slot[i] >= 0:
+                        extra[slot[i] * len(ind):(slot[i] + 1) * len(ind)] = ind
+                    feat.append(extra)
+                X.append(np.concatenate(feat))
                 qid.append(i)
                 cand.append(a)
         return np.array(X), np.array(qid), np.array(cand)
@@ -252,4 +265,4 @@ class Stacked(Aggregator):
 
 def all_aggregators():
     return [Plurality(), AccuracyWeighted(), GroupCompetence("group"), GroupCompetence("discipline"),
-            DawidSkene(), DependenceAdjusted(), Stacked()]
+            DawidSkene(), DependenceAdjusted(), Stacked(), Stacked(by_discipline=True)]

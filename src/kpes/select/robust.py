@@ -114,3 +114,75 @@ def kpes2(c: Cal, k: int):
 
 def kpes3(c: Cal, k: int, tau: float = 2.0, q: float = 0.9):
     return robust_select(c, k, "kpes3", tau=tau, q=q)
+
+
+# --- Pooled / regularised variants (round-1 fixes for KPES-2 overfitting small groups) ---
+
+def _regroup(c: Cal, level: str) -> Cal:
+    """Same calibration data with groups replaced by coarser disciplines."""
+    from kpes.aggregate import discipline_of
+    from kpes.protocol import Bench
+
+    b = c.b
+    disc = discipline_of(np.array(b.group_names)[b.g])
+    names, g = np.unique(disc, return_inverse=True)
+    return Cal(Bench(b.E, b.codes, b.gold, g, list(names), b.models, b.invalid))
+
+
+def kpes2_discipline(c: Cal, k: int):
+    """KPES-2 with groups pooled into disciplines (4 on MMLU), i.e. more items per group."""
+    return kpes2(_regroup(c, "discipline"), k)
+
+
+def _blend_objective(c: Cal, C: np.ndarray, S, lam: float) -> float:
+    z = c.z(S)
+    Rg = (c.H * z[:, None]).sum(0)[c.n_g > 0] / c.n_g[c.n_g > 0]
+    S = list(S)
+    pc = C[np.ix_(S, S)][np.triu_indices(len(S), 1)].mean() if len(S) > 1 else 0.0
+    return float(Rg.max() + lam * pc + 1e-6 * z.mean())
+
+
+def kpes2_blend(c: Cal, k: int, lam: float, passes: int = 10):
+    """Worst-group joint failure + lam * mean pairwise error correlation (the pooled
+    statistic that generalised best in E5), minimised by swap local search from the
+    pairwise-diverse and KPES-2 solutions."""
+    from kpes.select.baselines import pairwise_diverse
+
+    C = np.nan_to_num(np.corrcoef(c.E.T), nan=1.0)
+    best_S, best_v = None, np.inf
+    for S0 in (pairwise_diverse(c, k), kpes2(c, k)):
+        S = list(S0)
+        v = _blend_objective(c, C, S, lam)
+        for _ in range(passes):
+            improved = False
+            for pos in range(len(S)):
+                for m in range(c.M):
+                    if m in S:
+                        continue
+                    T = S[:pos] + [m] + S[pos + 1:]
+                    vt = _blend_objective(c, C, T, lam)
+                    if vt < v - 1e-12:
+                        S, v, improved = T, vt, True
+            if not improved:
+                break
+        if v < best_v:
+            best_S, best_v = sorted(S), v
+    return best_S
+
+
+def kpes2_blend_cv(c: Cal, k: int, grid=(0.0, 0.1, 0.25, 0.5, 1.0), seed: int = 0):
+    """Choose lam on a 75/25 split *inside calibration* by validation worst-group
+    coverage (ties -> smaller lam), then refit on all calibration questions."""
+    from kpes.protocol import grouped_split
+
+    tr, va = grouped_split(c.b, seed + 777, frac=0.75)
+    ctr, bva = Cal(c.b.subset(tr)), c.b.subset(va)
+    scores = []
+    for lam in grid:
+        S = kpes2_blend(ctr, k, lam)
+        cov = 1 - bva.E[:, S].all(1)
+        obs = np.bincount(bva.g, minlength=bva.G) > 0
+        pg = np.bincount(bva.g, weights=cov, minlength=bva.G)[obs] / np.bincount(bva.g, minlength=bva.G)[obs]
+        scores.append(pg.min())
+    lam = grid[int(np.argmax(np.round(scores, 12)))]
+    return kpes2_blend(c, k, lam), lam

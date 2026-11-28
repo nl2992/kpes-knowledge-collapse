@@ -20,7 +20,7 @@ import pandas as pd
 from kpes.protocol import covered, evaluate, grouped_split, load_bench, paired_bootstrap_gap
 from kpes.select import baselines as bl
 from kpes.select.competitors import cmoa_truth_prediction, saturate, turkmen_greedy_mi
-from kpes.select.robust import robust_select
+from kpes.select.robust import kpes2_blend_cv, kpes2_discipline, robust_select
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "e05"
@@ -52,6 +52,8 @@ def job(args):
             n_groups_obs = int((c.n_g > 0).sum())
             for k in KS:
                 sets = {name: robust_select(c, k, mode) for name, mode in ROBUST.items()}
+                sets["kpes2_discipline"] = kpes2_discipline(c, k)
+                sets["kpes2_blend"] = kpes2_blend_cv(c, k, grid=(0.0, 0.25, 1.0), seed=seed * 100 + rep)[0]
                 sets["greedy_coverage"] = bl.greedy_coverage(c, k)
                 sets["topk_accuracy"] = bl.topk_accuracy(c, k)
                 sets["saturate"] = saturate(c, k)
