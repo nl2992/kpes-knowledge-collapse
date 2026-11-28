@@ -1,0 +1,139 @@
+"""Shared evaluation protocol for E2-E5: data cache, grouped splits, metrics, paired bootstrap.
+
+Metrics for an ensemble S on a set of questions:
+  coverage      oracle coverage = P(at least one model in S correct)
+  vote          plurality-vote accuracy (ties -> answer of the member with the best
+                calibration accuracy; unparseable answers do not vote)
+  worst / worst5  minimum and mean of the 5 lowest per-group values
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from kpes.data import ROOT, load_helm_mmlu
+
+LETTERS = {"A": 0, "B": 1, "C": 2, "D": 3}
+N_CODES = 5  # 0-3 = A-D, 4 = invalid / unparseable
+
+
+@dataclass
+class Bench:
+    E: np.ndarray        # (n, M) int8, 1 = wrong
+    codes: np.ndarray    # (n, M) int8 answer codes
+    gold: np.ndarray     # (n,) gold code, or -1 if no model is correct (gold unknown)
+    g: np.ndarray        # (n,) int group index
+    group_names: list
+    models: list
+
+    def subset(self, idx):
+        return Bench(self.E[idx], self.codes[idx], self.gold[idx], self.g[idx], self.group_names, self.models)
+
+    @property
+    def n(self):
+        return self.E.shape[0]
+
+    @property
+    def G(self):
+        return len(self.group_names)
+
+
+def load_bench(name: str = "helm_mmlu") -> Bench:
+    cache = ROOT / "data" / "processed" / f"{name}_bench.npz"
+    if cache.exists():
+        z = np.load(cache, allow_pickle=True)
+        return Bench(z["E"], z["codes"], z["gold"], z["g"], list(z["group_names"]), list(z["models"]))
+    assert name == "helm_mmlu"
+    d = load_helm_mmlu()
+    codes = np.vectorize(lambda a: LETTERS.get(str(a).strip(), 4), otypes=[np.int8])(d.answers)
+    E = d.E.astype(np.int8)
+    gold = np.full(len(E), -1, dtype=np.int8)
+    for i in range(len(E)):
+        ok = np.where(E[i] == 0)[0]
+        if len(ok):
+            gold[i] = codes[i, ok[0]]
+    names, g = np.unique(d.groups, return_inverse=True)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(cache, E=E, codes=codes, gold=gold, g=g, group_names=names, models=np.array(d.models))
+    return Bench(E, codes, gold, g, list(names), list(d.models))
+
+
+def grouped_split(b: Bench, seed: int, frac: float = 0.8):
+    """80/20 split by question, stratified by group (each MMLU question is its own unit)."""
+    rng = np.random.default_rng(seed)
+    cal, test = [], []
+    for gi in range(b.G):
+        idx = rng.permutation(np.where(b.g == gi)[0])
+        c = int(round(frac * len(idx)))
+        cal.append(idx[:c])
+        test.append(idx[c:])
+    return np.sort(np.concatenate(cal)), np.sort(np.concatenate(test))
+
+
+def covered(b: Bench, S) -> np.ndarray:
+    return (b.E[:, list(S)] == 0).any(axis=1).astype(float)
+
+
+def vote_correct(b: Bench, S, rank_acc: np.ndarray) -> np.ndarray:
+    """Plurality vote; ties broken by the best-ranked (calibration accuracy) member."""
+    S = sorted(S, key=lambda m: -rank_acc[m])
+    score = np.zeros((b.n, N_CODES))
+    rows = np.arange(b.n)
+    for r, m in enumerate(S):
+        score[rows, b.codes[:, m]] += 1.0 + 0.5 ** (r + 1) / 2
+    score[:, 4] = -1  # invalid answers never win
+    pred = score.argmax(1)
+    return ((pred == b.gold) & (b.gold >= 0)).astype(float)
+
+
+def group_means(x: np.ndarray, g: np.ndarray, G: int) -> np.ndarray:
+    s = np.bincount(g, weights=x, minlength=G)
+    c = np.bincount(g, minlength=G)
+    return s / np.maximum(c, 1)
+
+
+def summarize(x: np.ndarray, g: np.ndarray, G: int) -> dict:
+    pg = np.sort(group_means(x, g, G))
+    return {"overall": float(x.mean()), "worst": float(pg[0]), "worst5": float(pg[:5].mean())}
+
+
+def evaluate(b_test: Bench, S, rank_acc) -> dict:
+    cov = summarize(covered(b_test, S), b_test.g, b_test.G)
+    vote = summarize(vote_correct(b_test, S, rank_acc), b_test.g, b_test.G)
+    return {**{f"cov_{k}": v for k, v in cov.items()}, **{f"vote_{k}": v for k, v in vote.items()}}
+
+
+def paired_bootstrap_gap(xs_a: list, xs_b: list, gs: list, G: int, stat: str = "worst",
+                         n_boot: int = 1000, seed: int = 0) -> dict:
+    """Paired question-level bootstrap of mean over seeds of stat(a) - stat(b).
+
+    xs_a[s], xs_b[s]: per-question indicators for seed s on the same test questions gs[s].
+    Questions are resampled within group, so every group keeps its test size.
+    """
+    rng = np.random.default_rng(seed)
+
+    def stat_of(pg, n_g):  # pg: (B, G) group means; n_g: (G,) sizes
+        obs = n_g > 0
+        pg = np.sort(pg[:, obs], axis=1)
+        if stat == "worst":
+            return pg[:, 0]
+        if stat == "worst5":
+            return pg[:, :5].mean(1)
+        return (pg * n_g[obs]).sum(1) / n_g[obs].sum()  # overall
+
+    point, boots = 0.0, np.zeros(n_boot)
+    for a, bb, g in zip(xs_a, xs_b, gs):
+        n_g = np.bincount(g, minlength=G)
+        pa, pb = np.zeros((n_boot, G)), np.zeros((n_boot, G))
+        for gi in np.where(n_g > 0)[0]:
+            ix = np.where(g == gi)[0]
+            dr = ix[rng.integers(0, len(ix), (n_boot, len(ix)))]
+            pa[:, gi], pb[:, gi] = a[dr].mean(1), bb[dr].mean(1)
+        point += stat_of(group_means(a, g, G)[None], n_g)[0] - stat_of(group_means(bb, g, G)[None], n_g)[0]
+        boots += stat_of(pa, n_g) - stat_of(pb, n_g)
+    point /= len(xs_a)
+    boots /= len(xs_a)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return {"gap": float(point), "lo": float(lo), "hi": float(hi)}
