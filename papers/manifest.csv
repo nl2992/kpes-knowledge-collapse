@@ -16,3 +16,21 @@ hu2024routerbench,dataset,RouterBench,arXiv 2403.12031,https://arxiv.org/pdf/240
 chiu2025culturalbench,dataset,CulturalBench,ACL 2025,https://aclanthology.org/2025.acl-long.1247.pdf
 myung2024blend,dataset,BLEnD,NeurIPS D&B 2024,https://arxiv.org/pdf/2406.09948
 singh2024globalmmlu,dataset,Global-MMLU,arXiv 2412.03304,https://arxiv.org/pdf/2412.03304
+llmrouterbench2026,dataset (cached responses),LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing,ACL Findings 2026,https://arxiv.org/pdf/2601.07206
+consensus_trap2026,aggregation competitor (minority suppressed),The Consensus Trap,arXiv 2604.17139,https://arxiv.org/pdf/2604.17139
+consensus_not_verification2026,aggregation related,Consensus is Not Verification: Why Crowd Wisdom Strategies Fail for LLM Truthfulness,arXiv 2603.06612,https://arxiv.org/pdf/2603.06612
+agentauditor2026,aggregation related (recovers minority answers),Auditing Multi-Agent LLM Reasoning Trees Outperforms Majority Vote and LLM-as-Judge,arXiv 2602.09341,https://arxiv.org/pdf/2602.09341
+choir2026,diversity in ensembles,Reach Into The CHOIR: Free-List Elicitation Uncovers Distinct Model Voices in LLM Ensembles,arXiv 2609.38448,https://arxiv.org/pdf/2609.38448
+memetic_drift2026,consensus dynamics,Memetic Drift in Multi-Agent LLMs,ICML 2026 / arXiv 2603.24676,https://arxiv.org/pdf/2603.24676
+wilder2018risk,CVaR submodular baseline,Risk-Sensitive Submodular Optimization,AAAI 2018,https://www.cais.usc.edu/wp-content/uploads/2017/11/aaai_cvar_final.pdf
+schneidman2006pairwise,higher-order vs pairwise (maxent),Weak pairwise correlations imply strongly correlated network states,Nature 2006,https://arxiv.org/pdf/q-bio/0512013
+peterson2024knowledgecollapse,theme framing,AI and the Problem of Knowledge Collapse,arXiv 2404.03502,https://arxiv.org/pdf/2404.03502
+bommasani2022monoculture,theme framing,Picking on the Same Person: Does Algorithmic Monoculture lead to Outcome Homogenization?,NeurIPS 2022,https://arxiv.org/pdf/2211.13972
+toups2023ecosystem,theme framing (systemic failure),Ecosystem-level Analysis of Deployed Machine Learning Reveals Homogeneous Outcomes,NeurIPS 2023,https://arxiv.org/pdf/2307.05862
+kleinberg2021monoculture,theme framing,Algorithmic Monoculture and Social Welfare,PNAS 2021,https://arxiv.org/pdf/2101.05853
+wu2024generativemonoculture,theme framing,Generative Monoculture in Large Language Models,arXiv 2407.02209,https://arxiv.org/pdf/2407.02209
+padmakumar2024writing,theme framing,Does Writing with Language Models Reduce Content Diversity?,ICLR 2024,https://arxiv.org/pdf/2309.05196
+shumailov2024modelcollapse,theme framing,The Curse of Recursion: Training on Generated Data Makes Models Forget,Nature 2024,https://arxiv.org/pdf/2305.17493
+jiang2023llmblender,ensemble baseline,LLM-Blender,ACL 2023,https://arxiv.org/pdf/2306.02561
+li2024moreagents,ensemble scaling,More Agents Is All You Need,TMLR 2024,https://arxiv.org/pdf/2402.05120
+chen2024morecalls,ensemble scaling,Are More LLM Calls All You Need?,NeurIPS 2024,https://arxiv.org/pdf/2403.02419

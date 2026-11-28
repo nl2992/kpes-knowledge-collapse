@@ -18,10 +18,21 @@ PDFs are in `papers/pdf/<key>.pdf` (local only). Every title below was checked a
 | sagawa2020groupdro | Group DRO | KPES-2 ingredient | — |
 | hu2024routerbench, chiu2025culturalbench, myung2024blend, singh2024globalmmlu | datasets | data | group labels available |
 
-## Still to obtain (no PDF in the manifest yet)
-- Maehara (2015) risk-averse submodular, and Wilder (AAAI 2018) risk-sensitive submodular optimisation (CVaR baselines)
-- *The Consensus Trap* (correct minorities overridden by majority vote) and *Consensus Drift* (EMNLP 2026): find exact citations
-- LLMRouterBench paper (arXiv id not yet confirmed)
+## Added 2026-11-28 (second batch, titles verified)
+| key | why |
+|---|---|
+| llmrouterbench2026 | dataset paper (arXiv 2601.07206 / ACL Findings 2026); notes that routers miss models when only a few answer correctly, which is our suppression story |
+| consensus_trap2026 | correct minorities lose to a corrupted majority (Liu, …, Conitzer); KPES-4 competitor |
+| consensus_not_verification2026, agentauditor2026 | voting fails on systematic errors; auditing reasoning recovers minority answers |
+| choir2026, memetic_drift2026 | diversity / consensus dynamics in ensembles |
+| wilder2018risk | CVaR submodular baseline |
+| schneidman2006pairwise | **key methodological precedent**: pairwise max-ent models of neural populations; our E1 is the LLM analogue, so cite it and contrast with it |
+| peterson2024knowledgecollapse, bommasani2022monoculture, toups2023ecosystem, kleinberg2021monoculture, wu2024generativemonoculture, padmakumar2024writing, shumailov2024modelcollapse | framing for the theme (monoculture, outcome homogenisation, knowledge / model collapse) |
+| jiang2023llmblender, li2024moreagents, chen2024morecalls | ensemble baselines and scaling |
+
+## Still to obtain
+- Maehara (2015) risk-averse submodular (Operations Research Letters; no open PDF found)
+- *Consensus Drift* (EMNLP 2026): no paper by that name found in search; ask where the memo got it
 
 ## Novelty risk checklist (re-check before writing)
 - [ ] Does Correlation Mirage or Wright et al. measure joint failure beyond pairwise? If so, E1 becomes a replication.

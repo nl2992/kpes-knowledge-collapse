@@ -1,8 +1,8 @@
 key,status,url
-kim2025correlated,ok 5122KB,https://raw.githubusercontent.com/mlresearch/v267/main/assets/kim25e/kim25e.pdf
+kim2025correlated,cached,https://raw.githubusercontent.com/mlresearch/v267/main/assets/kim25e/kim25e.pdf
 wright2026whose,cached,https://aclanthology.org/2026.emnlp-main.1542.pdf
 correlation_mirage2026,cached,https://aclanthology.org/2026.emnlp-main.2046.pdf
-tekin2026rlfocal,ok 8391KB,https://raw.githubusercontent.com/mlresearch/v306/main/assets/tekin26a/tekin26a.pdf
+tekin2026rlfocal,cached,https://raw.githubusercontent.com/mlresearch/v306/main/assets/tekin26a/tekin26a.pdf
 dfpe2026,cached,https://aclanthology.org/2026.findings-eacl.282.pdf
 complementary_moa2026,cached,https://arxiv.org/pdf/2605.24048
 diversity_collapse2026,cached,https://aclanthology.org/2026.findings-acl.13.pdf
@@ -16,3 +16,21 @@ hu2024routerbench,cached,https://arxiv.org/pdf/2403.12031
 chiu2025culturalbench,cached,https://aclanthology.org/2025.acl-long.1247.pdf
 myung2024blend,cached,https://arxiv.org/pdf/2406.09948
 singh2024globalmmlu,cached,https://arxiv.org/pdf/2412.03304
+llmrouterbench2026,ok 4701KB,https://arxiv.org/pdf/2601.07206
+consensus_trap2026,ok 575KB,https://arxiv.org/pdf/2604.17139
+consensus_not_verification2026,ok 5877KB,https://arxiv.org/pdf/2603.06612
+agentauditor2026,ok 1730KB,https://arxiv.org/pdf/2602.09341
+choir2026,ok 1706KB,https://arxiv.org/pdf/2609.38448
+memetic_drift2026,ok 4036KB,https://arxiv.org/pdf/2603.24676
+wilder2018risk,ok 438KB,https://www.cais.usc.edu/wp-content/uploads/2017/11/aaai_cvar_final.pdf
+schneidman2006pairwise,ok 366KB,https://arxiv.org/pdf/q-bio/0512013
+peterson2024knowledgecollapse,ok 731KB,https://arxiv.org/pdf/2404.03502
+bommasani2022monoculture,ok 1302KB,https://arxiv.org/pdf/2211.13972
+toups2023ecosystem,ok 5485KB,https://arxiv.org/pdf/2307.05862
+kleinberg2021monoculture,ok 1669KB,https://arxiv.org/pdf/2101.05853
+wu2024generativemonoculture,ok 13506KB,https://arxiv.org/pdf/2407.02209
+padmakumar2024writing,ok 1131KB,https://arxiv.org/pdf/2309.05196
+shumailov2024modelcollapse,ok 2298KB,https://arxiv.org/pdf/2305.17493
+jiang2023llmblender,ok 2975KB,https://arxiv.org/pdf/2306.02561
+li2024moreagents,ok 1360KB,https://arxiv.org/pdf/2402.05120
+chen2024morecalls,ok 1592KB,https://arxiv.org/pdf/2403.02419

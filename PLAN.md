@@ -50,9 +50,9 @@ Experiments live in `experiments/eNN_<name>.py`, each writing to `experiments/re
 ### Phase 1 — Cached-output discovery (CPU only, ~1–2 weeks)
 | step | task | output |
 |---|---|---|
-| P3.1 | Load and validate Kim et al. matrices (`external/llm_correlated_errors_public/data/helm`, `hugging_face`) and LLMRouterBench (`python -I scripts/fetch_data.py llmrouterbench`). Reproduce one headline number from Kim et al. (agreement-when-both-wrong) as a loader sanity check. | `data/processed/*.parquet`, `notes/data_audit.md` |
+| P3.1 ✅ (2026-11-28; HELM part done, see notes/e01_results.md) | Load and validate Kim et al. matrices (`external/llm_correlated_errors_public/data/helm`, `hugging_face`) and LLMRouterBench (`python -I scripts/fetch_data.py llmrouterbench`). Reproduce one headline number from Kim et al. (agreement-when-both-wrong) as a loader sanity check. | `data/processed/*.parquet`, `notes/data_audit.md` |
 | P3.2 | Baselines: top-k, random, pairwise-diverse, greedy max-coverage, exact enumeration for k ∈ {2,3,5,8}. | E2 table |
-| P3.3 | **E1/E3:** for every subset (or a large random sample), compare empirical R(S) with (i) independence and (ii) the pairwise max-ent model. Match subsets on mean accuracy and mean pairwise correlation, then test whether the remaining higher-order term predicts end-to-end ensemble accuracy. | excess-failure distribution plot |
+| P3.3 (E1 done: pairwise *over*-predicts, see notes/e01_results.md) | **E1/E3:** for every subset (or a large random sample), compare empirical R(S) with (i) independence and (ii) the pairwise max-ent model. Match subsets on mean accuracy and mean pairwise correlation, then test whether the remaining higher-order term predicts end-to-end ensemble accuracy. | excess-failure distribution plot |
 | P3.4 | **E4:** worst-group coverage objective vs ordinary greedy coverage (groups = MMLU subject, region, language). | E4 table |
 | P3.5 | Held-out questions (grouped split) and held-out datasets. | generalisation table |
 
