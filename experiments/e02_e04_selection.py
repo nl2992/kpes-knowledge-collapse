@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import time
 from pathlib import Path
 
@@ -44,6 +45,8 @@ def selectors(c, k, rng):
     if k <= 3:
         out["exact_coverage"] = lambda: bl.exact_coverage(c, k)
         out["exact_worst_group"] = lambda: bl.exact_worst_group(c, k)
+    elif math.comb(c.M, k) <= 200_000:
+        out["exact_coverage"] = lambda: bl.exact_coverage(c, k)  # small pool: all models
     elif k == 5:
         out["exact_coverage"] = lambda: bl.exact_coverage(c, k, pool=30)  # top-30 pool
     return out
@@ -55,9 +58,12 @@ def main():
     ap.add_argument("--ks", type=int, nargs="+", default=[2, 3, 5, 8])
     ap.add_argument("--n_random", type=int, default=20)
     ap.add_argument("--n_boot", type=int, default=1000)
+    ap.add_argument("--bench", default="helm_mmlu")
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    b = load_bench()
+    sfx = "" if args.bench == "helm_mmlu" else f"_{args.bench}"
+    out = OUT.with_name(OUT.name + sfx)
+    out.mkdir(parents=True, exist_ok=True)
+    b = load_bench(args.bench)
     rows, ind = [], {}  # ind[(method, k, seed)] = (cov vector, vote vector)
     tests = {}
     for seed in range(args.seeds):
@@ -79,8 +85,8 @@ def main():
             rows.append(dict(seed=seed, k=k, method="random_k", S=None, secs=0.0,
                              **{m: float(np.mean([x[m] for x in rs])) for m in METRICS}))
     df = pd.DataFrame(rows)
-    df.to_parquet(OUT / "rows.parquet")
-    np.savez_compressed(OUT / "indicators.npz", **{f"{m}|{k}|{s}|{w}": v[i] for (m, k, s), v in ind.items()
+    df.to_parquet(out / "rows.parquet")
+    np.savez_compressed(out / "indicators.npz", **{f"{m}|{k}|{s}|{w}": v[i] for (m, k, s), v in ind.items()
                                                    for i, w in enumerate(("cov", "vote"))})
     G = b.G
     mean = df.groupby(["k", "method"])[METRICS].mean()
@@ -104,7 +110,7 @@ def main():
                        "overall_cov_gain": gap(best_cov, "topk_accuracy", k, "overall"),
                        "vote_overall_change": gap(best_cov, "topk_accuracy", k, "overall", "vote"),
                        "pass_2pp": g_["gap"] >= 0.02}
-    (HERE / "e02_summary.json").write_text(json.dumps(e2, indent=1))
+    (HERE / f"e02_summary{sfx}.json").write_text(json.dumps(e2, indent=1))
     # ---- E4 / O3: KPES-2 vs every baseline and vs best of Turkmen / C-MoA / Saturate
     e4 = {"table": {k: {m: v for m, v in t.items() if m in E4_METHODS} for k, t in table.items()}, "O3": {}}
     for k in args.ks:
@@ -126,7 +132,7 @@ def main():
                 (df[(df.k == k) & (df.method == "kpes2")].S.map(tuple).values ==
                  df[(df.k == k) & (df.method == "exact_worst_group")].S.map(tuple).values).mean())
         e4["O3"][k] = entry
-    (HERE / "e04_summary.json").write_text(json.dumps(e4, indent=1))
+    (HERE / f"e04_summary{sfx}.json").write_text(json.dumps(e4, indent=1))
     print(json.dumps({"O2": e2["O2"], "O3": e4["O3"]}, indent=1))
 
 

@@ -44,8 +44,8 @@ def _tuple_codes(cols: np.ndarray) -> np.ndarray:
 
 def turkmen_greedy_mi(c: Cal, k: int):
     b = c.b
-    Y = np.where(b.gold >= 0, b.gold, 5).astype(np.int64)  # 5 = gold unknown (no model right)
-    X = b.codes.astype(np.int64)
+    Y = np.where(b.gold >= 0, b.gold, int(b.codes.max()) + 1).astype(np.int64)  # extra symbol = gold unknown
+    X = b.codes.astype(np.int64) + 1  # shift so -1 (invalid) becomes a symbol >= 0
     Ebin = b.E.astype(np.int64)
     iy = np.array([_mi(Y, X[:, j]) for j in range(c.M)])
     S = []

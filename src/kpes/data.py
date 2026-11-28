@@ -57,3 +57,41 @@ def load_helm_mmlu(path: Path | None = None, min_coverage: float = 0.99) -> Erro
         qids=list(corr.index),
         groups=subj,
     )
+
+
+def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20):
+    """LLMRouterBench JSON results -> (E, codes, gold, groups, models) on the model pool that
+    appears in every binary-scored dataset (groups = datasets). Answer codes index the
+    distinct normalised prediction strings of each question; -1 = empty/unparseable."""
+    import collections
+    import json
+
+    base = base or ROOT / "data" / "raw" / "llmrouterbench" / "extract" / "bench-release"
+    files = collections.defaultdict(dict)
+    for f in base.rglob("*.json"):
+        rel = f.relative_to(base).parts
+        files["/".join(rel[:-2])][rel[-2]] = f
+    data = {}
+    for ds, ms in files.items():
+        if len(ms) < min_models_per_dataset:
+            continue
+        recs = {m: json.loads(Path(f).read_text(encoding="utf-8"))["records"] for m, f in ms.items()}
+        if not all(r.get("score") is None or float(r["score"]) in (0.0, 1.0) for r in next(iter(recs.values()))):
+            continue  # graded (e.g. arena-hard): no silent binarisation
+        data[ds] = recs
+    pool = set.intersection(*(set(r) for r in data.values()))
+    models = sorted(pool)
+    rows_E, rows_c, gold, groups, qids = [], [], [], [], []
+    for ds in sorted(data):
+        by_m = {m: {str(r["index"]): r for r in data[ds][m]} for m in models}
+        common = sorted(set.intersection(*(set(v) for v in by_m.values())), key=lambda s: (len(s), s))
+        for q in common:
+            preds = [str(by_m[m][q].get("prediction") or "").strip().lower()[:500] for m in models]
+            vocab = {p: i for i, p in enumerate(dict.fromkeys(p for p in preds if p))}
+            c = [vocab[p] if p else -1 for p in preds]
+            e = [0 if by_m[m][q].get("score") is not None and float(by_m[m][q]["score"]) == 1.0 else 1 for m in models]  # missing score = wrong
+            ok = [c[j] for j in range(len(models)) if e[j] == 0 and c[j] >= 0]
+            rows_E.append(e); rows_c.append(c); gold.append(ok[0] if ok else -1)
+            groups.append(ds.split("/")[0]); qids.append(f"{ds}/{q}")
+    return (np.array(rows_E, dtype=np.int8), np.array(rows_c, dtype=np.int32), np.array(gold, dtype=np.int32),
+            np.array(groups), models, qids)

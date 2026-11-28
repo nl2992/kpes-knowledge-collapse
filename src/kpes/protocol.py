@@ -27,9 +27,10 @@ class Bench:
     g: np.ndarray        # (n,) int group index
     group_names: list
     models: list
+    invalid: int = 4     # answer code that never votes (MMLU: unparseable); negative codes never vote either
 
     def subset(self, idx):
-        return Bench(self.E[idx], self.codes[idx], self.gold[idx], self.g[idx], self.group_names, self.models)
+        return Bench(self.E[idx], self.codes[idx], self.gold[idx], self.g[idx], self.group_names, self.models, self.invalid)
 
     @property
     def n(self):
@@ -44,7 +45,15 @@ def load_bench(name: str = "helm_mmlu") -> Bench:
     cache = ROOT / "data" / "processed" / f"{name}_bench.npz"
     if cache.exists():
         z = np.load(cache, allow_pickle=True)
-        return Bench(z["E"], z["codes"], z["gold"], z["g"], list(z["group_names"]), list(z["models"]))
+        return Bench(z["E"], z["codes"], z["gold"], z["g"], list(z["group_names"]), list(z["models"]),
+                     int(z["invalid"]) if "invalid" in z else 4)
+    if name == "llmrouterbench":
+        from kpes.data import load_llmrouterbench
+        E, codes, gold, groups, models, _ = load_llmrouterbench()
+        names, g = np.unique(groups, return_inverse=True)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(cache, E=E, codes=codes, gold=gold, g=g, group_names=names, models=np.array(models), invalid=-1)
+        return Bench(E, codes, gold, g, list(names), models, -1)
     assert name == "helm_mmlu"
     d = load_helm_mmlu()
     codes = np.vectorize(lambda a: LETTERS.get(str(a).strip(), 4), otypes=[np.int8])(d.answers)
@@ -79,11 +88,15 @@ def covered(b: Bench, S) -> np.ndarray:
 def vote_correct(b: Bench, S, rank_acc: np.ndarray) -> np.ndarray:
     """Plurality vote; ties broken by the best-ranked (calibration accuracy) member."""
     S = sorted(S, key=lambda m: -rank_acc[m])
-    score = np.zeros((b.n, N_CODES))
+    C = max(int(b.codes[:, list(S)].max()) + 1, N_CODES)
+    score = np.zeros((b.n, C + 1))
     rows = np.arange(b.n)
     for r, m in enumerate(S):
-        score[rows, b.codes[:, m]] += 1.0 + 0.5 ** (r + 1) / 2
-    score[:, 4] = -1  # invalid answers never win
+        col = np.where(b.codes[:, m] < 0, C, b.codes[:, m])
+        score[rows, col] += 1.0 + 0.5 ** (r + 1) / 2
+    score[:, C] = -np.inf  # negative codes never win
+    if b.invalid >= 0:
+        score[:, b.invalid] = -np.inf  # unparseable answers never win
     pred = score.argmax(1)
     return ((pred == b.gold) & (b.gold >= 0)).astype(float)
 

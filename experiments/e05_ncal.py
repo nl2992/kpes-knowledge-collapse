@@ -39,8 +39,8 @@ def draw(b, cal_idx, n_cal, variant, rng):
 
 
 def job(args):
-    seed, rep = args
-    b = load_bench()
+    seed, rep, bench = args
+    b = load_bench(bench)
     cal_idx, test_idx = grouped_split(b, seed)
     bt = b.subset(test_idx)
     rng = np.random.default_rng(10_000 * seed + rep)
@@ -73,19 +73,22 @@ def main():
     ap.add_argument("--reps", type=int, default=4)
     ap.add_argument("--n_boot", type=int, default=1000)
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--bench", default="helm_mmlu")
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    load_bench()  # build cache once before workers start
-    jobs = [(s, r) for s in range(args.seeds) for r in range(args.reps)]
+    sfx = "" if args.bench == "helm_mmlu" else f"_{args.bench}"
+    out = OUT.with_name(OUT.name + sfx)
+    out.mkdir(parents=True, exist_ok=True)
+    load_bench(args.bench)  # build cache once before workers start
+    jobs = [(s, r, args.bench) for s in range(args.seeds) for r in range(args.reps)]
     with ProcessPoolExecutor(args.workers) as ex:
         results = list(ex.map(job, jobs))
-    b = load_bench()
+    b = load_bench(args.bench)
     rows = [r for res in results for r in res[0]]
     df = pd.DataFrame(rows)
-    df.to_parquet(OUT / "rows.parquet")
+    df.to_parquet(out / "rows.parquet")
     inds = [res[1] for res in results]
     gs = [b.g[res[2]] for res in results]
-    np.savez_compressed(OUT / "indicators.npz", **{f"{i}|{key}": v for i, d in enumerate(inds) for key, v in d.items()})
+    np.savez_compressed(out / "indicators.npz", **{f"{i}|{key}": v for i, d in enumerate(inds) for key, v in d.items()})
 
     metrics = ["cov_overall", "cov_worst", "cov_worst5", "vote_overall", "vote_worst", "vote_worst5"]
     table = df.groupby(["variant", "n_cal", "k", "method"])[metrics].mean()
@@ -117,7 +120,7 @@ def main():
                     "best_reference": best_ref,
                     "worst_cov_gap": paired_bootstrap_gap(bb, r, gs, b.G, "worst", args.n_boot, seed=n_cal + k + 2),
                     "overall_cov_gap": paired_bootstrap_gap(bb, r, gs, b.G, "overall", args.n_boot, seed=n_cal + k + 3)}
-    (HERE / "e05_summary.json").write_text(json.dumps(summ, indent=1))
+    (HERE / f"e05_summary{sfx}.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps(summ["O4"], indent=1))
 
 
