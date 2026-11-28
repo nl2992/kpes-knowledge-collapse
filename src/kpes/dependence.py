@@ -28,7 +28,8 @@ def _states(k: int) -> np.ndarray:
     return np.array(list(itertools.product([0, 1], repeat=k)), dtype=float)
 
 
-def pairwise_maxent_failure(E: np.ndarray, S, iters: int = 2000, tol: float = 1e-10) -> float:
+def pairwise_maxent_failure(E: np.ndarray, S, iters: int = 2000, tol: float = 1e-10,
+                            weights: np.ndarray | None = None) -> float:
     """P(all wrong) under the max-entropy distribution matching the empirical
     first and second moments of E[:, S] (a quadratic exponential / Ising model).
 
@@ -42,7 +43,7 @@ def pairwise_maxent_failure(E: np.ndarray, S, iters: int = 2000, tol: float = 1e
     pairs = list(itertools.combinations(range(k), 2))
     feats = np.concatenate([st] + [st[:, [a]] * st[:, [b]] for a, b in pairs], axis=1)
     data_feats = np.concatenate([X] + [X[:, [a]] * X[:, [b]] for a, b in pairs], axis=1)
-    target = data_feats.mean(axis=0)
+    target = np.average(data_feats, axis=0, weights=weights)
     p = np.full(len(st), 1.0 / len(st))
     for _ in range(iters):
         max_delta = 0.0
