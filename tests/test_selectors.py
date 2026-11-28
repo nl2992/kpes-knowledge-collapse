@@ -146,3 +146,44 @@ def test_evaluate_keys():
     r = evaluate(b, [0, 1, 2], np.array([0.8, 0.7, 0.2]))
     assert r["cov_overall"] == 1.0 and r["cov_worst"] == 1.0
     assert set(r) == {f"{m}_{s}" for m in ("cov", "vote") for s in ("overall", "worst", "worst5")}
+
+
+def test_aggregators_and_decomposition():
+    from kpes.aggregate import (AccuracyWeighted, DawidSkene, DependenceAdjusted, GroupCompetence, Plurality,
+                                Stacked, correct_of)
+    from kpes.decompose import decompose, suppression_recovery
+
+    rng = np.random.default_rng(7)
+    n = 3000
+    gold = rng.integers(0, 4, n)
+    g = rng.integers(0, 3, n)
+    # m0 strong; m1, m2 weak duplicates that agree on the same wrong answer
+    E = np.zeros((n, 3), dtype=np.int8)
+    E[:, 0] = rng.random(n) < 0.15
+    E[:, 1] = rng.random(n) < 0.45
+    E[:, 2] = E[:, 1]
+    wrong = (gold + 1) % 4
+    codes = np.where(E == 0, gold[:, None], wrong[:, None]).astype(np.int8)
+    b = Bench(E, codes, gold.astype(np.int8), g, ["a", "b", "c"], ["m0", "m1", "m2"])
+    S = [0, 1, 2]
+    plur = correct_of(b, Plurality().fit(b, S).predict(b))
+    d = decompose(b, S, plur)
+    assert d["unavailable"] + d["suppressed"] == pytest.approx(1 - d["acc"])
+    for agg in (DependenceAdjusted(), Stacked(), DawidSkene()):
+        x = correct_of(b, agg.fit(b, S).predict(b))
+        assert x.mean() > plur.mean() + 0.1, agg.name  # duplicates no longer outvote m0
+        assert suppression_recovery(b, S, x, plur)["recovered"] > 0.5
+    for agg in (AccuracyWeighted(), GroupCompetence("group")):
+        agg.fit(b, S).predict(b)
+
+
+def test_bootstrap_overall_gap_equals_mean_difference_with_unequal_groups():
+    rng = np.random.default_rng(1)
+    g = np.repeat(np.arange(4), [10, 50, 200, 40])
+    a = (rng.random(300) < 0.8).astype(float)
+    b = (rng.random(300) < 0.5).astype(float)
+    r = paired_bootstrap_gap([a], [b], [g], 4, "overall", n_boot=300)
+    assert r["gap"] == pytest.approx(a.mean() - b.mean())
+    assert r["lo"] < a.mean() - b.mean() < r["hi"]
+    rb = paired_bootstrap_gap([a], [b], [g], 4, "worst", n_boot=300, ci="bca")
+    assert rb["lo"] <= rb["hi"]

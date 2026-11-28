@@ -1,0 +1,283 @@
+{
+ "protocol": "80/20 split by subject, 5 seeds, test metrics averaged over seeds; random_k = mean of 20 draws",
+ "table": {
+  "2": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5907243816254417,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5730889688417289
+   },
+   "exact_coverage": {
+    "cov_overall": 0.6899293286219081,
+    "cov_worst": 0.29814814814814816,
+    "cov_worst5": 0.6450223051174891,
+    "vote_overall": 0.5909010600706714,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5814223021750623
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.6899293286219081,
+    "cov_worst": 0.29814814814814816,
+    "cov_worst5": 0.6450223051174891,
+    "vote_overall": 0.5909010600706714,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5814223021750623
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.6899293286219081,
+    "cov_worst": 0.29814814814814816,
+    "cov_worst5": 0.6450223051174891,
+    "vote_overall": 0.5909010600706714,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5814223021750623
+   },
+   "random_k": {
+    "cov_overall": 0.5610203180212014,
+    "cov_worst": 0.18006944444444445,
+    "cov_worst5": 0.4899519906583021,
+    "vote_overall": 0.5034098939929328,
+    "vote_worst": 0.1372037037037037,
+    "vote_worst5": 0.43049566670826644
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.6930212014134275,
+    "cov_worst": 0.36157407407407405,
+    "cov_worst5": 0.6618878325576487,
+    "vote_overall": 0.5908127208480566,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5797556355083956
+   }
+  },
+  "3": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5907243816254417,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5730889688417289
+   },
+   "exact_coverage": {
+    "cov_overall": 0.7467314487632508,
+    "cov_worst": 0.3800925925925926,
+    "cov_worst5": 0.7002100644188555,
+    "vote_overall": 0.6062720848056536,
+    "vote_worst": 0.24305555555555552,
+    "vote_worst5": 0.5862343338599263
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.7467314487632508,
+    "cov_worst": 0.3800925925925926,
+    "cov_worst5": 0.7002100644188555,
+    "vote_overall": 0.6062720848056536,
+    "vote_worst": 0.24305555555555552,
+    "vote_worst5": 0.5862343338599263
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.704416961130742,
+    "cov_worst": 0.3277777777777778,
+    "cov_worst5": 0.6599908302818338,
+    "vote_overall": 0.5386042402826855,
+    "vote_worst": 0.21805555555555553,
+    "vote_worst5": 0.5378665905694204
+   },
+   "random_k": {
+    "cov_overall": 0.6297040636042402,
+    "cov_worst": 0.2481435185185185,
+    "cov_worst5": 0.5669482451061861,
+    "vote_overall": 0.4970759717314488,
+    "vote_worst": 0.14768981481481483,
+    "vote_worst5": 0.44863754919686966
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.7467314487632508,
+    "cov_worst": 0.3800925925925926,
+    "cov_worst5": 0.7002100644188555,
+    "vote_overall": 0.6062720848056536,
+    "vote_worst": 0.24305555555555552,
+    "vote_worst5": 0.5862343338599263
+   }
+  },
+  "5": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5907243816254417,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5730889688417289
+   },
+   "exact_coverage": {
+    "cov_overall": 0.7702296819787986,
+    "cov_worst": 0.42638888888888893,
+    "cov_worst5": 0.7229561421131292,
+    "vote_overall": 0.5588339222614842,
+    "vote_worst": 0.2125,
+    "vote_worst5": 0.5556127048918353
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.7704946996466431,
+    "cov_worst": 0.41990740740740745,
+    "cov_worst5": 0.7260283954337593,
+    "vote_overall": 0.5684628975265018,
+    "vote_worst": 0.20416666666666666,
+    "vote_worst5": 0.5580487101516771
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.7634275618374559,
+    "cov_worst": 0.4083333333333333,
+    "cov_worst5": 0.7172097407519017,
+    "vote_overall": 0.5371024734982333,
+    "vote_worst": 0.19490740740740742,
+    "vote_worst5": 0.5437970765467274
+   },
+   "random_k": {
+    "cov_overall": 0.7085424028268552,
+    "cov_worst": 0.34954629629629624,
+    "cov_worst5": 0.6533252657823152,
+    "vote_overall": 0.5082376325088338,
+    "vote_worst": 0.15946296296296297,
+    "vote_worst5": 0.4878414029846355
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.7705830388692579,
+    "cov_worst": 0.4208333333333334,
+    "cov_worst5": 0.726167337844378,
+    "vote_overall": 0.5674911660777385,
+    "vote_worst": 0.2064814814814815,
+    "vote_worst5": 0.560910517045276
+   }
+  },
+  "8": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5907243816254417,
+    "vote_worst": 0.2685185185185185,
+    "vote_worst5": 0.5730889688417289
+   },
+   "exact_coverage": {
+    "cov_overall": 0.7908127208480565,
+    "cov_worst": 0.4638888888888889,
+    "cov_worst5": 0.7403059489783184,
+    "vote_overall": 0.5378975265017668,
+    "vote_worst": 0.175,
+    "vote_worst5": 0.5335099936991481
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.791696113074205,
+    "cov_worst": 0.4666666666666667,
+    "cov_worst5": 0.7411435635427225,
+    "vote_overall": 0.5395759717314488,
+    "vote_worst": 0.18101851851851852,
+    "vote_worst5": 0.534547030736185
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.7896643109540636,
+    "cov_worst": 0.4546296296296296,
+    "cov_worst5": 0.7377872249972351,
+    "vote_overall": 0.522173144876325,
+    "vote_worst": 0.16111111111111112,
+    "vote_worst5": 0.5115855759191786
+   },
+   "random_k": {
+    "cov_overall": 0.7648674911660778,
+    "cov_worst": 0.4256481481481481,
+    "cov_worst5": 0.708734359225675,
+    "vote_overall": 0.5091166077738516,
+    "vote_worst": 0.1512037037037037,
+    "vote_worst5": 0.4915358905001212
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.7894876325088339,
+    "cov_worst": 0.461574074074074,
+    "cov_worst5": 0.7408892287899218,
+    "vote_overall": 0.5399293286219081,
+    "vote_worst": 0.17962962962962964,
+    "vote_worst5": 0.5336119362081858
+   }
+  }
+ },
+ "O2": {
+  "2": {
+   "coverage_method": "greedy_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": -0.06342592592592591,
+    "lo": -0.0763888888888889,
+    "hi": -0.05046296296296295
+   },
+   "overall_cov_gain": {
+    "gap": -0.0030918727915194345,
+    "lo": -0.008836130742049485,
+    "hi": 0.0032707597173145084
+   },
+   "vote_overall_change": {
+    "gap": 8.833922261484162e-05,
+    "lo": -0.00017667844522968325,
+    "hi": 0.00035556537102475656
+   },
+   "pass_2pp": false
+  },
+  "3": {
+   "coverage_method": "greedy_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "overall_cov_gain": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "vote_overall_change": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "pass_2pp": false
+  },
+  "5": {
+   "coverage_method": "exact_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": 0.005555555555555547,
+    "lo": -0.0018518518518518489,
+    "hi": 0.0125
+   },
+   "overall_cov_gain": {
+    "gap": -0.0003533568904593665,
+    "lo": -0.0029151943462897515,
+    "hi": 0.0020340106007067254
+   },
+   "vote_overall_change": {
+    "gap": -0.008657243816254434,
+    "lo": -0.012367491166077738,
+    "hi": -0.005033127208480559
+   },
+   "pass_2pp": false
+  },
+  "8": {
+   "coverage_method": "greedy_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": 0.005092592592592604,
+    "lo": -0.001388888888888884,
+    "hi": 0.011111111111111117
+   },
+   "overall_cov_gain": {
+    "gap": 0.0022084805653710404,
+    "lo": 0.00026501766784450267,
+    "hi": 0.004063604240282693
+   },
+   "vote_overall_change": {
+    "gap": -0.0003533568904593665,
+    "lo": -0.0033568904593639596,
+    "hi": 0.0024734982332155434
+   },
+   "pass_2pp": false
+  }
+ }
+}

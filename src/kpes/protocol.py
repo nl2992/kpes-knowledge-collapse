@@ -47,9 +47,10 @@ def load_bench(name: str = "helm_mmlu") -> Bench:
         z = np.load(cache, allow_pickle=True)
         return Bench(z["E"], z["codes"], z["gold"], z["g"], list(z["group_names"]), list(z["models"]),
                      int(z["invalid"]) if "invalid" in z else 4)
-    if name == "llmrouterbench":
-        from kpes.data import load_llmrouterbench
-        E, codes, gold, groups, models, _ = load_llmrouterbench()
+    if name in ("llmrouterbench", "llmrouterbench_flagship"):
+        from kpes.data import LRB_FLAGSHIP, load_llmrouterbench
+        E, codes, gold, groups, models, _ = load_llmrouterbench(
+            pool_models=LRB_FLAGSHIP if name.endswith("flagship") else None)
         names, g = np.unique(groups, return_inverse=True)
         cache.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(cache, E=E, codes=codes, gold=gold, g=g, group_names=names, models=np.array(models), invalid=-1)
@@ -97,8 +98,15 @@ def vote_correct(b: Bench, S, rank_acc: np.ndarray) -> np.ndarray:
     score[:, C] = -np.inf  # negative codes never win
     if b.invalid >= 0:
         score[:, b.invalid] = -np.inf  # unparseable answers never win
-    pred = score.argmax(1)
-    return ((pred == b.gold) & (b.gold >= 0)).astype(float)
+    return answer_correct(b, score.argmax(1))
+
+
+def answer_correct(b: Bench, pred: np.ndarray) -> np.ndarray:
+    """An aggregate answer is correct iff some model that gave exactly that answer is
+    scored correct on the question (free-form tasks can have several distinct correct
+    strings, so comparing with one reference string would under-count)."""
+    ok = (b.codes == pred[:, None]) & (b.E == 0) & (pred[:, None] >= 0)
+    return ok.any(1).astype(float)
 
 
 def group_means(x: np.ndarray, g: np.ndarray, G: int) -> np.ndarray:
@@ -119,7 +127,7 @@ def evaluate(b_test: Bench, S, rank_acc) -> dict:
 
 
 def paired_bootstrap_gap(xs_a: list, xs_b: list, gs: list, G: int, stat: str = "worst",
-                         n_boot: int = 1000, seed: int = 0) -> dict:
+                         n_boot: int = 1000, seed: int = 0, ci: str = "percentile") -> dict:
     """Paired question-level bootstrap of mean over seeds of stat(a) - stat(b).
 
     xs_a[s], xs_b[s]: per-question indicators for seed s on the same test questions gs[s].
@@ -129,12 +137,12 @@ def paired_bootstrap_gap(xs_a: list, xs_b: list, gs: list, G: int, stat: str = "
 
     def stat_of(pg, n_g):  # pg: (B, G) group means; n_g: (G,) sizes
         obs = n_g > 0
+        if stat == "overall":  # size-weighted mean of group means (= question mean); no sorting
+            return (pg[:, obs] * n_g[obs]).sum(1) / n_g[obs].sum()
         pg = np.sort(pg[:, obs], axis=1)
         if stat == "worst":
             return pg[:, 0]
-        if stat == "worst5":
-            return pg[:, :5].mean(1)
-        return (pg * n_g[obs]).sum(1) / n_g[obs].sum()  # overall
+        return pg[:, :5].mean(1)  # worst5
 
     point, boots = 0.0, np.zeros(n_boot)
     for a, bb, g in zip(xs_a, xs_b, gs):
@@ -148,5 +156,31 @@ def paired_bootstrap_gap(xs_a: list, xs_b: list, gs: list, G: int, stat: str = "
         boots += stat_of(pa, n_g) - stat_of(pb, n_g)
     point /= len(xs_a)
     boots /= len(xs_a)
+    if ci == "bca":
+        from scipy.stats import norm
+        # jackknife: drop one question at a time (only its seed's term changes)
+        jack = []
+        for a, bb, g in zip(xs_a, xs_b, gs):
+            n_g = np.bincount(g, minlength=G).astype(float)
+            sa, sb = np.bincount(g, weights=a, minlength=G), np.bincount(g, weights=bb, minlength=G)
+            base = stat_of(group_means(a, g, G)[None], n_g.astype(int))[0] - stat_of(group_means(bb, g, G)[None], n_g.astype(int))[0]
+            for i in range(len(a)):
+                gi = g[i]
+                n2 = n_g.copy(); n2[gi] -= 1
+                pa = sa / np.maximum(n_g, 1); pb = sb / np.maximum(n_g, 1)
+                pa = pa.copy(); pb = pb.copy()
+                if n2[gi] > 0:
+                    pa[gi] = (sa[gi] - a[i]) / n2[gi]; pb[gi] = (sb[gi] - bb[i]) / n2[gi]
+                d = stat_of(pa[None], n2.astype(int))[0] - stat_of(pb[None], n2.astype(int))[0]
+                jack.append(point + (d - base) / len(xs_a))
+        jack = np.array(jack)
+        jm = jack.mean()
+        acc_ = ((jm - jack) ** 3).sum() / (6 * (((jm - jack) ** 2).sum()) ** 1.5 + 1e-300)
+        z0 = norm.ppf(np.clip((boots < point).mean() + 0.5 * (boots == point).mean(), 1e-6, 1 - 1e-6))
+        q = []
+        for zq in norm.ppf([0.025, 0.975]):
+            q.append(100 * norm.cdf(z0 + (z0 + zq) / (1 - acc_ * (z0 + zq))))
+        lo, hi = np.percentile(boots, q)
+        return {"gap": float(point), "lo": float(lo), "hi": float(hi), "ci": "bca"}
     lo, hi = np.percentile(boots, [2.5, 97.5])
     return {"gap": float(point), "lo": float(lo), "hi": float(hi)}

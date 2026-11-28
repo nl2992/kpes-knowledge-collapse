@@ -59,7 +59,7 @@ def load_helm_mmlu(path: Path | None = None, min_coverage: float = 0.99) -> Erro
     )
 
 
-def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20):
+def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20, pool_models: list | None = None):
     """LLMRouterBench JSON results -> (E, codes, gold, groups, models) on the model pool that
     appears in every binary-scored dataset (groups = datasets). Answer codes index the
     distinct normalised prediction strings of each question; -1 = empty/unparseable."""
@@ -73,12 +73,23 @@ def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 
         files["/".join(rel[:-2])][rel[-2]] = f
     data = {}
     for ds, ms in files.items():
-        if len(ms) < min_models_per_dataset:
+        if pool_models is not None:
+            if not set(pool_models) <= set(ms):
+                continue
+            ms = {m: ms[m] for m in pool_models}
+        elif len(ms) < min_models_per_dataset:
             continue
         recs = {m: json.loads(Path(f).read_text(encoding="utf-8"))["records"] for m, f in ms.items()}
         if not all(r.get("score") is None or float(r["score"]) in (0.0, 1.0) for r in next(iter(recs.values()))):
             continue  # graded (e.g. arena-hard): no silent binarisation
         data[ds] = recs
+    # One split per dataset: subset splits (e.g. hle/subset_500) overlap the full split.
+    best = {}
+    for ds, recs in data.items():
+        top, n = ds.split("/")[0], len(next(iter(recs.values())))
+        if top not in best or n > best[top][1]:
+            best[top] = (ds, n)
+    data = {ds: data[ds] for ds, _ in best.values()}
     pool = set.intersection(*(set(r) for r in data.values()))
     models = sorted(pool)
     rows_E, rows_c, gold, groups, qids = [], [], [], [], []
@@ -95,3 +106,10 @@ def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 
             groups.append(ds.split("/")[0]); qids.append(f"{ds}/{q}")
     return (np.array(rows_E, dtype=np.int8), np.array(rows_c, dtype=np.int32), np.array(gold, dtype=np.int32),
             np.array(groups), models, qids)
+
+
+# LLMRouterBench "flagship" pool: the proprietary / frontier models evaluated on (almost)
+# every benchmark. "openrouter" is a router output, not a model, so it is excluded.
+LRB_FLAGSHIP = ["claude-sonnet-4", "deepseek-r1-0528", "deepseek-v3-0324", "gemini-2.5-flash", "gemini-2.5-pro",
+                "glm-4.6", "gpt-5", "gpt-5-chat", "intern-s1", "kimi-k2-0905", "qwen3-235b-a22b-2507",
+                "qwen3-235b-a22b-thinking-2507"]

@@ -2,6 +2,12 @@
 
 These are the runs R1–R5 from the run sheet. Every number below comes from these tracked summaries: `experiments/e01b_r1_summary.json`, `e02_summary*.json`, `e04_summary*.json` and `e05_summary*.json`. Raw rows and per-question indicators are under `experiments/results/` (gitignored).
 
+> **Erratum (2026-11-28, found while building E8).** Two bugs affected the tables below.
+> 1. `paired_bootstrap_gap` mis-weighted the *overall* statistic, because it sorted group means before weighting them by group size. Worst-group and worst-5 CIs were unaffected.
+> 2. LLMRouterBench voted accuracy under-counted free-form questions that have several distinct correct strings.
+>
+> The fixed E2/E4 summaries (`e02_summary*.json`, `e04_summary*.json`) are committed and E5 is being rerun. The O1–O4 verdicts are unchanged. See `notes/e08_results.md`.
+
 ## Scorecard
 
 | criterion | result | verdict |
