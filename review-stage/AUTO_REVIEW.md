@@ -90,3 +90,50 @@ Remaining weaknesses, ranked:
    **Minimum fix:** Correct these sentences and state the flagship overall–worst-group tradeoff explicitly.
 
 The remaining work is a short inference-and-writing pass on cached outputs. The negative shared-four result and failed minimax variants are acceptable findings for this paper; they do not require another method-development cycle.
+
+## Round 3 — Score 7.5/10, verdict: almost (2026-11-28 ~19:40, same thread)
+
+First attempt (14:16) hit the Codex usage limit; rerun after reset. Fixes before this round: 2bd4a0d, 88993c4, b79b2aa.
+
+### Raw reviewer response (verbatim)
+
+Score: 7.5/10
+Verdict: almost
+
+The round-2 fixes are implemented. The retained E2/E4/E5 contrasts now share bootstrap weights across repeated questions; C3 reports the same-group comparison; the blend seed is aligned; and the shared-four interpretation is appropriately qualified. The held-out-subject evaluation also implements the stated protocol.
+
+The main aggregation numbers and generated appendix cells match the JSONs. The research supports an ACL theme-track analysis paper, with no remaining fatal flaw in that framing. The draft introduces several reporting errors and visible layout problems that should be fixed before submission.
+
+The five-dimension assessment remains: Higher **7**, Faster **5**, Stronger **5**, Cheaper **5**, Broader **6**. Its strength is empirical diagnosis, rather than a broadly superior selection method.
+
+1. **Several quantitative statements exceed the evidence.**
+
+   [main.tex:133](C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/paper/main.tex:133) says *every* coverage-oriented selector gains 11–17 points. At k = 3, greedy coverage gains **9.18 points**; the **10.73-point** result comes from exact coverage, which is absent from Table 2. Pairwise diversity gains **19.21 points** at k = 8, also outside that range.
+
+   [main.tex:106](C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/paper/main.tex:106) attributes the 2,400× result to all 79 models failing together. It is the median amplification for sampled **eight-model subsets**.
+
+   The claims file also says E5 intervals exclude zero throughout n_cal ≤ 250, k ≥ 3. They do not: at n_cal = 50, k = 3, KPES-2 minus pairwise diversity is **−2.3 [−5.8, +0.9] points**.
+
+   **Minimum fix:** Name the exact contrasts behind the coverage headline; correct the eight-model subset description; and restrict the uniform E5 significance statement to **HELM, natural sampling, n_cal = 50/100/250, k = 5/8**.
+
+2. **The suppression narrative generalizes across formats more than the results permit.**
+
+   The draft says code suppression is mostly lost ties. Appendix Table 6 instead shows LRB-small code at k = 8 as **42% outvoted, 36% fragmented, 22% tie lost**. Flagship code is **100% tie lost**. Small-pool math is **60% outvoted**.
+
+   Likewise, “recovers most of what plurality loses” overstates the small-pool result: the headline methods recover approximately **30% and 60%** of suppressed answers, respectively, before accounting for answers they break.
+
+   **Minimum fix:** Describe the pool-specific pattern directly and replace “most” with “part.” Carry the **k ≥ 3** qualification into the abstract’s HELM statement. Frame the conclusion around observed correct responses remaining available, rather than implying that aggregation accounts for all knowledge loss.
+
+3. **The methods section omits consequential qualifications.**
+
+   The blanket shared-Poisson-bootstrap description does not describe E1’s intervals. E1 uses its separate bootstrap procedure, with IRT parameters held fixed. The claim that KPES-2 reaches the exhaustive optimum is established only for **k ≤ 3**, not k = 5 or 8.
+
+   The paper also needs enough detail to identify the headline procedures: stacker features and regularization, competence shrinkage, pool membership, and dataset lists. Currently these largely remain in code.
+
+   **Minimum fix:** Add a compact methods appendix with these settings and an explicit E1 protocol exception. Qualify exhaustive optimality and describe held-out-subject results as **similar observed coverage**, rather than established equivalence. No new experiment is needed.
+
+4. **The compiled PDF has visible table overflows.**
+
+   In :codex-file-citation{path="C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/paper/main.pdf" purpose="source"}, Table 3 on page 4 intrudes into the neighboring text; Table 6 on page 7 exceeds its column; and Table 7 on page 8 reaches the page edge. The build log confirms substantial overfull boxes.
+
+   **Minimum fix:** Shorten column labels, reduce column spacing, make Table 6 span both columns, and split Table 7 if necessary. Keep the main aggregation table before the references, then recompile and inspect those pages. The decomposition figure itself is readable and consistent with its source summaries.
