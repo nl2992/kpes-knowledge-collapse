@@ -137,3 +137,43 @@ The five-dimension assessment remains: Higher **7**, Faster **5**, Stronger **5*
    In :codex-file-citation{path="C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/paper/main.pdf" purpose="source"}, Table 3 on page 4 intrudes into the neighboring text; Table 6 on page 7 exceeds its column; and Table 7 on page 8 reaches the page edge. The build log confirms substantial overfull boxes.
 
    **Minimum fix:** Shorten column labels, reduce column spacing, make Table 6 span both columns, and split Table 7 if necessary. Keep the main aggregation table before the references, then recompile and inspect those pages. The decomposition figure itself is readable and consistent with its source summaries.
+
+## Round 4 — Score 8/10, verdict: ready (2026-11-28, same thread)
+
+Stop condition met (score >= 8). Fixes before this round: 5f68c21. The three minor reporting edits requested here were applied afterwards (no further review).
+
+### Raw reviewer response (verbatim)
+
+Score: 8/10
+Verdict: ready
+
+The round-3 fixes are implemented. The numerical scopes, per-pool suppression account, methods appendix, exhaustive-search caveat, and E1 bootstrap exception now match the artifacts. In :codex-file-citation{path="C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/paper/main.pdf" purpose="source"}, the table overlaps are resolved and the main aggregation table precedes the references.
+
+This meets the requested ACL theme-track bar as an analysis paper. The coverage–accuracy tradeoff, conditional aggregation gains, and negative minimax results form a coherent contribution. Limited generality and absent worst-group improvements are acknowledged adequately. I find no remaining research-level blocker or need for additional experiments.
+
+Remaining weaknesses, ranked—all minor reporting edits:
+
+1. **“Pre-specified O2 contrast” misdescribes how the reported selector was chosen.**  
+   [e02_e04_selection.py:108](C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/experiments/e02_e04_selection.py:108) chooses between greedy and exact coverage using test worst-group coverage. The hypothesis may have been specified beforehand, but that particular winner is data-dependent.
+
+   **Minimum fix:** Replace “pre-specified contrast” with “reported coverage contrast,” disclose the winner selection, and describe its intervals as conditional on the reported selector. The underlying coverage finding remains useful.
+
+2. **The introduction’s E1 percentages use different denominators.**  
+   “Over-predicts by 18%” and “under-predicts by 19%” obscure the otherwise correct ratios. Relative to observed failure, the k = 8 discrepancies are approximately **22.3% overprediction** and **16.1% underprediction**.
+
+   **Minimum fix:** Use the unambiguous ratios already reported in Table 1: **empirical/pairwise = 0.818; empirical/IRT = 1.191**. No recalculation is needed.
+
+3. **A few documentation remnants remain.**  
+   C4 in the claims file still broadly characterizes code and math suppression as ties or fragmentation, although the draft now correctly distinguishes pools. The setup’s “20–300 test questions” description applies approximately to HELM, not every LRB group. The limitations refer to exploratory best-combination tables “in the appendix,” but the appendix contains the named contrasts.
+
+   **Minimum fix:** Synchronize C4 with the corrected draft, qualify the group-size sentence, and remove the stale appendix reference.
+
+The five-dimension assessment remains Higher **7**, Faster **5**, Stronger **5**, Cheaper **5**, Broader **6**. The submission’s value comes from its measured analysis and clear limitations; it does not depend on claiming a universally better ensemble method.
+## Loop summary
+
+| round | score | verdict |
+|---|---|---|
+| 1 | 6.5 | almost |
+| 2 | 7.5 | almost |
+| 3 | 7.5 | almost |
+| 4 | 8.0 | ready |

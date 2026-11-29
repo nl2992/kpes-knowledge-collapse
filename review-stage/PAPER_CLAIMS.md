@@ -9,7 +9,7 @@
   - On HELM MMLU, model errors are strongly dependent: at k = 8 the joint-failure rate is ~2,400× what independence predicts. The joint-failure rate lies **between** a fitted pairwise max-ent model (which over-predicts it) and a one-factor 2PL IRT model (which under-predicts it). No subject shows *statistically significant* excess over both; six subjects have point estimates above both, but each pairwise CI includes 1.
   - This is a descriptive check of how much higher-order structure exists. It is not evidence about the *cause* of homogenisation. Correlated LLM errors per se are established by Kim et al. (2025); our addition is the joint-failure bracket.
   - → `notes/e02_e05_results.md` (R1), `experiments/e01b_r1_summary.json`
-- **C2.** On HELM, top-k-by-accuracy selection loses 10.7–17.4 pp worst-subject oracle coverage against coverage selection at k ≥ 3. This does **not** replicate on either LRB pool.
+- **C2.** On HELM, top-k-by-accuracy selection loses 10.7–17.4 pp worst-subject oracle coverage at k ≥ 3 against the reported coverage selector. That selector is the better of exact and greedy coverage on test, so its CIs are conditional on the choice. This does **not** replicate on either LRB pool.
 - **C3.** Minimax selection over groups (KPES-2/3, plus pooled and regularised variants) did not consistently beat pooled baselines.
   - Evidence is descriptive: **worst-group instability, and calibration–test gaps consistent with selection overfitting.** On HELM the calibration–test gap of the minimum is +4.0 to +12.3 pp for KPES-2 and its blend (Saturate +2.4 to +10.6) and −1.8 to +3.1 pp for pooled selectors.
   - The calibration-worst subject is the test-worst in only 0–60% of seeds. That subject itself does not collapse on test (e.g. 0.778 on calibration → 0.812 on test for KPES-2 at k = 3); a different subject becomes the minimum.
@@ -18,9 +18,11 @@
 - **C4.**
   - Suppression (a selected model was right, the aggregate was wrong) grows with k. It is the majority of top-k + plurality error at **k = 8 on all three benches** (54–63%), and on HELM already at k = 5 (55%). It is 47–48% at k = 5 on the LRB pools.
   - On HELM it explains why coverage-selected ensembles lose voted accuracy.
-  - Its mechanism depends on answer format:
-    - multiple choice: mostly outvoted by a shared wrong letter;
-    - code and math: mostly lost ties or fragmented correct support.
+  - Its mechanism depends on pool and answer format:
+    - multiple choice: 74–95% outvoted by a shared wrong letter;
+    - small-pool code at k = 8: 42% outvoted, 36% fragmented, 22% tie lost;
+    - flagship code: 100% tie lost;
+    - small-pool math: 60% outvoted.
 - **C5.**
   - Competence-aware aggregation (per-group competence weighting, stacking) recovers plurality's damage on LLMRouterBench. It beats the **best single model** overall at k = 8: +4.0 pp [3.3, 4.6] (small pool) and +6.0 pp [5.2, 6.9] (flagship).
   - It does **not** beat the best single model or pool routing on worst-group accuracy. The flagship stacker actually *lowers* the worst group by 1.8 pp [−3.2, −0.2] relative to the best single model: an explicit overall-vs-worst-group trade-off.
