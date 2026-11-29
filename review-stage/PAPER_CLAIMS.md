@@ -14,7 +14,7 @@
   - Evidence is descriptive: **worst-group instability, and calibration–test gaps consistent with selection overfitting.** On HELM the calibration–test gap of the minimum is +4.0 to +12.3 pp for KPES-2 and its blend (Saturate +2.4 to +10.6) and −1.8 to +3.1 pp for pooled selectors.
   - The calibration-worst subject is the test-worst in only 0–60% of seeds. That subject itself does not collapse on test (e.g. 0.778 on calibration → 0.812 on test for KPES-2 at k = 3); a different subject becomes the minimum.
   - These are held-out *questions* within represented groups, not held-out groups.
-  - Under scarce calibration (E5), pairwise-diverse beats KPES-2 with shared-question CIs below 0 at n_cal ≤ 250, k ≥ 3.
+  - Under scarce calibration (E5; HELM, natural sampling, n_cal = 50/100/250, k = 5/8), pairwise-diverse beats KPES-2 with shared-question CIs below 0. At k = 3 the gap is smaller and not always significant (n_cal = 50: −2.3 [−5.8, +0.9]).
 - **C4.**
   - Suppression (a selected model was right, the aggregate was wrong) grows with k. It is the majority of top-k + plurality error at **k = 8 on all three benches** (54–63%), and on HELM already at k = 5 (55%). It is 47–48% at k = 5 on the LRB pools.
   - On HELM it explains why coverage-selected ensembles lose voted accuracy.
@@ -27,6 +27,17 @@
   - Shared-dataset sensitivity: on the 4 datasets shared by both LRB pools, there is no detectable advantage over top-k + plurality, while some gains over the best single model remain (+2.4 pp [1.0, 3.9] for small-pool competence weighting). The gains are sensitive to dataset composition.
   - On HELM, named contrasts at k ≥ 3 gain at most about 0.3 pp over top-k + plurality. The exploratory, test-selected maxima are +0.66 pp (k = 2) and +0.43 pp (k = 8).
   - Positioned against LLMRouterBench (Li et al., 2026), which studies oracle gaps and model recall: our contribution is the measured selection–aggregation trade-off and its group-level consequences.
+
+## What changed since round 3
+- **Paper numbers corrected:**
+  - The coverage gain now names the exact contrasts: 10.7 / 15.1 / 17.4 pp for the best selector, and a 3.0–19.2 pp range across selectors.
+  - "2,400×" is now described as the median over sampled 8-model subsets.
+  - The E5 significance statement is restricted to HELM natural sampling, n_cal 50–250, k = 5/8.
+  - The held-out-subject result is stated as similar observed coverage.
+- **Suppression mechanism stated per pool and format** (small-pool code 42/36/22; flagship code 100% tie lost; small-pool math 60% outvoted).
+- **Wording:** "most" → "part"; the HELM k ≥ 3 qualifier is in the abstract; the conclusion is reframed.
+- **Methods appendix:** pools, datasets, aggregator settings, selector details, the KPES-2 exhaustive-search caveat (k ≤ 3 only), and the E1 bootstrap exception.
+- **Layout fixes:** table overflows; the main aggregation table now sits before the references.
 
 ## What changed since round 2
 - Shared-question CIs for the retained E2/E4/E5 contrasts: `experiments/shared_ci_e02_e05.py`, `experiments/shared_ci_e02_e05*.json`, and the notes section "Shared-question bootstrap for the retained E2/E4/E5 contrasts". E5 replicate SEs are now marked descriptive.

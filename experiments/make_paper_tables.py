@@ -17,7 +17,7 @@ lines = []
 # --- E5 (HELM, natural sampling): worst-group coverage by method
 e5 = json.load(open(HERE / "e05_summary.json"))
 sc = json.load(open(HERE / "shared_ci_e02_e05.json"))["E5"]["natural"]
-lines += [r"\begin{table*}[t]", r"\centering\footnotesize",
+lines += [r"\begin{table*}[t]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{4pt}",
           r"\begin{tabular}{rr cccccc c}", r"\toprule",
           r"$n_{\mathrm{cal}}$ & $k$ & KPES-2 & KPES-3 & blend & pairwise-div. & greedy cov. & top-$k$ & KPES-2 $-$ pairwise-div. \\", r"\midrule"]
 for n in ("50", "100", "250", "1000"):
@@ -30,7 +30,7 @@ lines += [r"\bottomrule", r"\end{tabular}",
           r"\label{tab:e5}", r"\end{table*}", ""]
 
 # --- suppression types by format (k = 8, top-k + plurality)
-lines += [r"\begin{table}[t]", r"\centering\footnotesize", r"\begin{tabular}{llccc}", r"\toprule",
+lines += [r"\begin{table*}[t]", r"\centering\footnotesize", r"\begin{tabular}{llccc}", r"\toprule",
           r"pool & format & outvoted & fragmented & tie lost \\", r"\midrule"]
 for sfx, name in (("", "HELM"), ("_llmrouterbench", "LRB small"), ("_llmrouterbench_flagship", "LRB flagship")):
     st = json.load(open(HERE / f"e08_summary{sfx}.json"))["suppression_types"]["8"]["topk_accuracy"]["by_format"]
@@ -40,10 +40,10 @@ for sfx, name in (("", "HELM"), ("_llmrouterbench", "LRB small"), ("_llmrouterbe
         lines.append(f"{name} & {fmt.replace('_', ' ')} (n={v['n_supp']}) & {v['outvoted']*100:.0f}\\% & {v['fragmented']*100:.0f}\\% & {v['tie_lost']*100:.0f}\\% \\\\")
 lines += [r"\bottomrule", r"\end{tabular}",
           r"\caption{Why plurality suppresses a correct answer (top-$k$, $k{=}8$, pooled over seeds; formats with $\ge$20 suppressed questions). Outvoted: a wrong answer beats all correct members together; fragmented: correct members are split over distinct strings; tie lost: the best correct string ties the winner.}",
-          r"\label{tab:types}", r"\end{table}", ""]
+          r"\label{tab:types}", r"\end{table*}", ""]
 
 # --- named contrasts, all pools, k = 5 and 8
-lines += [r"\begin{table*}[t]", r"\centering\footnotesize", r"\begin{tabular}{llr ccc}", r"\toprule",
+lines += [r"\begin{table*}[t]", r"\centering\footnotesize", r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{llr ccc}", r"\toprule",
           r"pool & ensemble + aggregator & $k$ & $\Delta$ overall vs top-$k$+plur. & $\Delta$ worst vs top-$k$+plur. & $\Delta$ overall vs best single \\", r"\midrule"]
 for sfx, name in (("", "HELM"), ("_llmrouterbench", "LRB small"), ("_llmrouterbench_flagship", "LRB flagship")):
     nc = json.load(open(HERE / f"e08_summary{sfx}.json"))["named_contrasts"]
@@ -54,7 +54,7 @@ for sfx, name in (("", "HELM"), ("_llmrouterbench", "LRB small"), ("_llmrouterbe
             lines.append(f"{name} & {c.replace('_', ' ').replace('+', ' + ')} & {k} & {ci(v['overall_vs_ref'])} & {ci(v['worst_vs_ref'])} & {ci(v['overall_vs_best_single'])} \\\\")
     lines.append(r"\midrule")
 lines[-1] = r"\bottomrule"
-lines += [r"\end{tabular}",
+lines += [r"\end{tabular}}",
           r"\caption{All pre-named aggregation contrasts (E8), points, shared-question bootstrap 95\% CIs.}",
           r"\label{tab:named}", r"\end{table*}"]
 OUT.write_text("\n".join(lines), encoding="utf-8")

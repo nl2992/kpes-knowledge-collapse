@@ -11,6 +11,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{multirow}
 
 \title{Present but Outvoted: Unavailability and Suppression of Minority Knowledge in LLM Ensembles}
@@ -25,11 +26,11 @@ Ensembles of large language models are often proposed as a remedy for homogenisa
 We measure where ensemble errors actually come from.
 Across 79 models on HELM MMLU and two pools of LLMRouterBench (20 open 7--9B models; 12 frontier models), we split every ensemble error into \emph{unavailability} (no selected model is right) and \emph{suppression} (some selected model is right, but the aggregate is wrong).
 Suppression grows with ensemble size and is the majority of plurality-vote error at $k{=}8$ on all three pools (54--63\%).
-Selecting models for coverage rather than accuracy raises worst-subject oracle coverage on MMLU by 11--17 points at $k\ge3$, yet lowers voted accuracy, because the added correct minority is outvoted.
+Selecting models for coverage rather than accuracy raises worst-subject oracle coverage on MMLU (by 10.7--17.4 points at $k\ge3$ for the best coverage selector), yet lowers voted accuracy, because the added correct minority is outvoted.
 Group-robust (minimax) selection does not fix this: the subject it protects on calibration is rarely the worst one on test, and it does not beat a pooled pairwise-diversity baseline.
-Competence-aware aggregation recovers most of what plurality loses on LLMRouterBench, beating the best single model by 4--6 points overall, but it does not lift the worst group above the best single model (the strongest stacker lowers it slightly), and on MMLU pre-specified aggregators gain at most 0.3 points over top-$k$ plurality.
+Competence-aware aggregation recovers part of what plurality loses on LLMRouterBench (30--60\% of suppressed answers), beating the best single model by 4--6 points overall, but it does not lift the worst group above the best single model (the strongest stacker lowers it slightly), and on MMLU pre-specified aggregators gain at most 0.3 points over top-$k$ plurality at $k\ge3$.
 We also find that joint failure on MMLU sits between a pairwise maximum-entropy and a one-factor IRT prediction.
-Ensembles keep minority knowledge available; aggregation is where it is lost.
+In these pools, many correct minority answers remain available in the ensemble and are lost at aggregation.
 \end{abstract}
 
 \section{Introduction}
@@ -43,12 +44,12 @@ We decompose ensemble error on held-out questions into unavailability (every sel
 Our findings are:
 \begin{enumerate}
 \item \textbf{Selection for coverage works on availability.} On HELM MMLU, top-$k$-by-accuracy ensembles lose 10.7--17.4 points of worst-subject oracle coverage against coverage-selected ensembles at $k\ge3$ (\S\ref{sec:selection}). This does not replicate on the more homogeneous LLMRouterBench pools.
-\item \textbf{Suppression dominates at larger $k$.} It accounts for 54--63\% of plurality error at $k{=}8$ on all three pools, and it is why coverage-selected ensembles have \emph{lower} voted accuracy on MMLU (\S\ref{sec:decomp}). On multiple-choice tasks the correct minority is mostly outvoted by a shared wrong letter; on code and math it is mostly lost to ties between distinct correct strings.
+\item \textbf{Suppression dominates at larger $k$.} It accounts for 54--63\% of plurality error at $k{=}8$ on all three pools, and it is why coverage-selected ensembles have \emph{lower} voted accuracy on MMLU (\S\ref{sec:decomp}). How it happens depends on the pool and answer format: on multiple-choice tasks the correct minority is mostly outvoted by a shared wrong letter, while on code it is split between outvoting, fragmented correct support and lost ties (in the frontier pool, code suppression is entirely lost ties).
 \item \textbf{Robust selection overfits; pooled statistics generalise.} Minimax selection over 57 subjects protects a calibration-worst subject that is the test-worst in at most 60\% of seeds, and does not beat pairwise-diversity selection; pooling or regularising the group estimates does not change this (\S\ref{sec:selection}).
-\item \textbf{Aggregation recovers what plurality loses, but not more.} Competence-aware weighting and stacking beat the best single model overall on LLMRouterBench (+4.0 and +6.0 points at $k{=}8$), but not on worst-group accuracy, where the best stacker trades 1.8 points of the worst group for overall accuracy; on MMLU they add at most 0.3 points (\S\ref{sec:agg}).
+\item \textbf{Aggregation recovers part of what plurality loses, but not more.} Competence-aware weighting and stacking beat the best single model overall on LLMRouterBench (+4.0 and +6.0 points at $k{=}8$), but not on worst-group accuracy, where the best stacker trades 1.8 points of the worst group for overall accuracy; on MMLU pre-specified contrasts add at most 0.3 points at $k\ge3$ (\S\ref{sec:agg}).
 \item \textbf{A joint-failure bracket.} On MMLU, observed all-wrong rates lie between a pairwise maximum-entropy model (which over-predicts by up to 18\%) and a one-factor IRT model (which under-predicts by up to 19\%); no subject significantly exceeds both (\S\ref{sec:e1}).
 \end{enumerate}
-The upshot for the theme is a shift of emphasis: in these pools, much of the ``collapsed'' knowledge is still present in some ensemble member, and the loss happens at aggregation.
+The upshot for the theme is a shift of emphasis: in these pools, a substantial share of the knowledge an ensemble fails to express is still produced by one of its members and is lost at aggregation, alongside the knowledge no member has.
 
 \section{Related Work}
 
@@ -75,7 +76,7 @@ LLMRouterBench \citep{li2026llmrouterbench}, binary-scored datasets only: a \emp
 
 \paragraph{Protocol.}
 For each of 5 seeds, questions are split 80/20 within each group into calibration and test. Every selector and aggregator is fit on calibration only, with hyperparameters fixed in advance; all numbers are test-set means over seeds for $k\in\{2,3,5,8\}$.
-Intervals are 95\% percentile intervals from 1,000 Poisson bootstrap resamples with one weight per test question shared across seeds (test sets overlap). Worst-group statistics are minima over groups with 20--300 test questions each, so their intervals are wide.
+Unless noted, intervals are 95\% percentile intervals from 1,000 Poisson bootstrap resamples with one weight per test question shared across seeds and replicates (test sets overlap); the joint-failure analysis of \S\ref{sec:e1} uses its own question-level bootstrap (Appendix~\ref{sec:methods}). Worst-group statistics are minima over groups with 20--300 test questions each, so their intervals are wide.
 
 \paragraph{Decomposition.}
 For an ensemble $S$ and aggregator $f$, $1-\mathrm{acc} = \underbrace{P(\text{all of }S\text{ wrong})}_{\text{unavailable}} + \underbrace{P(\text{some of }S\text{ right},\ f\text{ wrong})}_{\text{suppressed}}$.
@@ -103,73 +104,9 @@ $k$ & $R_{\mathrm{emp}}$ & $R_{\mathrm{emp}}/R_{\mathrm{pair}}$ & $R_{\mathrm{em
 \label{tab:e1}
 \end{table}
 
-All 79 models fail together on far more questions than independence predicts (about $2{,}400\times$ at $k{=}8$), confirming \citet{kim2025correlated} at the level of joint failure.
+Randomly sampled eight-model ensembles fail together on far more questions than independence predicts (median amplification about $2{,}400\times$), confirming \citet{kim2025correlated} at the level of joint failure.
 Table~\ref{tab:e1} brackets the higher-order structure: a model that matches every pairwise statistic predicts too much joint failure, a single latent ability--difficulty factor too little. No subject shows statistically significant joint failure beyond both.
 We read this as a diagnostic: the risk of ``hidden'' higher-order collective failure beyond pairwise statistics is not supported on MMLU.
-
-\section{Selection: coverage helps availability, minimax overfits}
-\label{sec:selection}
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{lcccc}
-\toprule
-& \multicolumn{4}{c}{worst-subject oracle coverage} \\
-selector & $k{=}2$ & $3$ & $5$ & $8$ \\
-\midrule
-top-$k$ accuracy & .558 & .591 & .629 & .630 \\
-greedy coverage & .581 & .683 & .780 & .804 \\
-pairwise-diverse & .635 & .695 & .781 & .822 \\
-Turkmen greedy MI & .609 & .621 & .745 & .776 \\
-Compl.-MoA & .558 & .619 & .629 & .698 \\
-Saturate & .611 & .655 & .772 & .811 \\
-KPES-2 (minimax) & .571 & .657 & .769 & .791 \\
-\bottomrule
-\end{tabular}
-\caption{HELM MMLU, full calibration, mean of 5 seeds. Coverage-oriented selectors beat top-$k$ by 11--17 points at $k\ge3$ (CIs exclude 0); no minimax selector beats the pooled pairwise-diversity baseline.}
-\label{tab:sel}
-\end{table}
-
-Table~\ref{tab:sel} shows the availability side. Choosing models by accuracy concentrates on models that share blind spots; at $k\ge3$ every coverage-oriented selector raises the worst subject's oracle coverage by 11--17 points (e.g.\ $+17.4$ {\scriptsize[+8.9, +22.9]} at $k{=}8$).
-This effect does not replicate on LLMRouterBench (within $\pm1.2$ points in the small pool; top-$k$ is better at $k{=}2$ in the flagship pool), whose pools are smaller and more alike.
-
-Group-robust selection, however, does not help further. Minimising the worst calibration subject's joint failure (KPES-2) reaches the exhaustive-search optimum on calibration, but the worst-group choice does not transfer: the calibration-worst subject is the test-worst in only 0--60\% of seeds, and the gap between calibration and test minima is 12.1, 5.8 and 6.2 points at $k=3,5,8$ (pooled selectors: $-1.8$ to $+3.1$). The protected subject itself holds up on test (e.g.\ .778 on calibration vs.\ .812 on test at $k{=}3$); a different subject becomes the minimum. We read this descriptively as worst-group instability consistent with selection overfitting.
-An uncertainty-adjusted variant (KPES-3), pooling subjects into disciplines, and blending with pairwise diversity (with the weight chosen on a calibration split) all stay within a few points of KPES-2 and below pairwise-diversity; under scarce calibration (50--250 labelled questions) pairwise-diversity is ahead by 4.7--7.1 points at $k\ge5$, with intervals excluding 0. We report this as a negative result: with tens of questions per group, the identity of the worst group is not stable enough to optimise for.
-When whole subjects are held out of selection (5 subject folds, 5 fold assignments), the coverage advantage over top-$k$ persists (10--17 points in worst held-out-subject coverage) and KPES-2 is level with pairwise diversity (.808 vs .807 at $k{=}8$) at a cost of 2.7 points of voted accuracy: minimax selection is no worse for unseen subjects, but no better.
-
-\section{Where ensemble errors come from}
-\label{sec:decomp}
-
-\begin{table}[t]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
-\toprule
-& HELM & LRB small & LRB flagship \\
-\midrule
-top-$k$+plurality acc.\ ($k{=}8$) & .887 & .728 & .539 \\
-best single model & .874 & .714 & .590 \\
-suppression share, $k{=}3$ & 41\% & 37\% & 36\% \\
-suppression share, $k{=}5$ & 55\% & 48\% & 47\% \\
-suppression share, $k{=}8$ & 63\% & 58\% & 54\% \\
-\bottomrule
-\end{tabular}
-\caption{Share of top-$k$ + plurality error that is suppression (a selected model was correct).}
-\label{tab:decomp}
-\end{table}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig_decomp.pdf}
-\caption{Ensemble error under plurality vote, split into unavailability (no selected model correct) and suppression (some selected model correct, vote wrong). In each pair, the left bar is top-$k$ by accuracy and the right bar is greedy coverage selection; test-set means over 5 seeds. Coverage selection shrinks unavailability on HELM, but the freed-up correct answers are largely suppressed.}
-\label{fig:decomp}
-\end{figure*}
-
-Table~\ref{tab:decomp} and Figure~\ref{fig:decomp} show that suppression grows with $k$ and is the majority of error at $k{=}8$ everywhere. On the flagship pool, plurality over eight frontier models is \emph{worse} than the single best model (.539 vs .590).
-On MMLU, the accuracy that top-$k$ gains over coverage-selected ensembles comes almost entirely from suppression: at $k{=}8$, greedy coverage has 2.0 points less unavailability than top-$k$ but 5.4 points more suppression.
-The mechanism depends on answer format. On multiple-choice questions, 74--95\% of suppressed answers are outvoted by a shared wrong letter; on code, most are lost ties among distinct correct programs, and at $k{=}8$ a further 36--46\% have correct support fragmented across strings.
-
-\section{Aggregation recovers plurality's losses}
-\label{sec:agg}
 
 \begin{table*}[t]
 \centering\small
@@ -191,7 +128,72 @@ pool & ensemble + aggregator ($k{=}8$) & $\Delta$ overall & $\Delta$ worst \\
 \label{tab:agg}
 \end{table*}
 
-Table~\ref{tab:agg} reports fixed contrasts. On LLMRouterBench, per-group competence weighting and stacking recover 30--60\% of plurality-suppressed answers, and beat the best single model overall by 4.0 (small) and 6.0 (flagship) points at $k{=}8$.
+\section{Selection: coverage helps availability, minimax overfits}
+\label{sec:selection}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{4}{c}{worst-subject oracle coverage} \\
+selector & $k{=}2$ & $3$ & $5$ & $8$ \\
+\midrule
+top-$k$ accuracy & .558 & .591 & .629 & .630 \\
+greedy coverage & .581 & .683 & .780 & .804 \\
+pairwise-diverse & .635 & .695 & .781 & .822 \\
+Turkmen greedy MI & .609 & .621 & .745 & .776 \\
+Compl.-MoA & .558 & .619 & .629 & .698 \\
+Saturate & .611 & .655 & .772 & .811 \\
+KPES-2 (minimax) & .571 & .657 & .769 & .791 \\
+\bottomrule
+\end{tabular}
+\caption{HELM MMLU, full calibration, mean of 5 seeds. At $k\ge3$, greedy coverage and pairwise diversity beat top-$k$ by 9.2--19.2 points; the pre-specified O2 contrast (exact coverage at $k{=}3$, greedy coverage at $k{=}5,8$) has CIs excluding 0. No minimax selector beats pairwise diversity.}
+\label{tab:sel}
+\end{table}
+
+Table~\ref{tab:sel} shows the availability side. Choosing models by accuracy concentrates on models that share blind spots; at $k\ge3$ the best coverage selector raises the worst subject's oracle coverage by 10.7, 15.1 and 17.4 points at $k=3,5,8$ (exact coverage at $k{=}3$, greedy coverage otherwise; e.g.\ $+17.4$ {\scriptsize[+8.9, +22.9]} at $k{=}8$). Across coverage-oriented selectors the gain ranges from 3.0 (Turkmen et al.\ at $k{=}3$) to 19.2 points (pairwise diversity at $k{=}8$).
+This effect does not replicate on LLMRouterBench (within $\pm1.2$ points in the small pool; top-$k$ is better at $k{=}2$ in the flagship pool), whose pools are smaller and more alike.
+
+Group-robust selection, however, does not help further. Minimising the worst calibration subject's joint failure (KPES-2) matches exhaustive search on calibration where we can check it ($k\le3$), but the worst-group choice does not transfer: the calibration-worst subject is the test-worst in only 0--60\% of seeds, and the gap between calibration and test minima is 12.1, 5.8 and 6.2 points at $k=3,5,8$ (pooled selectors: $-1.8$ to $+3.1$). The protected subject itself holds up on test (e.g.\ .778 on calibration vs.\ .812 on test at $k{=}3$); a different subject becomes the minimum. We read this descriptively as worst-group instability consistent with selection overfitting.
+An uncertainty-adjusted variant (KPES-3), pooling subjects into disciplines, and blending with pairwise diversity (with the weight chosen on a calibration split) all stay within a few points of KPES-2 and below pairwise-diversity; under scarce calibration on HELM (natural subject proportions, 50--250 labelled questions, $k\in\{5,8\}$) pairwise-diversity is ahead by 4.7--7.1 points with intervals excluding 0 (at $k{=}3$ the gap is smaller and not always significant; Table~\ref{tab:e5}). We report this as a negative result: with tens of questions per group, the identity of the worst group is not stable enough to optimise for.
+When whole subjects are held out of selection (5 subject folds, 5 fold assignments), greedy coverage and pairwise diversity keep a 10--17 point advantage over top-$k$ in worst held-out-subject coverage, and KPES-2 shows similar observed coverage to pairwise diversity (.808 vs .807 at $k{=}8$; descriptive, no interval) at a cost of 2.7 points of voted accuracy.
+
+\section{Where ensemble errors come from}
+\label{sec:decomp}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+& HELM & LRB-S & LRB-F \\
+\midrule
+acc., top-$k$+plur.\ ($k{=}8$) & .887 & .728 & .539 \\
+acc., best single & .874 & .714 & .590 \\
+supp.\ share, $k{=}3$ & 41\% & 37\% & 36\% \\
+supp.\ share, $k{=}5$ & 55\% & 48\% & 47\% \\
+supp.\ share, $k{=}8$ & 63\% & 58\% & 54\% \\
+\bottomrule
+\end{tabular}
+\caption{Share of top-$k$ + plurality error that is suppression (a selected model was correct). LRB-S / LRB-F: LLMRouterBench small (20 open models) / flagship (12 frontier models) pools.}
+\label{tab:decomp}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_decomp.pdf}
+\caption{Ensemble error under plurality vote, split into unavailability (no selected model correct) and suppression (some selected model correct, vote wrong). In each pair, the left bar is top-$k$ by accuracy and the right bar is greedy coverage selection; test-set means over 5 seeds. Coverage selection shrinks unavailability on HELM, but the freed-up correct answers are largely suppressed.}
+\label{fig:decomp}
+\end{figure*}
+
+Table~\ref{tab:decomp} and Figure~\ref{fig:decomp} show that suppression grows with $k$ and is the majority of error at $k{=}8$ everywhere. On the flagship pool, plurality over eight frontier models is \emph{worse} than the single best model (.539 vs .590).
+On MMLU, the accuracy that top-$k$ gains over coverage-selected ensembles comes almost entirely from suppression: at $k{=}8$, greedy coverage has 2.0 points less unavailability than top-$k$ but 5.4 points more suppression.
+The mechanism differs by pool and answer format (Table~\ref{tab:types}). On multiple-choice questions, 74--95\% of suppressed answers are outvoted by a shared wrong letter. On code it varies: in the small pool at $k{=}8$, 42\% are outvoted, 36\% have correct support fragmented across distinct programs and 22\% lose a tie, whereas in the frontier pool code suppression is entirely lost ties; small-pool math is mostly outvoted (60\%).
+
+\section{Aggregation recovers plurality's losses}
+\label{sec:agg}
+
+
+Table~\ref{tab:agg} reports fixed contrasts. On LLMRouterBench, per-group competence weighting and stacking recover part of what plurality suppresses (30--60\% of suppressed answers), and beat the best single model overall by 4.0 (small) and 6.0 (flagship) points at $k{=}8$.
 Their large worst-group gains over plurality, however, only bring the worst group back to the best single model's level; they do not exceed it or pool routing, and on the flagship pool the stacker lowers the worst group by 1.8 points relative to the best single model while raising overall accuracy by 6.0.
 On MMLU, pre-specified contrasts at $k\ge3$ move top-$k$ by at most 0.3 points (the best test-selected combinations reach 0.4--0.7, exploratory), and coverage-selected ensembles stay below top-$k$ plurality with any aggregator.
 Restricting both LRB pools to the four datasets they share (before splitting and fitting) leaves no detectable advantage over top-$k$ plurality, while some gain over the best single model remains (+2.4 points for small-pool competence weighting); the gains are therefore sensitive to dataset composition, and we state competence heterogeneity as a supported but not isolated explanation.
@@ -204,6 +206,31 @@ Limitations: we use cached outputs only; MMLU label noise caps some subjects (al
 \bibliography{references}
 
 \appendix
+\section{Method and protocol details}
+\label{sec:methods}
+
+\paragraph{Pools and datasets.}
+HELM MMLU: the 79 models with predictions for $\ge$99\% of the 14,042 test questions (one model missing a subject is dropped), 57 subjects.
+LRB small pool (20 models): DeepHermes-3-Llama-3-8B-Preview, DeepSeek-R1-0528-Qwen3-8B, DeepSeek-R1-Distill-Qwen-7B, Fin-R1, GLM-Z1-9B-0414, Intern-S1-mini, Llama-3.1-8B-Instruct, Llama-3.1-8B-UltraMedical, Llama-3.1-Nemotron-Nano-8B-v1, MiMo-7B-RL-0530, MiniCPM4.1-8B, NVIDIA-Nemotron-Nano-9B-v2, OpenThinker3-7B, Qwen2.5-Coder-7B-Instruct, Qwen3-8B, cogito-v1-preview-llama-8B, gemma-2-9b-it, glm-4-9b-chat, granite-3.3-8b-instruct, internlm3-8b-instruct; datasets aime, arcc, bbh, emorynlp, finqa, gpqa, humaneval, kandk, korbench, livecodebench, livemathbench, math500, mathbench, mbpp, medqa, meld, mmlupro (1,000-question split), winogrande.
+LRB flagship pool (12 models): claude-sonnet-4, deepseek-r1-0528, deepseek-v3-0324, gemini-2.5-flash, gemini-2.5-pro, glm-4.6, gpt-5, gpt-5-chat, intern-s1, kimi-k2-0905, qwen3-235b-a22b-2507, qwen3-235b-a22b-thinking-2507 (the router output ``openrouter'' is excluded); datasets aime, arc-agi, gpqa, hle, livecodebench, livemathbench, mmlupro (3,000-question split), simpleqa. Only binary-scored datasets are used (graded arena-hard variants are excluded, not binarised); where a dataset has several overlapping splits, the largest is kept.
+Answers are compared as full, case-sensitive strings.
+
+\paragraph{Aggregators (all fit on calibration, fixed hyperparameters).}
+\emph{Accuracy-weighted}: weight $e^{5\,\mathrm{acc}_m}$.
+\emph{Subject / discipline competence}: per-group accuracy shrunk toward overall accuracy with $\tau{=}20$ pseudo-questions, $\hat p_{mg}=(c_{mg}+20\,\mathrm{acc}_m)/(n_g+20)$; vote weight $\max(0,\mathrm{logit}\,\hat p_{mg})$; disciplines are the four MMLU categories or five LRB domains (math, code, reasoning/knowledge, domain QA, dialogue/emotion).
+\emph{Subject-exp (DFPE-style)}: weight $e^{5\hat p_{mg}}$.
+\emph{Group routing}: answer of the member with the highest $\hat p_{mg}$.
+\emph{Dawid--Skene}: supervised; with shared answer labels (MMLU) full per-model confusion matrices and class prior with add-one smoothing; otherwise one-coin weights $\log(p(K{-}1)/(1{-}p))$ with $K$ the number of distinct answers plus one.
+\emph{Dependence-adjusted}: $w=\max(0,(\Sigma+0.1I)^{-1}\mathrm{logit}(\mathrm{acc}))$, $\Sigma$ the calibration error-correlation matrix of the ensemble.
+\emph{Stacked logistic}: one example per distinct candidate answer of a question, features $[\mathbb{1}\{m\text{ gave this answer}\}]_{m\in S}$ plus the candidate's vote share (and, in the discipline variant, a per-discipline copy of the indicators); target = candidate is correct; L2 penalty 1, L-BFGS; predict the highest-scoring candidate.
+Ties in all weighted votes go to the answer of the member with the highest calibration accuracy; unparseable answers never vote.
+
+\paragraph{Selectors.}
+KPES-2 minimises $\max_g R_g(S)$ (empirical all-wrong rate per group) with ties broken by overall all-wrong rate, by greedy construction followed by best-improvement single swaps (at most 10 passes) from three starts (greedy under the objective, greedy coverage, top-$k$). It matches exhaustive search on calibration for $k\le3$ in all seeds; for $k\in\{5,8\}$ it is a local optimum. KPES-3 replaces $R_g$ by a beta-binomial score shrunk toward the other groups' pooled rate ($\tau{=}2$) plus a 0.9-quantile bonus. The blend adds $\lambda$ times the mean pairwise error correlation, with $\lambda\in\{0,0.25,1\}$ chosen on a 75/25 split inside calibration.
+
+\paragraph{Joint-failure analysis (\S\ref{sec:e1}).}
+2PL IRT item parameters are cross-fitted over 5 model folds (item parameters from four folds, abilities for the held-out fold), and subsets are drawn within a fold. Intervals use 1,000 question-level multinomial resamples; the max-ent model is refitted in every resample (iterative proportional fitting, at most 1,000 sweeps; maximum moment residual $\le 7\times10^{-4}$ globally), while IRT parameters are held fixed, so IRT intervals are somewhat narrow. This bootstrap does not share weights across subsets of different sizes.
+
 \section{Additional results}
 \label{sec:appendix}
 Tables~\ref{tab:e5}--\ref{tab:named} are generated from the tracked summary files by \texttt{experiments/make\_paper\_tables.py}.

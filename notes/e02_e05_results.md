@@ -458,8 +458,8 @@ Groups are split into 5 folds. Selection uses all questions of 4 folds, and each
 | LRB small (18 datasets) | 8 | 0.669 | 0.668 | 0.667 | 0.676 | 0.665 | 0.661 |
 
 **Reading** (worst held-out-group oracle coverage).
-- On HELM the O2 pattern holds for subjects never seen during selection: every coverage-oriented selector beats top-k by 10–17 pp.
-- KPES-2 is level with the pooled selectors on held-out subjects (k = 3 / 5 / 8: 0.724 / 0.772 / 0.808, vs pairwise-diverse 0.729 / 0.771 / 0.807).
+- On HELM the O2 pattern holds for subjects never seen during selection: greedy coverage and pairwise-diverse beat top-k by 10–17 pp.
+- KPES-2 shows similar observed coverage to the pooled selectors on held-out subjects (descriptive) (k = 3 / 5 / 8: 0.724 / 0.772 / 0.808, vs pairwise-diverse 0.729 / 0.771 / 0.807).
 - So the minimax objective is not *worse* at protecting unseen subjects; it is simply no better, and it costs voted accuracy: 0.814 vs 0.840 for pairwise-diverse at k = 8.
 - On LRB, with whole datasets held out, all selectors are within about ±2 pp.
 
