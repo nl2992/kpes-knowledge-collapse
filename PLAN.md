@@ -92,3 +92,8 @@ KPES-1 → KPES-2 → KPES-3 (the main methodological bet: avoid choosing models
 2. `python -I scripts/fetch_data.py llmrouterbench routerbench culturalbench` (check sizes first; Global-MMLU is large).
 3. Write `data.py` loaders for the Kim et al. HELM MMLU table, then run E1 on it end to end before touching any other dataset.
 4. Read Complementary-MoA §3 and write `select/competitors.py::complementary_moa_greedy`.
+
+## Writing and figures (all ACL-27 papers)
+Follow [../STYLE.md](../STYLE.md):
+- **Prose:** goes through the academic-humanizer pass (audit, rewrite, change log; numbers, cites and run IDs untouched).
+- **Figures:** use the figures4papers house style through the vendored `figures/figstyle.py`. Process and component figures follow its *Miscellaneous* schematics: tinted components, block arrows, dashed side signals, lettered panels.
