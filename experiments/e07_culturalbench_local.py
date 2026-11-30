@@ -47,7 +47,7 @@ def score(model_id: str, df: pd.DataFrame, batch: int = 8) -> dict:
     tok.padding_side = "left"
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map="cuda").eval()
     letter_ids = [tok.encode(L, add_special_tokens=False)[-1] for L in "ABCD"]
     out = {}
     rows = list(df.itertuples())
@@ -72,7 +72,11 @@ def main() -> None:
         if dest.exists():
             print("cached", mid)
             continue
-        ans = score(mid, df)
+        try:
+            ans = score(mid, df)
+        except Exception as e:  # download/load failure: report and continue with the next model
+            print(f"{mid}: FAILED {type(e).__name__}: {str(e)[:200]}", flush=True)
+            continue
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps(ans), encoding="utf-8")
         acc = (df.set_index("data_idx").answer == pd.Series(ans)).mean()

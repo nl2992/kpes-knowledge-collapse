@@ -84,4 +84,6 @@ def answer_format(b: Bench) -> np.ndarray:
     use the map above (bbh / kandk / korbench are short-label tasks)."""
     if b.invalid == 4:
         return np.array(["multiple_choice"] * b.G)
-    return np.array([FORMAT.get(str(g), "open_text") for g in b.group_names])
+    from kpes.aggregate import CULTURAL_DISCIPLINE  # CulturalBench regions/countries: 4-way multiple choice
+    return np.array([FORMAT.get(str(g), "multiple_choice" if str(g) in CULTURAL_DISCIPLINE else "open_text")
+                     for g in b.group_names])

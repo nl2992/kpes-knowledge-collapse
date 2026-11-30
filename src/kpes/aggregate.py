@@ -45,8 +45,26 @@ LRB_DISCIPLINE = {
 }
 
 
+def _cultural_discipline() -> dict:
+    """CulturalBench: a country pools into its region, a region into its continent."""
+    import importlib.util
+
+    from kpes.data import ROOT
+    spec = importlib.util.spec_from_file_location("cb", ROOT / "scripts" / "build_culturalbench_bench.py")
+    cb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cb)
+    continent = {"East Asia": "asia", "Southeast Asia": "asia", "South Asia": "asia",
+                 "Middle East & N. Africa": "mena_africa", "Sub-Saharan Africa": "mena_africa",
+                 "Western Europe": "europe", "Eastern Europe": "europe",
+                 "Latin America": "americas_oceania", "N. America & Oceania": "americas_oceania"}
+    return {**cb.COUNTRY2REGION, **continent}
+
+
+CULTURAL_DISCIPLINE = _cultural_discipline()
+
+
 def discipline_of(group_names) -> np.ndarray:
-    m = {**MMLU_DISCIPLINE, **LRB_DISCIPLINE}
+    m = {**MMLU_DISCIPLINE, **LRB_DISCIPLINE, **CULTURAL_DISCIPLINE}
     return np.array([m.get(str(g), "other") for g in group_names])
 
 
