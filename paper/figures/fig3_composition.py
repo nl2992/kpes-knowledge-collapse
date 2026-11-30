@@ -1,4 +1,4 @@
-"""Fig 4: composition of plurality-vote ensemble error per pool and k, top-k vs greedy coverage.
+"""Fig 3: composition of plurality-vote ensemble error per pool and k, top-k vs greedy coverage.
 Error = unavailable + suppressed; suppressed split into outvoted / fragmented / tie lost.
 Reads experiments/e08_summary*.json -> table[k][sel].plurality.dec_*, suppression_types[k][sel].overall."""
 import matplotlib.pyplot as plt
@@ -58,4 +58,4 @@ handles = [Patch(facecolor=c, hatch=h, edgecolor="white" if h is None else PALET
            for _, l, c, h in PARTS]
 fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=4,
            fontsize=7, handlelength=1.4, columnspacing=1.0, handletextpad=0.4)
-finalize_figure(fig, "fig4_composition")
+finalize_figure(fig, "fig3_composition")

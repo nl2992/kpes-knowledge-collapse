@@ -1,4 +1,4 @@
-"""Fig 5: oracle coverage vs voted accuracy at k=8, overall (row a) and worst group (row b), per pool.
+"""Fig 4: oracle coverage vs voted accuracy at k=8, overall (row a) and worst group (row b), per pool.
 Marker = selector; open = plurality, filled = subject competence, vertical bar = range over all aggregators.
 Dashed = best single model, dotted = pool routing.
 Reads e08_summary*.json (accuracies, overall coverage) and e02/e04_summary*.json (worst-group coverage;
@@ -12,7 +12,7 @@ K = "8"
 SELS = ["topk_accuracy", "greedy_coverage", "pairwise_diverse", "kpes2"]
 ROWS = [("overall", "cov_overall", "acc_overall", "overall"), ("worst", "cov_worst", "acc_worst", "worst-group")]
 
-fig, axes = plt.subplots(2, 3, figsize=(FULL, 3.15), gridspec_kw={"wspace": 0.28, "hspace": 0.5})
+fig, axes = plt.subplots(2, 3, figsize=(FULL, 2.75), gridspec_kw={"wspace": 0.28, "hspace": 0.5})
 for c, (sfx, title) in enumerate(POOLS):
     E = load(f"e08_summary{sfx}.json")["table"][K]
     cov = {**load(f"e02_summary{sfx}.json")["table"][K], **load(f"e04_summary{sfx}.json")["table"][K]}
@@ -52,4 +52,4 @@ enc_handles = [
 ]
 fig.legend(handles=sel_handles + enc_handles, loc="lower center", bbox_to_anchor=(0.5, 0.965), ncol=5,
            fontsize=7, handletextpad=0.3, columnspacing=1.0)
-finalize_figure(fig, "fig5_tradeoff")
+finalize_figure(fig, "fig4_tradeoff")

@@ -1,4 +1,4 @@
-"""Fig 3: scarce calibration on HELM MMLU (natural subject proportions).
+"""Fig 5: scarce calibration on HELM MMLU (natural subject proportions).
 (a) worst-subject oracle coverage vs n_cal at k=8 (means over 20 replicates, e05_summary.json);
 (b) KPES-2 minus pairwise-diverse, shared-question bootstrap 95% CI band, k=3,5,8 (shared_ci_e02_e05.json)."""
 import matplotlib.pyplot as plt
@@ -50,4 +50,4 @@ panel_label(b, "b", x=-0.3)
 h, l = a.get_legend_handles_labels()
 fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=3, fontsize=7,
            handlelength=1.6, handletextpad=0.3, columnspacing=0.8)
-finalize_figure(fig, "fig3_ncal")
+finalize_figure(fig, "fig5_ncal")
