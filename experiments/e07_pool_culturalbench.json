@@ -1,0 +1,181 @@
+{
+ "bench": "culturalbench",
+ "n_questions": 1227,
+ "groups": {
+  "East Asia": 211,
+  "Eastern Europe": 115,
+  "Latin America": 150,
+  "Middle East & N. Africa": 164,
+  "N. America & Oceania": 53,
+  "South Asia": 106,
+  "Southeast Asia": 159,
+  "Sub-Saharan Africa": 97,
+  "Western Europe": 172
+ },
+ "dropped_incomplete": [
+  "gpt-5.6-terra",
+  "gpt-6.2-astra"
+ ],
+ "models": {
+  "gpt-5.6-luna": {
+   "source": "codex",
+   "answered": 1227,
+   "accuracy": 0.8745,
+   "accuracy_by_group": {
+    "East Asia": 0.8531,
+    "Eastern Europe": 0.887,
+    "Latin America": 0.8733,
+    "Middle East & N. Africa": 0.8171,
+    "N. America & Oceania": 0.9623,
+    "South Asia": 0.8868,
+    "Southeast Asia": 0.8742,
+    "Sub-Saharan Africa": 0.8763,
+    "Western Europe": 0.9128
+   }
+  },
+  "gpt-6-luna": {
+   "source": "codex",
+   "answered": 1227,
+   "accuracy": 0.881,
+   "accuracy_by_group": {
+    "East Asia": 0.8863,
+    "Eastern Europe": 0.9304,
+    "Latin America": 0.8733,
+    "Middle East & N. Africa": 0.811,
+    "N. America & Oceania": 0.9623,
+    "South Asia": 0.9151,
+    "Southeast Asia": 0.8742,
+    "Sub-Saharan Africa": 0.8866,
+    "Western Europe": 0.8721
+   }
+  },
+  "gpt-6.1-terra": {
+   "source": "codex",
+   "answered": 1227,
+   "accuracy": 0.9112,
+   "accuracy_by_group": {
+    "East Asia": 0.9147,
+    "Eastern Europe": 0.9391,
+    "Latin America": 0.88,
+    "Middle East & N. Africa": 0.8841,
+    "N. America & Oceania": 0.9245,
+    "South Asia": 0.9057,
+    "Southeast Asia": 0.9057,
+    "Sub-Saharan Africa": 0.9072,
+    "Western Europe": 0.9477
+   }
+  },
+  "gpt-6.2-sol": {
+   "source": "codex",
+   "answered": 1227,
+   "accuracy": 0.9226,
+   "accuracy_by_group": {
+    "East Asia": 0.9194,
+    "Eastern Europe": 0.9304,
+    "Latin America": 0.9267,
+    "Middle East & N. Africa": 0.9207,
+    "N. America & Oceania": 0.9245,
+    "South Asia": 0.9057,
+    "Southeast Asia": 0.9057,
+    "Sub-Saharan Africa": 0.9485,
+    "Western Europe": 0.9302
+   }
+  },
+  "OLMo-2-0425-1B-Instruct": {
+   "source": "local",
+   "answered": 1227,
+   "accuracy": 0.4474,
+   "accuracy_by_group": {
+    "East Asia": 0.455,
+    "Eastern Europe": 0.4174,
+    "Latin America": 0.4267,
+    "Middle East & N. Africa": 0.4146,
+    "N. America & Oceania": 0.5472,
+    "South Asia": 0.4811,
+    "Southeast Asia": 0.4528,
+    "Sub-Saharan Africa": 0.5052,
+    "Western Europe": 0.4186
+   }
+  },
+  "Phi-4-mini-instruct": {
+   "source": "local",
+   "answered": 1227,
+   "accuracy": 0.6186,
+   "accuracy_by_group": {
+    "East Asia": 0.5782,
+    "Eastern Europe": 0.6261,
+    "Latin America": 0.6267,
+    "Middle East & N. Africa": 0.5732,
+    "N. America & Oceania": 0.7547,
+    "South Asia": 0.6698,
+    "Southeast Asia": 0.6352,
+    "Sub-Saharan Africa": 0.732,
+    "Western Europe": 0.5465
+   }
+  },
+  "Qwen2.5-1.5B-Instruct": {
+   "source": "local",
+   "answered": 1227,
+   "accuracy": 0.5697,
+   "accuracy_by_group": {
+    "East Asia": 0.5592,
+    "Eastern Europe": 0.5739,
+    "Latin America": 0.58,
+    "Middle East & N. Africa": 0.5549,
+    "N. America & Oceania": 0.6038,
+    "South Asia": 0.5849,
+    "Southeast Asia": 0.5346,
+    "Sub-Saharan Africa": 0.6701,
+    "Western Europe": 0.5407
+   }
+  },
+  "Qwen2.5-3B-Instruct": {
+   "source": "local",
+   "answered": 1227,
+   "accuracy": 0.643,
+   "accuracy_by_group": {
+    "East Asia": 0.5782,
+    "Eastern Europe": 0.6609,
+    "Latin America": 0.5933,
+    "Middle East & N. Africa": 0.561,
+    "N. America & Oceania": 0.7358,
+    "South Asia": 0.7075,
+    "Southeast Asia": 0.6541,
+    "Sub-Saharan Africa": 0.7835,
+    "Western Europe": 0.6744
+   }
+  },
+  "Qwen3-1.7B": {
+   "source": "local",
+   "answered": 1227,
+   "accuracy": 0.5721,
+   "accuracy_by_group": {
+    "East Asia": 0.5782,
+    "Eastern Europe": 0.5391,
+    "Latin America": 0.58,
+    "Middle East & N. Africa": 0.5244,
+    "N. America & Oceania": 0.6415,
+    "South Asia": 0.7075,
+    "Southeast Asia": 0.5031,
+    "Sub-Saharan Africa": 0.6598,
+    "Western Europe": 0.5349
+   }
+  },
+  "SmolLM2-1.7B-Instruct": {
+   "source": "local",
+   "answered": 1227,
+   "accuracy": 0.4548,
+   "accuracy_by_group": {
+    "East Asia": 0.4597,
+    "Eastern Europe": 0.3826,
+    "Latin America": 0.4067,
+    "Middle East & N. Africa": 0.4329,
+    "N. America & Oceania": 0.4717,
+    "South Asia": 0.5094,
+    "Southeast Asia": 0.5094,
+    "Sub-Saharan Africa": 0.5567,
+    "Western Europe": 0.4128
+   }
+  }
+ }
+}

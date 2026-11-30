@@ -177,3 +177,25 @@ The five-dimension assessment remains Higher **7**, Faster **5**, Stronger **5**
 | 2 | 7.5 | almost |
 | 3 | 7.5 | almost |
 | 4 | 8.0 | ready |
+
+
+## Round 5 - Score 8/10, verdict: almost (2026-11-30, fresh thread)
+
+After the presentation pass (six planned figures, humanized prose) and the CulturalBench replication (Section 8, Figure 6).
+Reviewer: Codex CLI, `gpt-5.6-sol`, reasoning effort `medium`, read-only, a fresh thread given only `review-stage/ROUND5_REQUEST.md` (95k tokens).
+A first attempt resumed the round 1-4 thread and hit the usage limit before answering (about 741k tokens of reloaded history); fresh threads are the cheaper default from now on.
+
+### Raw reviewer response (verbatim)
+
+Score: 8/10  
+Verdict: almost
+
+1. **Minor—Figure 5 has a replicate-count contradiction.** Its caption says 20 replicates, while Appendix Table 2 says 50; the plotted values match the table. Minimum fix: change “20 replicates” to “50 replicates.” :codex-file-citation{path="C:\Users\nigel\Desktop\ACL-27\kpes-knowledge-collapse\paper\main.pdf" purpose="source"}
+
+2. **Minor—auditability.** The four Codex-model and six open-model accuracy ranges (.874–.923 and .447–.643) are not recorded in the named summaries, although the principal Section 8, abstract, and contribution numbers are supported. Minimum fix: add per-model accuracies to a tracked summary or omit the ranges. :codex-file-citation{path="C:\Users\nigel\Desktop\ACL-27\kpes-knowledge-collapse\experiments\e08_summary_culturalbench.json" purpose="source"}
+
+Otherwise, the cultural claims are appropriately scoped, Figure 6 is consistent with its caption, the main text ends on page 7, and the submission appears anonymous. :codex-file-citation{path="C:\Users\nigel\Desktop\ACL-27\kpes-knowledge-collapse\paper\main.tex" purpose="source"}
+
+### Fixes applied after this round
+1. Figure 5 caption and script docstring: 20 -> 50 replicates (matches `e05_summary.json` and appendix Table 2).
+2. Per-model CulturalBench accuracies now tracked in `experiments/e07_pool_culturalbench*.json` (written by `scripts/build_culturalbench_bench.py`; the rebuilt bench is byte-identical) and listed in the appendix.

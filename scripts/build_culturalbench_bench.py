@@ -70,6 +70,14 @@ def main() -> None:
     np.savez_compressed(out, E=E, codes=codes, gold=gold, g=g, group_names=names, models=np.array(models), invalid=-1)
     acc = 1 - E.mean(0)
     print("wrote", out, E.shape, "groups:", len(names))
+    # Tracked pool summary (models, source, answered count, accuracy overall and per group).
+    src = {m: ("codex" if (RAW / "responses" / "codex" / m).exists() else "local") for m in models}
+    summ = {"bench": name, "n_questions": int(len(df)), "groups": {str(n): int((g == i).sum()) for i, n in enumerate(names)},
+            "dropped_incomplete": sorted(set(answers) - set(models)),
+            "models": {m: {"source": src[m], "answered": int((codes[:, j] >= 0).sum()), "accuracy": round(float(acc[j]), 4),
+                           "accuracy_by_group": {str(n): round(float(1 - E[g == i, j].mean()), 4) for i, n in enumerate(names)}}
+                       for j, m in enumerate(models)}}
+    (ROOT / "experiments" / f"e07_pool_{name}.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")
     for m, x in sorted(zip(models, acc), key=lambda t: -t[1]):
         print(f"  {m:40s} {x:.3f}")
 

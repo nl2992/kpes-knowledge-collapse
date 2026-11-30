@@ -1,5 +1,5 @@
 """Fig 5: scarce calibration on HELM MMLU (natural subject proportions).
-(a) worst-subject oracle coverage vs n_cal at k=8 (means over 20 replicates, e05_summary.json);
+(a) worst-subject oracle coverage vs n_cal at k=8 (means over 50 replicates, e05_summary.json);
 (b) KPES-2 minus pairwise-diverse, shared-question bootstrap 95% CI band, k=3,5,8 (shared_ci_e02_e05.json)."""
 import matplotlib.pyplot as plt
 from style import COL, PALETTE, SELECTORS, apply_publication_style, finalize_figure, load, panel_label
