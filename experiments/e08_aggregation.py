@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from kpes.aggregate import GroupRouting, Plurality, all_aggregators, correct_of
+from kpes.aggregate import GroupRouting, Plurality, all_aggregators, check_candidates, correct_of
 from kpes.decompose import answer_format, decompose, suppression_recovery, suppression_types
 from kpes.protocol import Bench, covered, grouped_split, load_bench, paired_bootstrap_shared, summarize
 from kpes.select import baselines as bl
@@ -91,6 +91,7 @@ def main():
                 plur = plur_pred = None
                 for agg in all_aggregators():
                     pred = agg.fit(bc, S).predict(bt)
+                    check_candidates(bt, S, pred)
                     x = correct_of(bt, pred, S, c.acc)
                     if agg.name == "plurality":
                         plur, plur_pred = x, pred

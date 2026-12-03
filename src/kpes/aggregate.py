@@ -76,6 +76,19 @@ def _valid(b: Bench, m):
     return ok
 
 
+def check_candidates(b: Bench, S, pred) -> None:
+    """The error decomposition (unavailable + suppressed) assumes an aggregator that returns an answer
+    some selected member actually gave. Raise if a prediction is not among the valid member answers
+    of a question that has at least one valid member answer."""
+    S = list(S)
+    pred = np.asarray(pred)
+    valid = np.stack([_valid(b, m) for m in S], 1)
+    member = valid & (b.codes[:, S] == pred[:, None])
+    bad = valid.any(1) & ~member.any(1)
+    if bad.any():
+        raise AssertionError(f"{int(bad.sum())} of {b.n} predictions are not answers given by a selected member")
+
+
 def weighted_vote(b: Bench, S, W: np.ndarray, rank_acc) -> np.ndarray:
     """W: (n, |S|) per-question vote weights (same order as S). Returns predicted codes."""
     S = list(S)
@@ -193,6 +206,13 @@ class DawidSkene(Aggregator):
         for j, m in enumerate(self.S):
             ans = np.where(b.codes[:, m] < L, b.codes[:, m], L)
             logpost += self.conf[j][:, ans].T
+        # restrict to letters that some selected member gave (the decomposition assumes member answers)
+        given = np.zeros((b.n, L), dtype=bool)
+        for m in self.S:
+            c = b.codes[:, m]
+            ok = (c >= 0) & (c < L)
+            given[np.flatnonzero(ok), c[ok]] = True
+        logpost = np.where(given | ~given.any(1, keepdims=True), logpost, -np.inf)
         return logpost.argmax(1)
 
 
