@@ -1,0 +1,166 @@
+{
+ "2": {
+  "greedy_coverage": {
+   "worst": {
+    "gap": 0.023333333333333327,
+    "lo": -0.023038141923436038,
+    "hi": 0.10231580041905115,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.023282306870772505,
+    "lo": 0.018979864265358366,
+    "hi": 0.027689440577564662,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "exact_coverage": {
+   "worst": {
+    "gap": 0.023333333333333327,
+    "lo": -0.023038141923436038,
+    "hi": 0.10231580041905115,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.023282306870772505,
+    "lo": 0.018979864265358366,
+    "hi": 0.027689440577564662,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_selected": {
+   "worst": {
+    "gap": 0.023333333333333327,
+    "lo": -0.023038141923436038,
+    "hi": 0.10231580041905115,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.023282306870772505,
+    "lo": 0.018979864265358366,
+    "hi": 0.027689440577564662,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_pick_counts": {
+   "greedy_coverage": 5,
+   "exact_coverage": 0
+  }
+ },
+ "3": {
+  "greedy_coverage": {
+   "worst": {
+    "gap": 0.09181818181818183,
+    "lo": 0.016069655580104484,
+    "hi": 0.13690190393414442,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.010466358134567467,
+    "lo": 0.006925587298658479,
+    "hi": 0.014044103441396507,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "exact_coverage": {
+   "worst": {
+    "gap": 0.10727272727272727,
+    "lo": 0.02200775652366209,
+    "hi": 0.15833081975335053,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.009113563545745818,
+    "lo": 0.00520194090785882,
+    "hi": 0.012976635851960646,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_selected": {
+   "worst": {
+    "gap": 0.10727272727272727,
+    "lo": 0.02155715614178935,
+    "hi": 0.15235097399128256,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.009896760412958349,
+    "lo": 0.005891633607736737,
+    "hi": 0.01363583004755259,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_pick_counts": {
+   "greedy_coverage": 3,
+   "exact_coverage": 2
+  }
+ },
+ "5": {
+  "greedy_coverage": {
+   "worst": {
+    "gap": 0.15121212121212124,
+    "lo": 0.05498929052518105,
+    "hi": 0.19973949077238548,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.018013527945888196,
+    "lo": 0.013947704301127753,
+    "hi": 0.02210332520793836,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "exact_coverage": {
+   "worst": {
+    "gap": 0.043636363636363654,
+    "lo": -0.020007757339279075,
+    "hi": 0.08576884251724401,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.005624777500889988,
+    "lo": 0.002776952044031498,
+    "hi": 0.00886348605083069,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_selected": {
+   "worst": {
+    "gap": 0.15121212121212124,
+    "lo": 0.05498929052518105,
+    "hi": 0.19973949077238548,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.018013527945888196,
+    "lo": 0.013947704301127753,
+    "hi": 0.02210332520793836,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_pick_counts": {
+   "greedy_coverage": 5,
+   "exact_coverage": 0
+  }
+ },
+ "8": {
+  "greedy_coverage": {
+   "worst": {
+    "gap": 0.17393939393939395,
+    "lo": 0.08886430334882346,
+    "hi": 0.22886517199457393,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "overall": {
+    "gap": 0.02022071911712353,
+    "lo": 0.016466554003415974,
+    "hi": 0.024259423057649995,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "cal_pick_counts": {
+   "greedy_coverage": 5,
+   "exact_coverage": 0
+  }
+ }
+}

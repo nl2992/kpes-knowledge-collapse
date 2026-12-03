@@ -1,0 +1,189 @@
+{
+ "model_cost": {
+  "claude-sonnet-4": 0.02129781722565461,
+  "deepseek-r1-0528": 0.017467103467196227,
+  "deepseek-v3-0324": 0.0014588840320682557,
+  "gemini-2.5-flash": 0.009472333857752278,
+  "gemini-2.5-pro": 0.07028135405008828,
+  "glm-4.6": 0.017831261510738432,
+  "gpt-5": 0.04063294538834951,
+  "gpt-5-chat": 0.0063882213692330525,
+  "intern-s1": 0.004186894741100326,
+  "kimi-k2-0905": 0.003939840542071197,
+  "qwen3-235b-a22b-2507": 0.0018395552566931447,
+  "qwen3-235b-a22b-thinking-2507": 0.010478032540470372
+ },
+ "budgets": {
+  "0.005": {
+   "picks_seed0": [
+    [
+     "qwen3-235b-a22b-2507"
+    ],
+    [
+     "deepseek-v3-0324",
+     "qwen3-235b-a22b-2507"
+    ],
+    0.0032984392887614004
+   ],
+   "n_distinct_ensembles": 1,
+   "n_distinct_singles": 1,
+   "test_acc_single": 0.5324204946996466,
+   "test_acc_ens": 0.5341872791519434,
+   "overall": {
+    "gap": 0.0017667844522968323,
+    "lo": 0.0009596917791285171,
+    "hi": 0.002690709598561108,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "worst": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "0.02": {
+   "picks_seed0": [
+    [
+     "qwen3-235b-a22b-2507"
+    ],
+    [
+     "deepseek-r1-0528",
+     "qwen3-235b-a22b-2507"
+    ],
+    0.019306658723889373
+   ],
+   "n_distinct_ensembles": 1,
+   "n_distinct_singles": 1,
+   "test_acc_single": 0.5324204946996466,
+   "test_acc_ens": 0.5343639575971731,
+   "overall": {
+    "gap": 0.0019434628975265155,
+    "lo": 0.0010620344055349772,
+    "hi": 0.002884385294265418,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "worst": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "0.045": {
+   "picks_seed0": [
+    [
+     "gpt-5"
+    ],
+    [
+     "gpt-5",
+     "kimi-k2-0905"
+    ],
+    0.0445727859304207
+   ],
+   "n_distinct_ensembles": 1,
+   "n_distinct_singles": 1,
+   "test_acc_single": 0.5898409893992932,
+   "test_acc_ens": 0.590547703180212,
+   "overall": {
+    "gap": 0.000706713780918733,
+    "lo": 0.00017629993181054738,
+    "hi": 0.0013448183113156504,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "worst": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "0.08": {
+   "picks_seed0": [
+    [
+     "gpt-5"
+    ],
+    [
+     "gpt-5",
+     "qwen3-235b-a22b-2507",
+     "qwen3-235b-a22b-thinking-2507"
+    ],
+    0.05295053318551303
+   ],
+   "n_distinct_ensembles": 4,
+   "n_distinct_singles": 1,
+   "test_acc_single": 0.5898409893992932,
+   "test_acc_ens": 0.5878975265017667,
+   "overall": {
+    "gap": -0.0019434628975264934,
+    "lo": -0.007950992935759666,
+    "hi": 0.004286366772996553,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "worst": {
+    "gap": -0.024074074074074074,
+    "lo": -0.03693395106432671,
+    "hi": -0.010770651087691985,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "0.12": {
+   "picks_seed0": [
+    [
+     "gpt-5"
+    ],
+    [
+     "gemini-2.5-pro",
+     "gpt-5",
+     "qwen3-235b-a22b-2507"
+    ],
+    0.11275385469513094
+   ],
+   "n_distinct_ensembles": 1,
+   "n_distinct_singles": 1,
+   "test_acc_single": 0.5898409893992932,
+   "test_acc_ens": 0.6058303886925794,
+   "overall": {
+    "gap": 0.015989399293286223,
+    "lo": 0.008848931326122854,
+    "hi": 0.023042097952439854,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "worst": {
+    "gap": -0.025462962962962972,
+    "lo": -0.03786031425421526,
+    "hi": -0.01368631445626469,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  },
+  "0.17": {
+   "picks_seed0": [
+    [
+     "gpt-5"
+    ],
+    [
+     "gemini-2.5-pro",
+     "gpt-5",
+     "qwen3-235b-a22b-2507"
+    ],
+    0.11275385469513094
+   ],
+   "n_distinct_ensembles": 1,
+   "n_distinct_singles": 1,
+   "test_acc_single": 0.5898409893992932,
+   "test_acc_ens": 0.6058303886925794,
+   "overall": {
+    "gap": 0.015989399293286223,
+    "lo": 0.008848931326122854,
+    "hi": 0.023042097952439854,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   },
+   "worst": {
+    "gap": -0.025462962962962972,
+    "lo": -0.03786031425421526,
+    "hi": -0.01368631445626469,
+    "ci": "shared-question Poisson bootstrap, percentile"
+   }
+  }
+ }
+}
