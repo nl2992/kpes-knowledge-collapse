@@ -1,0 +1,141 @@
+{
+ "models": [
+  "Qwen2.5-1.5B-Instruct",
+  "Qwen2.5-3B-Instruct",
+  "Qwen3-1.7B",
+  "Phi-4-mini-instruct"
+ ],
+ "per_model": {
+  "Qwen2.5-1.5B-Instruct": {
+   "acc_rotation0": 0.5696821515892421,
+   "acc_by_rotation": [
+    0.5696821515892421,
+    0.6014669926650367,
+    0.6218418907905461,
+    0.5908720456397718
+   ],
+   "acc_rotation_majority": 0.6259168704156479,
+   "same_content_all_rotations": 0.4930725346373268,
+   "wrong_at_rot0_same_wrong_content_later": 0.4577020202020203
+  },
+  "Qwen2.5-3B-Instruct": {
+   "acc_rotation0": 0.6430317848410758,
+   "acc_by_rotation": [
+    0.6430317848410758,
+    0.6797066014669927,
+    0.6617766911165445,
+    0.687041564792176
+   ],
+   "acc_rotation_majority": 0.6862265688671557,
+   "same_content_all_rotations": 0.660961695191524,
+   "wrong_at_rot0_same_wrong_content_later": 0.5837138508371386
+  },
+  "Qwen3-1.7B": {
+   "acc_rotation0": 0.5721271393643031,
+   "acc_by_rotation": [
+    0.5721271393643031,
+    0.5729421352893236,
+    0.5460472697636511,
+    0.5378973105134475
+   ],
+   "acc_rotation_majority": 0.5900570497147515,
+   "same_content_all_rotations": 0.541157294213529,
+   "wrong_at_rot0_same_wrong_content_later": 0.6000000000000001
+  },
+  "Phi-4-mini-instruct": {
+   "acc_rotation0": 0.6185819070904646,
+   "acc_by_rotation": [
+    0.6185819070904646,
+    0.7057864710676447,
+    0.6438467807660961,
+    0.6202118989405053
+   ],
+   "acc_rotation_majority": 0.7041564792176039,
+   "same_content_all_rotations": 0.4800325998370008,
+   "wrong_at_rot0_same_wrong_content_later": 0.3482905982905982
+  }
+ },
+ "pairs": {
+  "Qwen2.5-1.5B-Instruct|Qwen2.5-3B-Instruct": {
+   "n_shared_wrong_rot0": 201,
+   "both_repeat_content_rot1_3": [
+    0.5323383084577115,
+    0.417910447761194,
+    0.46766169154228854
+   ],
+   "both_repeat_letter_rot1_3": [
+    0.009950248756218905,
+    0.12437810945273632,
+    0.03980099502487562
+   ]
+  },
+  "Qwen2.5-1.5B-Instruct|Qwen3-1.7B": {
+   "n_shared_wrong_rot0": 212,
+   "both_repeat_content_rot1_3": [
+    0.5566037735849056,
+    0.4811320754716981,
+    0.5094339622641509
+   ],
+   "both_repeat_letter_rot1_3": [
+    0.018867924528301886,
+    0.07075471698113207,
+    0.02358490566037736
+   ]
+  },
+  "Qwen2.5-1.5B-Instruct|Phi-4-mini-instruct": {
+   "n_shared_wrong_rot0": 201,
+   "both_repeat_content_rot1_3": [
+    0.4079601990049751,
+    0.3034825870646766,
+    0.4079601990049751
+   ],
+   "both_repeat_letter_rot1_3": [
+    0.009950248756218905,
+    0.16417910447761194,
+    0.04975124378109453
+   ]
+  },
+  "Qwen2.5-3B-Instruct|Qwen3-1.7B": {
+   "n_shared_wrong_rot0": 195,
+   "both_repeat_content_rot1_3": [
+    0.5230769230769231,
+    0.5282051282051282,
+    0.5282051282051282
+   ],
+   "both_repeat_letter_rot1_3": [
+    0.02564102564102564,
+    0.041025641025641026,
+    0.035897435897435895
+   ]
+  },
+  "Qwen2.5-3B-Instruct|Phi-4-mini-instruct": {
+   "n_shared_wrong_rot0": 196,
+   "both_repeat_content_rot1_3": [
+    0.3826530612244898,
+    0.37244897959183676,
+    0.40816326530612246
+   ],
+   "both_repeat_letter_rot1_3": [
+    0.061224489795918366,
+    0.10204081632653061,
+    0.04591836734693878
+   ]
+  },
+  "Qwen3-1.7B|Phi-4-mini-instruct": {
+   "n_shared_wrong_rot0": 202,
+   "both_repeat_content_rot1_3": [
+    0.3811881188118812,
+    0.35148514851485146,
+    0.3811881188118812
+   ],
+   "both_repeat_letter_rot1_3": [
+    0.10396039603960396,
+    0.0891089108910891,
+    0.054455445544554455
+   ]
+  }
+ },
+ "shared_wrong_content_persistence": 0.4411720619947121,
+ "shared_wrong_letter_persistence": 0.05947166810707252,
+ "note": "random reference for two models independently re-picking one specific wrong option is about 1/9 = 0.11"
+}

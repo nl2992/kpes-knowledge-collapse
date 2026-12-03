@@ -70,37 +70,39 @@ def run_model(mid, df):
 
 
 def analyse(df):
+    import itertools
     gold = df.answer.map("ABCD".index).to_numpy()
     names = [m.split("/")[-1] for m in MODELS]
-    # shown[name][rot]: displayed letter chosen; content = (letter - rot) % 4
-    shown, content = {}, {}
+    content = {}
     for n in names:
-        shown[n], content[n] = [], []
+        content[n] = []
         for rot in range(4):
             lg = np.array([json.loads((OUT / n / f"rot{rot}.json").read_text())[str(i)] for i in df.data_idx])
-            L = lg.argmax(1); shown[n].append(L); content[n].append((L - rot) % 4)
+            content[n].append((lg.argmax(1) - rot) % 4)   # option content chosen
     res = {"models": names, "per_model": {}, "pairs": {}}
     for n in names:
-        acc = [float((content[n][r] == gold).mean()) for r in range(4)]
-        letter_share = [np.round(np.bincount(shown[n][r], minlength=4) / len(df), 3).tolist() for r in range(4)]
-        # content-level debiased answer: majority of the 4 rotations (ties -> rotation 0)
-        votes = np.stack(content[n], 1)
-        maj = np.array([np.bincount(v, minlength=4).argmax() for v in votes])
-        res["per_model"][n] = {"acc_by_rotation": acc, "acc_rotation_majority": float((maj == gold).mean()),
-                               "letter_share_by_rotation": letter_share,
-                               "same_content_all_rotations": float((votes == votes[:, :1]).all(1).mean())}
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            row = {}
-            for r in range(4):
-                both = (content[a][r] != gold) & (content[b][r] != gold)
-                row[f"rot{r}"] = {"n_both_wrong": int(both.sum()),
-                                  "same_letter": float((shown[a][r][both] == shown[b][r][both]).mean()),
-                                  "same_content": float((content[a][r][both] == content[b][r][both]).mean())}
-            res["pairs"][f"{a}|{b}"] = row
-    mean = {k: float(np.mean([p[f"rot{r}"][k] for p in res["pairs"].values() for r in range(4)])) for k in ("same_letter", "same_content")}
-    res["pair_means_over_rotations"] = {f"rot{r}": {k: float(np.mean([p[f"rot{r}"][k] for p in res["pairs"].values()])) for k in ("same_letter", "same_content")} for r in range(4)}
-    res["pair_means_all"] = mean
+        v = np.stack(content[n], 1)
+        maj = np.array([np.bincount(x, minlength=4).argmax() for x in v])
+        wrong0 = content[n][0] != gold
+        res["per_model"][n] = {
+            "acc_rotation0": float((content[n][0] == gold).mean()),
+            "acc_by_rotation": [float((c == gold).mean()) for c in content[n]],
+            "acc_rotation_majority": float((maj == gold).mean()),
+            "same_content_all_rotations": float((v == v[:, :1]).all(1).mean()),
+            "wrong_at_rot0_same_wrong_content_later": float(np.mean([(content[n][r][wrong0] == content[n][0][wrong0]).mean() for r in (1, 2, 3)]))}
+    # Shared wrong answers: pairs both wrong AND agreeing on the wrong option content in the original order.
+    # Does that content persist when options are rotated (knowledge-driven), or the displayed letter (position-driven)?
+    cont, lett = [], []
+    for a_, b_ in itertools.combinations(names, 2):
+        m = (content[a_][0] != gold) & (content[b_][0] != gold) & (content[a_][0] == content[b_][0])
+        c0 = content[a_][0][m]
+        cp = [float(((content[a_][r][m] == c0) & (content[b_][r][m] == c0)).mean()) for r in (1, 2, 3)]
+        lp = [float((((content[a_][r][m] + r) % 4 == c0) & ((content[b_][r][m] + r) % 4 == c0)).mean()) for r in (1, 2, 3)]
+        res["pairs"][f"{a_}|{b_}"] = {"n_shared_wrong_rot0": int(m.sum()), "both_repeat_content_rot1_3": cp, "both_repeat_letter_rot1_3": lp}
+        cont.append(np.mean(cp)); lett.append(np.mean(lp))
+    res["shared_wrong_content_persistence"] = float(np.mean(cont))
+    res["shared_wrong_letter_persistence"] = float(np.mean(lett))
+    res["note"] = "random reference for two models independently re-picking one specific wrong option is about 1/9 = 0.11"
     return res
 
 
@@ -110,5 +112,4 @@ if __name__ == "__main__":
         run_model(m, df)
     res = analyse(df)
     (ROOT / "experiments" / "e10_option_permutation.json").write_text(json.dumps(res, indent=1))
-    print(json.dumps({"per_model": {k: {"acc": [round(x, 3) for x in v["acc_by_rotation"]], "maj": round(v["acc_rotation_majority"], 3)} for k, v in res["per_model"].items()},
-                      "pair_means": res["pair_means_over_rotations"]}, indent=1))
+    print(json.dumps({k: res[k] for k in ('per_model', 'shared_wrong_content_persistence', 'shared_wrong_letter_persistence')}, indent=1))
