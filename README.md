@@ -19,7 +19,7 @@ Everything runs on cached model outputs (HELM MMLU, LLMRouterBench) plus one new
 | Does smarter aggregation fix it? | Partly. Competence weighting and stacking recover 30–60% of suppressed answers and beat the best single model by 4–6 points overall on LLMRouterBench, but not on worst-group accuracy. | §7 |
 | Is there hidden higher-order collective failure? | Not on MMLU. Joint failure sits between a pairwise maximum-entropy model (over-predicts) and a one-factor IRT model (under-predicts). Excess joint failure adds under 0.3 points of R² to plurality accuracy. | §4 |
 | Is it just capability imbalance? | It inflates the share (89% in the full CulturalBench pool, 42–68% in capability-matched pools) but suppression persists in every matched pool. | §8, `e09_capability_ci` |
-| Do ensembles pay for themselves? | Not clearly. At matched API cost on the frontier pool, plurality ensembles beat the best single model by at most 0.2 points below its cost. The one larger gain (+1.6) lowers the worst dataset by 2.6. | §7, `e09_cost_paired` |
+| Do ensembles pay for themselves? | No. At the best single model's own cost, the best ensemble of cheaper frontier models trails it by 5.8 points. A plurality ensemble beats it only at about three times the cost (+1.6), and that lowers the worst dataset by 2.6. | §7, `e09_cost_paired` |
 
 Open caveats are stated in the paper's limitations: code suppression has not been rechecked by execution, the cultural pool is small and lopsided, base-versus-instruct is not testable from cached data, and several analyses use overlapping splits.
 
