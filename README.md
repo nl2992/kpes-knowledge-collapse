@@ -7,7 +7,7 @@ Ensembles of language models are often proposed as a remedy for homogenisation: 
 - **unavailability**: no selected model is right, and
 - **suppression**: some selected model is right, but the aggregate answer is wrong.
 
-Everything runs on cached model outputs (HELM MMLU, LLMRouterBench) plus one new CulturalBench run and a preregistered BLEnD run (five small models, GPU scoring; the logits are included), so the whole study reproduces on a CPU.
+Everything runs on cached model outputs (HELM MMLU, LLMRouterBench) plus one new CulturalBench run and a preregistered BLEnD run (five small models, GPU scoring; the raw logits are git-ignored, with their SHA-256 hashes in `experiments/blend/`), so the whole study reproduces on a CPU.
 
 ## What we find
 
