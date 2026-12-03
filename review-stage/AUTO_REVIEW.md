@@ -207,3 +207,14 @@ After adding the preregistered BLEnD paragraph (5-model pool; reversal not repli
 Findings: (1) family-check sentence contradicted the numbers file (family_pool = Phi, Qwen2.5-3B, SmolLM3, not the full pool) and the 8-to-5 pool change was unexplained; (2) the Discussion's headline was broader than the evidence and the preregistered reading; (3) the US/UK statistic mixed macro and pooled language; (4) the BLEnD bib entry was unverified and "cached outputs only" was misleading.
 HKUSTDial dimensions: Higher 7, Faster 7, Stronger 7, Cheaper 6, Broader 6.
 Fixes applied: pool-change sentence (four cached models plus cached SmolLM3-3B, fixed before test scoring); family and matched checks described as degenerate by construction; US/UK numbers labelled macro-country with the benchmark's construction; Discussion opening rewritten (suppression as a component of plurality error; trade-off confined to HELM); "Apart from CulturalBench and BLEnD"; bib entry verified against arXiv 2406.09948 (22 authors, NeurIPS 2024 D&B; title and first authors match).
+
+## Round 7 - Score 8/10, verdict: ready (2026-12-03, fresh thread)
+
+Reviewer: Codex CLI, gpt-6.1-terra, effort medium, read-only, full main.tex in the prompt (review-stage/ROUND7_REVIEW_terra_medium.md). **Stop condition met (ARIS >= 8 and ready).** HKUSTDial dimensions: Higher 7, Faster 5, Stronger 8, Cheaper 6, Broader 8.
+Three minor edits applied afterwards, no further review: limitations now say only the matched-capability and one-model-per-family robustness checks are degenerate; the US/UK count is the pooled 555 while 24.4% and 18.4% are country-level averages; the capability-imbalance sentence is hedged and notes the protocol confound.
+
+| round | score | verdict |
+|---|---|---|
+| 5 | 8.0 | almost |
+| 6 | 7.5 | almost |
+| 7 | 8.0 | ready |
