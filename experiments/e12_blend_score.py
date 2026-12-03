@@ -21,6 +21,7 @@ OUT = ROOT / "data" / "raw" / "blend" / "responses"
 MODELS = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct",
           "HuggingFaceTB/SmolLM2-1.7B-Instruct", "allenai/OLMo-2-0425-1B-Instruct", "ibm-granite/granite-3.3-2b-instruct",
           "tiiuae/Falcon3-3B-Instruct", "HuggingFaceTB/SmolLM3-3B"]
+DATE = "01 December 2026"   # fixed so templates that embed the current date (SmolLM3) render identically on every run
 SYSTEM = "Answer the multiple-choice question about cultural knowledge with a single letter: A, B, C or D."
 
 
@@ -44,7 +45,7 @@ def user_text(row) -> str:
 def chat(tok, text: str) -> str:
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]
     try:
-        t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False, date_string=DATE)
     except Exception:
         t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
     return t + "Answer: "
