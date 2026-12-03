@@ -1,5 +1,8 @@
 # Paper 3 — Implementation Plan
 
+> **Status note (2026-12-03):** this is the original plan. The paper was reframed as the analysis paper *Present but Outvoted* (see [README.md](README.md) and `paper/main.tex`); phase tables below are not kept up to date.
+
+
 **Working title:** *When Stronger Models Know Less Together: Higher-Order Dependence and Knowledge Preservation in LLM Ensembles*
 **Target:** ACL 2027, special theme (Homogenization and Knowledge Collapse), long paper. Effort share: ~60%.
 

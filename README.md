@@ -1,16 +1,68 @@
-# kpes-knowledge-collapse
+# Present but Outvoted
 
-ACL 2027 Paper 3 (special theme): *When Stronger Models Know Less Together: Higher-Order Dependence and Knowledge Preservation in LLM Ensembles.*
+**Unavailability and Suppression of Minority Knowledge in LLM Ensembles** · ACL 2027, special theme *Homogenization and Knowledge Collapse* (long paper, in preparation)
 
-- [PLAN.md](PLAN.md): the implementation plan, phases, go/no-go criteria and experiment matrix
-- [notes/literature.md](notes/literature.md): competitor map and what to extract from each paper
-- `papers/manifest.csv`: paper list; `python -I scripts/fetch_papers.py` downloads them to `papers/pdf/` (gitignored)
-- `scripts/fetch_data.py`: Hugging Face datasets into `data/raw/` (gitignored)
-- `external/`: shallow clones of third-party repos (gitignored, not to be modified):
-  `llm_correlated_errors_public` (Kim et al.), `LLMRouterBench`, `BLEnD`
+Ensembles of language models are often proposed as a remedy for homogenisation: if models fail differently, a pool should keep knowledge that any single model loses. We ask where ensemble errors actually come from. For every ensemble we split its error into
 
-## Setup
+- **unavailability**: no selected model is right, and
+- **suppression**: some selected model is right, but the aggregate answer is wrong.
+
+Everything runs on cached model outputs (HELM MMLU, LLMRouterBench) plus one new CulturalBench run, so the whole study reproduces on a CPU.
+
+## What we find
+
+| Question | Result | Where |
+|---|---|---|
+| Where does ensemble error come from? | Suppression is 54–63% of plurality error at k=8 in three pools (79 HELM models; 20 open 7–9B models; 12 frontier models), and 82% on CulturalBench. Normalising answer strings moves it by at most 0.3 points. | paper §6, `e09_audit_normalisation` |
+| Does selecting for coverage help? | Yes for availability on MMLU: greedy coverage raises worst-subject oracle coverage by 9.2 / 15.1 / 17.4 points at k = 3 / 5 / 8, in every leave-one-family-out pool. It lowers voted accuracy, because the added correct answers are outvoted. It does not replicate on LLMRouterBench or CulturalBench. | §5, `e09_fixed_coverage`, `e03_e06_e09_e10` |
+| Does group-robust (minimax) selection fix it? | No. The subject it protects on calibration is rarely the worst on test, and it does not beat pairwise diversity. Kept as a negative result. | §5 |
+| Does smarter aggregation fix it? | Partly. Competence weighting and stacking recover 30–60% of suppressed answers and beat the best single model by 4–6 points overall on LLMRouterBench, but not on worst-group accuracy. | §7 |
+| Is there hidden higher-order collective failure? | Not on MMLU. Joint failure sits between a pairwise maximum-entropy model (over-predicts) and a one-factor IRT model (under-predicts). Excess joint failure adds under 0.3 points of R² to plurality accuracy. | §4 |
+| Is it just capability imbalance? | It inflates the share (89% in the full CulturalBench pool, 42–68% in capability-matched pools) but suppression persists in every matched pool. | §8, `e09_capability_ci` |
+| Do ensembles pay for themselves? | Not clearly. At matched API cost on the frontier pool, plurality ensembles beat the best single model by at most 0.2 points below its cost. The one larger gain (+1.6) lowers the worst dataset by 2.6. | §7, `e09_cost_paired` |
+
+Open caveats are stated in the paper's limitations: code suppression has not been rechecked by execution, the cultural pool is small and lopsided, base-versus-instruct is not testable from cached data, and several analyses use overlapping splits.
+
+An internal automated review (reviewer-model rubric, lenient theme-track bar) scored round 5 at 8/10; see [review-stage/AUTO_REVIEW.md](review-stage/AUTO_REVIEW.md). That is internal feedback, not an external assessment.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| [paper/](paper/main.tex) | LaTeX source (ACL template) and compiled `main.pdf`; figures in `paper/figures/` |
+| `src/kpes/` | `protocol` (splits, metrics, shared-question bootstrap), `decompose` (unavailable / suppressed), `aggregate`, `dependence`, `irt`, `select/` (baselines, competitors, minimax KPES-2/3) |
+| `experiments/` | one script per experiment with a tracked `*_summary.json` next to it; raw per-seed results go to `experiments/results/` (gitignored) |
+| `notes/` | per-experiment write-ups (`e01_results.md`, `e02_e05_results.md`, `e08_results.md`) and the literature map |
+| `review-stage/` | automated review log and the paper-claims table |
+| [PLAN.md](PLAN.md) | the original implementation plan; the paper has since been reframed as an analysis paper |
+
+## Experiment index
+
+| Experiment | Script | Summary |
+|---|---|---|
+| E1 joint failure vs pairwise / IRT | `e01_higher_order.py`, `e01b_followup.py` | `e01_summary.json` |
+| E2 / E4 selection, minimax | `e02_e04_selection.py`, `e04_*.py` | `e02_summary*.json`, `e04_summary*.json` |
+| E5 calibration size | `e05_ncal.py` | `e05_summary*.json` |
+| E7 CulturalBench replication | `e07_culturalbench_codex.py`, `e07_culturalbench_local.py` | `e07_pool_*.json` |
+| E8 aggregation | `e08_aggregation.py` | `e08_summary*.json` |
+| E3, E6, E9, E10 | `e03_e06_e09_e10.py` | `e03_e06_e09_e10_summary.json` |
+| Fixed-procedure coverage | `e09_fixed_coverage.py` | `e09_fixed_coverage.json` |
+| Decomposition and normalisation audit | `e09_audit_normalisation.py` | `e09_audit_normalisation.json` |
+| Capability controls (+ bootstrap CIs) | `e09_capability.py`, `e09_capability_ci.py` | `e09_capability*.json` |
+| Cost-matched ensemble vs single | `e09_cost_paired.py` | `e09_cost_paired.json` |
+
+## Reproduce
+
 ```bash
 uv sync
 uv run pytest
+python -I scripts/fetch_data.py llmrouterbench culturalbench    # check sizes first
+python -I scripts/fetch_helm_mmlu.py                             # HELM MMLU predictions from the public bucket
+uv run python experiments/e02_e04_selection.py --bench helm_mmlu
 ```
+
+Data lands in `data/raw/` and cached matrices in `data/processed/` (both gitignored). Third-party repos in `external/` are shallow clones, read only. Writing and figure conventions follow [../STYLE.md](../STYLE.md).
+
+## Status
+
+E1, E2, E4, E5, E7, E8 and the 2026-12 additions (E3, E6, E9, E10 proxy, audit, capability controls) are run and written into the manuscript. Remaining: execution-based check of code suppression, a frozen balanced cultural or multilingual confirmation pool (needs new inference), and a final claims audit of the abstract.
