@@ -199,3 +199,11 @@ Otherwise, the cultural claims are appropriately scoped, Figure 6 is consistent 
 ### Fixes applied after this round
 1. Figure 5 caption and script docstring: 20 -> 50 replicates (matches `e05_summary.json` and appendix Table 2).
 2. Per-model CulturalBench accuracies now tracked in `experiments/e07_pool_culturalbench*.json` (written by `scripts/build_culturalbench_bench.py`; the rebuilt bench is byte-identical) and listed in the appendix.
+
+
+## Round 6 - Score 7.5/10, verdict: almost (2026-12-03, fresh thread, requested by Nige: loop ARIS + HKUSTDial until 8 and ready)
+
+After adding the preregistered BLEnD paragraph (5-model pool; reversal not replicated). Reviewer: Codex CLI, gpt-6.1-terra, effort medium, read-only, prompt = request + numbers file + preregistration decision tree + full main.tex (review-stage/ROUND6_REVIEW_terra_medium.md).
+Findings: (1) family-check sentence contradicted the numbers file (family_pool = Phi, Qwen2.5-3B, SmolLM3, not the full pool) and the 8-to-5 pool change was unexplained; (2) the Discussion's headline was broader than the evidence and the preregistered reading; (3) the US/UK statistic mixed macro and pooled language; (4) the BLEnD bib entry was unverified and "cached outputs only" was misleading.
+HKUSTDial dimensions: Higher 7, Faster 7, Stronger 7, Cheaper 6, Broader 6.
+Fixes applied: pool-change sentence (four cached models plus cached SmolLM3-3B, fixed before test scoring); family and matched checks described as degenerate by construction; US/UK numbers labelled macro-country with the benchmark's construction; Discussion opening rewritten (suppression as a component of plurality error; trade-off confined to HELM); "Apart from CulturalBench and BLEnD"; bib entry verified against arXiv 2406.09948 (22 authors, NeurIPS 2024 D&B; title and first authors match).
