@@ -59,7 +59,7 @@ def load_helm_mmlu(path: Path | None = None, min_coverage: float = 0.99) -> Erro
     )
 
 
-def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20, pool_models: list | None = None):
+def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20, pool_models: list | None = None, norm=None):
     """LLMRouterBench JSON results -> (E, codes, gold, groups, models) on the model pool that
     appears in every binary-scored dataset (groups = datasets). Answer codes index the
     distinct normalised prediction strings of each question; -1 = empty/unparseable."""
@@ -98,6 +98,8 @@ def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 
         common = sorted(set.intersection(*(set(v) for v in by_m.values())), key=lambda s: (len(s), s))
         for q in common:
             preds = [str(by_m[m][q].get("prediction") or "").strip() for m in models]  # full, case-sensitive
+            if norm is not None:
+                preds = [norm(p) for p in preds]  # sensitivity analysis only (E9 audit)
             vocab = {p: i for i, p in enumerate(dict.fromkeys(p for p in preds if p))}
             c = [vocab[p] if p else -1 for p in preds]
             e = [0 if by_m[m][q].get("score") is not None and float(by_m[m][q]["score"]) == 1.0 else 1 for m in models]  # missing score = wrong

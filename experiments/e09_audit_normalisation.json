@@ -1,0 +1,294 @@
+{
+ "flagship": {
+  "exact": {
+   "k": 8,
+   "S": [
+    "gpt-5",
+    "gemini-2.5-pro",
+    "qwen3-235b-a22b-2507",
+    "qwen3-235b-a22b-thinking-2507",
+    "deepseek-r1-0528",
+    "gpt-5-chat",
+    "glm-4.6",
+    "gemini-2.5-flash"
+   ],
+   "n": 11318,
+   "acc": 0.5395829651881958,
+   "unavailable": 0.20728043823997172,
+   "suppressed": 0.25313659657183246,
+   "supp_share_of_error": 0.5497985031663788,
+   "by_format": {
+    "code": {
+     "n": 1055,
+     "acc": 0.8644549763033176,
+     "unavailable": 0.08151658767772511,
+     "suppressed": 0.05402843601895735,
+     "share": 0.39860139860139876
+    },
+    "math": {
+     "n": 181,
+     "acc": 0.8397790055248618,
+     "unavailable": 0.11602209944751381,
+     "suppressed": 0.04419889502762431,
+     "share": 0.2758620689655172
+    },
+    "multiple_choice": {
+     "n": 3198,
+     "acc": 0.8705440900562852,
+     "unavailable": 0.06347717323327079,
+     "suppressed": 0.06597873671044403,
+     "share": 0.5096618357487923
+    },
+    "open_text": {
+     "n": 6884,
+     "acc": 0.32815223707147007,
+     "unavailable": 0.2957582800697269,
+     "suppressed": 0.376089482858803,
+     "share": 0.5597837837837837
+    }
+   }
+  },
+  "light": {
+   "k": 8,
+   "S": [
+    "gpt-5",
+    "gemini-2.5-pro",
+    "qwen3-235b-a22b-2507",
+    "qwen3-235b-a22b-thinking-2507",
+    "deepseek-r1-0528",
+    "gpt-5-chat",
+    "glm-4.6",
+    "gemini-2.5-flash"
+   ],
+   "n": 11318,
+   "acc": 0.5397596748542145,
+   "unavailable": 0.20728043823997172,
+   "suppressed": 0.2529598869058137,
+   "supp_share_of_error": 0.5496256479170666,
+   "by_format": {
+    "code": {
+     "n": 1055,
+     "acc": 0.8644549763033176,
+     "unavailable": 0.08151658767772511,
+     "suppressed": 0.05402843601895735,
+     "share": 0.39860139860139876
+    },
+    "math": {
+     "n": 181,
+     "acc": 0.8397790055248618,
+     "unavailable": 0.11602209944751381,
+     "suppressed": 0.04419889502762431,
+     "share": 0.2758620689655172
+    },
+    "multiple_choice": {
+     "n": 3198,
+     "acc": 0.8705440900562852,
+     "unavailable": 0.06347717323327079,
+     "suppressed": 0.06597873671044403,
+     "share": 0.5096618357487923
+    },
+    "open_text": {
+     "n": 6884,
+     "acc": 0.32844276583381754,
+     "unavailable": 0.2957582800697269,
+     "suppressed": 0.37579895409645553,
+     "share": 0.5595933376595285
+    }
+   }
+  },
+  "strong": {
+   "k": 8,
+   "S": [
+    "gpt-5",
+    "gemini-2.5-pro",
+    "qwen3-235b-a22b-2507",
+    "qwen3-235b-a22b-thinking-2507",
+    "deepseek-r1-0528",
+    "gpt-5-chat",
+    "glm-4.6",
+    "gemini-2.5-flash"
+   ],
+   "n": 11318,
+   "acc": 0.5404665135182894,
+   "unavailable": 0.20728043823997172,
+   "suppressed": 0.25225304824173883,
+   "supp_share_of_error": 0.5489328975197078,
+   "by_format": {
+    "code": {
+     "n": 1055,
+     "acc": 0.8644549763033176,
+     "unavailable": 0.08151658767772511,
+     "suppressed": 0.05402843601895735,
+     "share": 0.39860139860139876
+    },
+    "math": {
+     "n": 181,
+     "acc": 0.8453038674033149,
+     "unavailable": 0.11602209944751381,
+     "suppressed": 0.03867403314917127,
+     "share": 0.24999999999999992
+    },
+    "multiple_choice": {
+     "n": 3198,
+     "acc": 0.8705440900562852,
+     "unavailable": 0.06347717323327079,
+     "suppressed": 0.06597873671044403,
+     "share": 0.5096618357487923
+    },
+    "open_text": {
+     "n": 6884,
+     "acc": 0.3294596165020337,
+     "unavailable": 0.2957582800697269,
+     "suppressed": 0.3747821034282394,
+     "share": 0.5589254766031196
+    }
+   }
+  }
+ },
+ "full20": {
+  "exact": {
+   "k": 8,
+   "S": [
+    "Qwen3-8B",
+    "DeepSeek-R1-0528-Qwen3-8B",
+    "NVIDIA-Nemotron-Nano-9B-v2",
+    "GLM-Z1-9B-0414",
+    "MiniCPM4.1-8B",
+    "Intern-S1-mini",
+    "internlm3-8b-instruct",
+    "cogito-v1-preview-llama-8B"
+   ],
+   "n": 14041,
+   "acc": 0.7229542055409159,
+   "unavailable": 0.11331101773377965,
+   "suppressed": 0.16373477672530445,
+   "supp_share_of_error": 0.5910025706940875,
+   "by_format": {
+    "code": {
+     "n": 2193,
+     "acc": 0.5088919288645691,
+     "unavailable": 0.15275877792977657,
+     "suppressed": 0.3383492932056544,
+     "share": 0.6889507892293408
+    },
+    "label": {
+     "n": 4959,
+     "acc": 0.6694898164952612,
+     "unavailable": 0.1613228473482557,
+     "suppressed": 0.16918733615648315,
+     "share": 0.5118974984746797
+    },
+    "math": {
+     "n": 1978,
+     "acc": 0.8230535894843276,
+     "unavailable": 0.10920121334681497,
+     "suppressed": 0.06774519716885744,
+     "share": 0.3828571428571429
+    },
+    "multiple_choice": {
+     "n": 4911,
+     "acc": 0.8322133984931785,
+     "unavailable": 0.04886988393402566,
+     "suppressed": 0.11891671757279576,
+     "share": 0.7087378640776697
+    }
+   }
+  },
+  "light": {
+   "k": 8,
+   "S": [
+    "Qwen3-8B",
+    "DeepSeek-R1-0528-Qwen3-8B",
+    "NVIDIA-Nemotron-Nano-9B-v2",
+    "GLM-Z1-9B-0414",
+    "MiniCPM4.1-8B",
+    "Intern-S1-mini",
+    "internlm3-8b-instruct",
+    "cogito-v1-preview-llama-8B"
+   ],
+   "n": 14041,
+   "acc": 0.7252332454953351,
+   "unavailable": 0.11331101773377965,
+   "suppressed": 0.16145573677088526,
+   "supp_share_of_error": 0.5876101607050285,
+   "by_format": {
+    "code": {
+     "n": 2193,
+     "acc": 0.5098039215686274,
+     "unavailable": 0.15275877792977657,
+     "suppressed": 0.337437300501596,
+     "share": 0.6883720930232557
+    },
+    "label": {
+     "n": 4959,
+     "acc": 0.6755394232708207,
+     "unavailable": 0.1613228473482557,
+     "suppressed": 0.16313772938092358,
+     "share": 0.5027967681789932
+    },
+    "math": {
+     "n": 1978,
+     "acc": 0.8230535894843276,
+     "unavailable": 0.10920121334681497,
+     "suppressed": 0.06774519716885744,
+     "share": 0.3828571428571429
+    },
+    "multiple_choice": {
+     "n": 4911,
+     "acc": 0.8322133984931785,
+     "unavailable": 0.04886988393402566,
+     "suppressed": 0.11891671757279576,
+     "share": 0.7087378640776697
+    }
+   }
+  },
+  "strong": {
+   "k": 8,
+   "S": [
+    "Qwen3-8B",
+    "DeepSeek-R1-0528-Qwen3-8B",
+    "NVIDIA-Nemotron-Nano-9B-v2",
+    "GLM-Z1-9B-0414",
+    "MiniCPM4.1-8B",
+    "Intern-S1-mini",
+    "internlm3-8b-instruct",
+    "cogito-v1-preview-llama-8B"
+   ],
+   "n": 14041,
+   "acc": 0.7253044654939107,
+   "unavailable": 0.11331101773377965,
+   "suppressed": 0.16138451677230967,
+   "supp_share_of_error": 0.5875032408607727,
+   "by_format": {
+    "code": {
+     "n": 2193,
+     "acc": 0.5098039215686274,
+     "unavailable": 0.15275877792977657,
+     "suppressed": 0.337437300501596,
+     "share": 0.6883720930232557
+    },
+    "label": {
+     "n": 4959,
+     "acc": 0.6755394232708207,
+     "unavailable": 0.1613228473482557,
+     "suppressed": 0.16313772938092358,
+     "share": 0.5027967681789932
+    },
+    "math": {
+     "n": 1978,
+     "acc": 0.8235591506572295,
+     "unavailable": 0.10920121334681497,
+     "suppressed": 0.0672396359959555,
+     "share": 0.3810888252148997
+    },
+    "multiple_choice": {
+     "n": 4911,
+     "acc": 0.8322133984931785,
+     "unavailable": 0.04886988393402566,
+     "suppressed": 0.11891671757279576,
+     "share": 0.7087378640776697
+    }
+   }
+  }
+ }
+}
