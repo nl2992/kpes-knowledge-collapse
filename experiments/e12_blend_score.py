@@ -90,7 +90,7 @@ def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
     dest.write_text(json.dumps(res))
     rev = cached_revision(mid)
     dest.with_suffix(".meta.json").write_text(json.dumps({
-        "model": mid, "revision": rev, "letter_ctx_single_token": ctx_ok, "prompt_sample": sample, "name_or_path": str(getattr(model.config, "_name_or_path", mid)), "dtype": "bfloat16", "tokenizer_class": type(tok).__name__,
+        "model": mid, "revision": rev, "letters_single_token_distinct": ctx_ok, "prompt_sample": sample, "name_or_path": str(getattr(model.config, "_name_or_path", mid)), "dtype": "bfloat16", "tokenizer_class": type(tok).__name__,
         "letter_token_ids": ids, "n_items": len(res), "items_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest()}, indent=1))
     del model
     torch.cuda.empty_cache()
