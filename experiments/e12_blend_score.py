@@ -1,0 +1,95 @@
+"""Score the BLEnD manifest items by next-token letter logit (protocol frozen in reports/blend_preregistration.md, section 4).
+
+Usage (needs torch + CUDA; run outside the project env):
+  python experiments/e12_blend_score.py --split calibration [--variant primary|alt] [--models id1 id2 ...]
+Output: data/raw/blend/responses/<model>/<split>_<variant>.json  {mcqid: [logit_A, logit_B, logit_C, logit_D]}
+        and a sidecar .meta.json (model id, revision, tokenizer, dtype, item count, sha256 of the item list).
+Test items are only scored with --split test, after the analysis script is committed.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+BLEND = ROOT / "external" / "BLEnD" / "evaluation" / "mc_data" / "v1.1"
+OUT = ROOT / "data" / "raw" / "blend" / "responses"
+MODELS = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct",
+          "HuggingFaceTB/SmolLM2-1.7B-Instruct", "allenai/OLMo-2-0425-1B-Instruct", "ibm-granite/granite-3.3-2b-instruct",
+          "tiiuae/Falcon3-3B-Instruct"]
+SYSTEM = "Answer the multiple-choice question about cultural knowledge with a single letter: A, B, C or D."
+
+
+def load_items(split: str, variant: str) -> pd.DataFrame:
+    man = pd.read_csv(ROOT / "experiments" / "blend" / "manifest.csv")
+    man = man[man.split == split]
+    col = "mcqid" if variant == "primary" else "mcqid_alt"
+    ids = set(man[col].dropna())
+    d = pd.concat([pd.read_csv(BLEND / f"mc_questions_file-{i}.csv") for i in (1, 2)], ignore_index=True)
+    d = d[d.MCQID.isin(ids)].drop_duplicates("MCQID").set_index("MCQID")
+    assert len(d) == len(ids), (len(d), len(ids))
+    return d.loc[sorted(ids)]
+
+
+def user_text(row) -> str:
+    stem = row.prompt.split(" Without any explanation")[0].strip()
+    opts = json.loads(row.choices)
+    return stem + "\n" + "\n".join(f"{k}. {opts[k]}" for k in "ABCD")
+
+
+def chat(tok, text: str) -> str:
+    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]
+    try:
+        t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    except Exception:
+        t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    return t + "Answer: "
+
+
+def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(mid); tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    model = AutoModelForCausalLM.from_pretrained(mid, dtype=torch.bfloat16, device_map="cuda", use_kernels=False).eval()
+    ids = [tok.encode(L, add_special_tokens=False)[-1] for L in "ABCD"]
+    texts = {q: chat(tok, user_text(r)) for q, r in items.iterrows()}
+    order = sorted(texts, key=lambda q: len(texts[q]))
+    res = {}
+    with torch.no_grad():
+        for s in range(0, len(order), batch):
+            chunk = order[s:s + batch]
+            enc = tok([texts[q] for q in chunk], return_tensors="pt", padding=True).to("cuda")
+            lg = model(**enc).logits[:, -1, ids].float().cpu().numpy()
+            for q, v in zip(chunk, lg):
+                res[q] = v.tolist()
+    dest.write_text(json.dumps(res))
+    rev = Path(getattr(model.config, "_name_or_path", mid)).name
+    dest.with_suffix(".meta.json").write_text(json.dumps({
+        "model": mid, "name_or_path": str(getattr(model.config, "_name_or_path", mid)), "dtype": "bfloat16", "tokenizer_class": type(tok).__name__,
+        "letter_token_ids": ids, "n_items": len(res), "items_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest()}, indent=1))
+    del model
+    torch.cuda.empty_cache()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["calibration", "test"], required=True)
+    ap.add_argument("--variant", choices=["primary", "alt"], default="primary")
+    ap.add_argument("--models", nargs="+", default=MODELS)
+    a = ap.parse_args()
+    items = load_items(a.split, a.variant)
+    print(a.split, a.variant, len(items), "items", flush=True)
+    for mid in a.models:
+        dest = OUT / mid.split("/")[-1] / f"{a.split}_{a.variant}.json"
+        if dest.exists():
+            print("cached", mid, flush=True)
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        score(mid, items, dest)
+        print("done", mid, flush=True)
