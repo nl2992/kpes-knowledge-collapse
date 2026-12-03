@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -45,9 +46,10 @@ def user_text(row) -> str:
 def chat(tok, text: str) -> str:
     msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]
     try:
-        t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False, date_string=DATE)
+        t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     except Exception:
         t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    t = re.sub(r"Today Date: \d{2} \w+ \d{4}", f"Today Date: {DATE}", t)   # SmolLM3 renders strftime_now(); fix it
     return t + "Answer: "
 
 
