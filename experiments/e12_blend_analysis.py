@@ -29,7 +29,7 @@ from kpes.select.baselines import Cal, best_single, greedy_coverage, pairwise_di
 
 B_REPS, BOOT_SEED, EXCLUDE_BELOW, SPREAD, MIN_FAMILIES, MIN_MATCHED = 2000, 20261204, 0.35, 0.10, 3, 4
 FAMILY = {"Qwen2.5-1.5B-Instruct": "qwen", "Qwen2.5-3B-Instruct": "qwen", "Qwen3-1.7B": "qwen", "Phi-4-mini-instruct": "microsoft",
-          "SmolLM2-1.7B-Instruct": "hf", "OLMo-2-0425-1B-Instruct": "ai2", "granite-3.3-2b-instruct": "ibm", "Falcon3-3B-Instruct": "tii"}
+          "SmolLM2-1.7B-Instruct": "hf", "OLMo-2-0425-1B-Instruct": "ai2", "granite-3.3-2b-instruct": "ibm", "Falcon3-3B-Instruct": "tii", "SmolLM3-3B": "hf"}
 SELECTORS = {"topk_acc": topk_accuracy, "greedy_cov": greedy_coverage, "pairwise_div": pairwise_diverse}
 
 
