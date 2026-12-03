@@ -105,7 +105,7 @@ For an ensemble $S$ and aggregator $f$,
 For free-form answers, an aggregate answer is scored by its representative, the best-calibrated member that produced exactly that string.
 
 \paragraph{Methods.}
-Selectors: top-$k$ accuracy, greedy max-coverage, pairwise error-diversity, exact coverage search, Turkmen et al.'s greedy MI, Complementary-MoA truth-prediction greedy, Saturate, CVaR-over-groups greedy, and our minimax selectors (KPES-2: empirical worst-group joint failure with swap search; KPES-3: a shrunk beta-binomial upper score; pooled and diversity-regularised variants).
+Selectors: top-$k$ accuracy, greedy max-coverage, pairwise error-diversity, exact coverage search, an MI-inspired greedy selector (our adaptation of \citealt{turkmen2026dont}: their information criterion on native answer codes, scored with plurality instead of their MAP decoder), a plurality-greedy selector (inspired by \citealt{zhang2026complementary}: greedily adds the member that most raises calibration plurality accuracy, with no learned truth predictor or summariser), Saturate, CVaR-over-groups greedy, and our minimax selectors (KPES-2: empirical worst-group joint failure with swap search; KPES-3: a shrunk beta-binomial upper score; pooled and diversity-regularised variants).
 Aggregators: plurality; accuracy weights $e^{5\,\mathrm{acc}}$; per-subject and per-discipline log-odds competence weights shrunk toward overall accuracy; DFPE-style per-subject $e^{5\,\mathrm{acc}_g}$; supervised Dawid--Skene; correlation-adjusted weights $\max(0,\Sigma^{-1}\mathrm{logit}(\mathrm{acc}))$; group routing; and a candidate-level logistic stacker. References: the best single model and pool routing (each question goes to its group's calibration-best model among all models).
 
 \section{Joint failure sits between pairwise and one-factor models}
@@ -151,8 +151,8 @@ selector & $k{=}2$ & $3$ & $5$ & $8$ \\
 top-$k$ accuracy & .558 & .591 & .629 & .630 \\
 greedy coverage & .581 & .683 & .780 & .804 \\
 pairwise-diverse & .635 & .695 & .781 & .822 \\
-Turkmen greedy MI & .609 & .621 & .745 & .776 \\
-Compl.-MoA & .558 & .619 & .629 & .698 \\
+MI-inspired greedy & .609 & .621 & .745 & .776 \\
+Plurality-greedy & .558 & .619 & .629 & .698 \\
 Saturate & .611 & .655 & .772 & .811 \\
 KPES-2 (minimax) & .571 & .657 & .769 & .791 \\
 \bottomrule
@@ -162,7 +162,7 @@ KPES-2 (minimax) & .571 & .657 & .769 & .791 \\
 \end{table}
 
 Table~\ref{tab:sel} shows the availability side. Choosing models by accuracy concentrates on models that share blind spots.
-At $k\ge3$, greedy coverage raises the worst subject's oracle coverage by 9.2 {\scriptsize[+1.6, +13.7]}, 15.1 {\scriptsize[+5.5, +20.0]} and 17.4 {\scriptsize[+8.9, +22.9]} points at $k=3,5,8$. We fix this procedure rather than choosing between exact and greedy coverage on test. Exact coverage gives +10.7 {\scriptsize[+2.2, +15.8]} at $k{=}3$ but only +4.4 {\scriptsize[$-$2.0, +8.6]} at $k{=}5$, where it searches the 30 most accurate models. Choosing between the two on calibration data gives +10.7 {\scriptsize[+2.2, +15.2]} at $k{=}3$ and the greedy result at $k{=}5,8$ (run \texttt{e09\_fixed\_coverage}). The gain does not depend on any one family. Dropping each of the 10 families with at least three models leaves it at +5.8 to +10.3, +11.5 to +15.2 and +14.8 to +19.2 points at $k=3,5,8$ (3 seeds; full pool +8.6, +14.1, +15.9), and greedy coverage still lowers voted accuracy by 0.7--3.8 points in every case (run \texttt{e03\_e06\_e09\_e10}, E6). Across coverage-oriented selectors the gain ranges from 3.0 (Turkmen et al.\ at $k{=}3$) to 19.2 points (pairwise diversity at $k{=}8$).
+At $k\ge3$, greedy coverage raises the worst subject's oracle coverage by 9.2 {\scriptsize[+1.6, +13.7]}, 15.1 {\scriptsize[+5.5, +20.0]} and 17.4 {\scriptsize[+8.9, +22.9]} points at $k=3,5,8$. We fix this procedure rather than choosing between exact and greedy coverage on test. Exact coverage gives +10.7 {\scriptsize[+2.2, +15.8]} at $k{=}3$ but only +4.4 {\scriptsize[$-$2.0, +8.6]} at $k{=}5$, where it searches the 30 most accurate models. Choosing between the two on calibration data gives +10.7 {\scriptsize[+2.2, +15.2]} at $k{=}3$ and the greedy result at $k{=}5,8$ (run \texttt{e09\_fixed\_coverage}). The gain does not depend on any one family. Dropping each of the 10 families with at least three models leaves it at +5.8 to +10.3, +11.5 to +15.2 and +14.8 to +19.2 points at $k=3,5,8$ (3 seeds; full pool +8.6, +14.1, +15.9), and greedy coverage still lowers voted accuracy by 0.7--3.8 points in every case (run \texttt{e03\_e06\_e09\_e10}, E6). Across coverage-oriented selectors the gain ranges from 3.0 (the MI-inspired greedy selector at $k{=}3$) to 19.2 points (pairwise diversity at $k{=}8$).
 The effect does not replicate on LLMRouterBench, whose pools are smaller and more alike (within $\pm1.2$ points in the small pool; top-$k$ is better at $k{=}2$ in the flagship pool).
 
 \begin{figure}[t]
@@ -228,7 +228,7 @@ In this pool, ensembling recovers what plurality loses but adds no cultural know
 \section{Discussion and Limitations}
 
 Our evidence suggests that, in current model pools, knowledge preservation in ensembles is limited less by whether some model knows the answer than by whether the aggregate listens to it.
-The study has seven limitations. Apart from CulturalBench, we use cached outputs only. The cultural pool is small and lopsided: four models come from one provider, the open models are 1--4B parameters, and regions are coarse groupings of 45 countries. MMLU label noise caps some subjects (all 79 models together cover only 87\% of virology). LRB groups are whole datasets, and the two pools cover different datasets. The Turkmen et al.\ baseline is adapted to multi-way answers and plurality decoding. The best combination per $k$ (reported only in the released notes) is selected on test and is exploratory. Finally, the capability, cost and family-drop analyses use few splits and some report no intervals, and the cached data has no matched base and instruct checkpoints, so we make no base-versus-instruct claim (a name-matched split shows slightly higher error correlation among instruct-like models, .445 against .419, confounded with era and capability).
+The study has seven limitations. Apart from CulturalBench, we use cached outputs only. The cultural pool is small and lopsided: four models come from one provider, the open models are 1--4B parameters, and regions are coarse groupings of 45 countries. MMLU label noise caps some subjects (all 79 models together cover only 87\% of virology). LRB groups are whole datasets, and the two pools cover different datasets. The MI-inspired and plurality-greedy selectors are adaptations, not reproductions: the first replaces the MAP decoder of \citet{turkmen2026dont} with plurality, and the second replaces the learned truth predictor and summariser of \citet{zhang2026complementary} with calibration plurality accuracy. Comparisons with them show what our common-aggregator protocol finds, not how the original methods perform. The best combination per $k$ (reported only in the released notes) is selected on test and is exploratory. Finally, the capability, cost and family-drop analyses use few splits and some report no intervals, and the cached data has no matched base and instruct checkpoints, so we make no base-versus-instruct claim (a name-matched split shows slightly higher error correlation among instruct-like models, .445 against .419, confounded with era and capability).
 
 \bibliography{references}
 
