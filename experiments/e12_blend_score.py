@@ -50,6 +50,11 @@ def chat(tok, text: str) -> str:
     return t + "Answer: "
 
 
+def cached_revision(mid: str) -> str:
+    from huggingface_hub import constants
+    return (Path(constants.HF_HUB_CACHE) / ("models--" + mid.replace("/", "--")) / "refs" / "main").read_text().strip()
+
+
 def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -74,8 +79,7 @@ def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
             for q, v in zip(chunk, lg):
                 res[q] = v.tolist()
     dest.write_text(json.dumps(res))
-    from huggingface_hub import snapshot_download
-    rev = Path(snapshot_download(mid, local_files_only=True)).name   # cache snapshot dir name = commit hash
+    rev = cached_revision(mid)
     dest.with_suffix(".meta.json").write_text(json.dumps({
         "model": mid, "revision": rev, "letter_ctx_single_token": ctx_ok, "prompt_sample": sample, "name_or_path": str(getattr(model.config, "_name_or_path", mid)), "dtype": "bfloat16", "tokenizer_class": type(tok).__name__,
         "letter_token_ids": ids, "n_items": len(res), "items_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest()}, indent=1))
