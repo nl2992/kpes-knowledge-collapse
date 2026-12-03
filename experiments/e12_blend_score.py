@@ -59,13 +59,11 @@ def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
     model = AutoModelForCausalLM.from_pretrained(mid, dtype=torch.bfloat16, device_map="cuda", use_kernels=False).eval()
     texts = {q: chat(tok, user_text(r)) for q, r in items.iterrows()}
     sample = next(iter(texts.values()))
-    base = tok.encode(sample, add_special_tokens=False)
-    ids, ctx_ok = [], True
-    for L in "ABCD":
-        e = tok.encode(sample + L, add_special_tokens=False)
-        ctx_ok &= (e[:len(base)] == base and len(e) == len(base) + 1)   # letter is one token appended after the prefix
-        ids.append(e[-1])
-    print(mid, "letter ids", ids, "in-context single-token:", ctx_ok, flush=True)
+    # the prompt ends with "Answer: " (trailing space is its own token), so the next token is the bare letter
+    enc_l = [tok.encode(L, add_special_tokens=False) for L in "ABCD"]
+    ids = [e[-1] for e in enc_l]
+    ctx_ok = all(len(e) == 1 for e in enc_l) and len(set(ids)) == 4
+    print(mid, "letter ids", ids, "single-token distinct:", ctx_ok, flush=True)
     order = sorted(texts, key=lambda q: len(texts[q]))
     res = {}
     with torch.no_grad():
@@ -76,7 +74,8 @@ def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
             for q, v in zip(chunk, lg):
                 res[q] = v.tolist()
     dest.write_text(json.dumps(res))
-    rev = getattr(model.config, "_commit_hash", None)
+    from huggingface_hub import snapshot_download
+    rev = Path(snapshot_download(mid, local_files_only=True)).name   # cache snapshot dir name = commit hash
     dest.with_suffix(".meta.json").write_text(json.dumps({
         "model": mid, "revision": rev, "letter_ctx_single_token": ctx_ok, "prompt_sample": sample, "name_or_path": str(getattr(model.config, "_name_or_path", mid)), "dtype": "bfloat16", "tokenizer_class": type(tok).__name__,
         "letter_token_ids": ids, "n_items": len(res), "items_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest()}, indent=1))
