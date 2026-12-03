@@ -1,4 +1,6 @@
-"""E9 paired: cost-matched ensemble vs best single model, LLMRouterBench flagship pool.
+"""E9 paired (cost scope corrected: only the retained datasets, question-weighted; budgets as multiples of gpt-5 cost)
+
+Original docstring: E9 paired: cost-matched ensemble vs best single model, LLMRouterBench flagship pool.
 
 Per seed (80/20 split stratified by dataset, seeds 0-4) and budget B (mean API cost per question,
 summed over members): on calibration pick (a) the best single model with cost <= B and (b) the
@@ -15,17 +17,22 @@ HERE = Path(__file__).resolve().parent
 root = Path("data/raw/llmrouterbench/extract/bench-release")
 b = load_bench("llmrouterbench_flagship"); M = [str(m) for m in b.models]
 cost = {}
+share = np.bincount(b.g, minlength=b.G) / b.n          # retained question share per dataset
+dsnames = [str(x) for x in b.group_names]
 for m in M:
     best = {}
     for f in root.rglob(f"{m}/*.json"):
         meta = json.loads(f.read_text(encoding="utf-8")); ds = f.relative_to(root).parts[0]
-        if meta.get("counts", 0) > best.get(ds, (0, 0))[0]:
+        if ds in dsnames and meta.get("counts", 0) > best.get(ds, (0, 0))[0]:
             best[ds] = (meta["counts"], meta["cost"])
-    cost[m] = sum(v[1] for v in best.values()) / sum(v[0] for v in best.values())
+    assert set(best) == set(dsnames), (m, set(dsnames) - set(best))
+    # question-weighted mean cost per question over exactly the retained datasets
+    cost[m] = sum(share[dsnames.index(d)] * v[1] / v[0] for d, v in best.items())
 c = np.array([cost[m] for m in M])
 subs = [S for k in (1, 2, 3, 4) for S in itertools.combinations(range(len(M)), k)]
 scost = np.array([c[list(S)].sum() for S in subs])
-BUDGETS = [0.005, 0.02, 0.045, 0.08, 0.12, 0.17]
+g5 = cost['gpt-5']
+BUDGETS = [round(x * g5, 5) for x in (0.1, 0.5, 1.0, 1.1, 2.0, 3.0, 4.0)]  # multiples of the best single model's cost
 seeds = range(5)
 split = {s: grouped_split(b, s) for s in seeds}
 res = {B: {"single": [], "ens": [], "picks": []} for B in BUDGETS}
