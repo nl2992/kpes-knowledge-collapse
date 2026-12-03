@@ -20,7 +20,7 @@ BLEND = ROOT / "external" / "BLEnD" / "evaluation" / "mc_data" / "v1.1"
 OUT = ROOT / "data" / "raw" / "blend" / "responses"
 MODELS = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct",
           "HuggingFaceTB/SmolLM2-1.7B-Instruct", "allenai/OLMo-2-0425-1B-Instruct", "ibm-granite/granite-3.3-2b-instruct",
-          "tiiuae/Falcon3-3B-Instruct"]
+          "tiiuae/Falcon3-3B-Instruct", "HuggingFaceTB/SmolLM3-3B"]
 SYSTEM = "Answer the multiple-choice question about cultural knowledge with a single letter: A, B, C or D."
 
 
@@ -52,7 +52,13 @@ def chat(tok, text: str) -> str:
 
 def cached_revision(mid: str) -> str:
     from huggingface_hub import constants
-    return (Path(constants.HF_HUB_CACHE) / ("models--" + mid.replace("/", "--")) / "refs" / "main").read_text().strip()
+    root = Path(constants.HF_HUB_CACHE) / ("models--" + mid.replace("/", "--"))
+    ref = root / "refs" / "main"
+    if ref.exists():
+        return ref.read_text().strip()
+    snaps = [p.name for p in (root / "snapshots").iterdir()]
+    assert len(snaps) == 1, f"ambiguous revisions for {mid}: {snaps}"
+    return snaps[0]
 
 
 def score(mid: str, items: pd.DataFrame, dest: Path, batch: int = 8):
