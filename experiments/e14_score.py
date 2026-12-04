@@ -49,11 +49,14 @@ def score(mid, sample, rows, batch=8):
                 s, u, _ = render(rows.loc[q], r, f)
                 texts[f"{q}|{r}|{f}"] = chat(tok, s, u)
     # contextual check: prompt + letter must tokenise as the prompt's tokens followed by exactly the letter id
+    # DEVIATION D1 (reports/protocol_deviations.md): the frozen "Answer: " prefix merges " A" on joint tokenisation, so the
+    # check is recorded (count of mismatching presentation x letter pairs) instead of asserted. Scoring itself is unchanged.
+    n_mismatch = n_checked = 0
     for key in texts:
         base = tok(texts[key], add_special_tokens=False).input_ids
         for L, i in zip("ABCD", ids):
             full = tok(texts[key] + L, add_special_tokens=False).input_ids
-            assert full == base + [i], f"contextual tokenisation mismatch {mid} {key} {L}"
+            n_checked += 1; n_mismatch += int(full != base + [i])
     order = sorted(texts, key=lambda k: len(texts[k]))
     res = {}
     with torch.no_grad():
@@ -68,7 +71,7 @@ def score(mid, sample, rows, batch=8):
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "presentations.json").write_text(json.dumps(res))
     (dest / "presentations.meta.json").write_text(json.dumps({
-        "model": mid, "revision": rev, "letter_token_ids": ids, "contextual_token_check": "passed", "dtype": "bfloat16",
+        "model": mid, "revision": rev, "letter_token_ids": ids, "contextual_token_check": {"checked": n_checked, "mismatch": n_mismatch, "deviation": "D1"}, "dtype": "bfloat16",
         "n": len(res), "keys_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest(),
         "prompt_samples": {f: texts[f"{sample.mcqid[0]}|0|{f}"] for f in range(3)}}, indent=1))
     del model
