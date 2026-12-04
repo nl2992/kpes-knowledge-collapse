@@ -49,7 +49,7 @@ def score(mid, sample, rows, batch=8):
                 s, u, _ = render(rows.loc[q], r, f)
                 texts[f"{q}|{r}|{f}"] = chat(tok, s, u)
     # contextual check: prompt + letter must tokenise as the prompt's tokens followed by exactly the letter id
-    for key in list(texts)[:: max(1, len(texts) // 60)]:
+    for key in texts:
         base = tok(texts[key], add_special_tokens=False).input_ids
         for L, i in zip("ABCD", ids):
             full = tok(texts[key] + L, add_special_tokens=False).input_ids

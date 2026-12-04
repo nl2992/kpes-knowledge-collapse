@@ -17,7 +17,7 @@ NB, SEED = 2000, 20261206
 POOL = ["Qwen2.5-1.5B-Instruct", "Qwen2.5-3B-Instruct", "Qwen3-1.7B", "Phi-4-mini-instruct", "SmolLM3-3B"]
 ENS = {"topk": ["Qwen2.5-3B-Instruct", "Qwen3-1.7B", "SmolLM3-3B"], "greedy": ["Phi-4-mini-instruct", "Qwen2.5-3B-Instruct", "SmolLM3-3B"]}
 CAL_ACC = json.load(open(ROOT / "experiments" / "e12_blend_analysis_test_primary.json"))["rules"]["acc"]
-LO, HI = 100 * 0.05 / 3 / 2, 100 - 100 * 0.05 / 3 / 2   # Bonferroni over the three primary hypotheses
+LO, HI = 1.25, 98.75   # primary: 97.5% two-sided (nominal Bonferroni bound 3.75% over three directional claims)
 
 
 def load(dry):
@@ -75,7 +75,7 @@ def main(dry=False):
         w = W * mask
         return (w * v).sum(1) / np.where(w.sum(1) > 0, w.sum(1), np.nan)
 
-    out = {"n_items": n, "dry": dry, "intervals_primary": f"{HI - LO:.2f}% (Bonferroni, 3 primary hypotheses)"}
+    out = {"n_items": n, "dry": dry, "intervals_primary": "97.5% two-sided, endpoints 1.25/98.75"}
     for thr_hi, thr_lo in ((10, 4), (9, 3), (11, 5)):                    # (10,4) is primary
         for name, mem in ENS.items():
             idx = [POOL.index(m) for m in mem]
@@ -93,15 +93,18 @@ def main(dry=False):
             incidental = cov0 & (hi_.sum(0) == 0)
             res["n_covered_P0"] = int(cov0.sum()); res["n_incidental_covered_P0"] = int(incidental.sum())
             res["Q_incidental"] = ci(wmean(qrel, incidental))
+            nocorr = (~np.any([corr[i] for i in idx], axis=0)).reshape(n, 12).mean(1)   # no member correct in the presentation
+            res["Q_rel_unavailable_part"] = ci(wmean(nocorr, single)); res["Q_rel_suppressed_part"] = ci(wmean(qrel - nocorr, single))
+            res["n_templates_reliable_singletons"] = int(len(np.unique(templ[single])))
             res["by_rotation_Q_rel"] = {int(r): ci(wmean(wrong[:, r, :].mean(1), single)) for r in range(4)}
             out[key] = res
-    # H2: newly acquired (greedy only) vs shared coverage at P0, reliable member in the greedy ensemble
+    # H2: acquired (G minus T) vs retained (G and T) coverage at P0; reliability in greedy for acquired, in top-k for retained
     ig, it = [POOL.index(m) for m in ENS["greedy"]], [POOL.index(m) for m in ENS["topk"]]
     cg = np.any([corr[i][:, 0, 0] for i in ig], axis=0); ct = np.any([corr[i][:, 0, 0] for i in it], axis=0)
-    relg = (stab[ig] >= 10 / 12).any(0)
+    relg = (stab[ig] >= 10 / 12).any(0); relt = (stab[it] >= 10 / 12).any(0)
     new, both = cg & ~ct, cg & ct
-    a, b_ = wmean(relg.astype(float), new), wmean(relg.astype(float), both)
-    out["H2_reliable_share"] = {"n_new": int(new.sum()), "n_both": int(both.sum()), "new": ci(a), "both": ci(b_), "diff_new_minus_both": ci(a - b_, prim=True)}
+    a, b_ = wmean(relg.astype(float), new), wmean(relt.astype(float), both)
+    out["H2_reliable_share"] = {"n_acquired": int(new.sum()), "n_retained": int(both.sum()), "n_templates_acquired": int(len(np.unique(templ[new]))), "acquired_greedy": ci(a), "retained_topk": ci(b_), "diff_acquired_minus_retained": ci(a - b_, prim=True)}
     # H3 (E15): US/UK winner share vs members' own wrong answers, on suppressed (item, presentation) pairs, top-k ensemble
     win = plurality(P, ENS["topk"], rank)
     mem_idx = [POOL.index(m) for m in ENS["topk"]]
@@ -114,21 +117,36 @@ def main(dry=False):
             wr = P[i, q] != gold[q]
             mem_us[q] += wr * usuk[q][P[i, q]]
             mem_w[q] += wr
+    sup_c = np.array([bool(supp[cix == c].any()) for c in range(len(uc))])   # frozen country support (observed)
+    drops = {"n": 0}
+
     def country_macro(rot=None, num=None, den=None):
         rr = slice(None) if rot is None else slice(rot, rot + 1)
         m = supp[:, rr, :]
         sa = (m * num[:, rr, :]).sum((1, 2)); sd = (m * den[:, rr, :]).sum((1, 2))
         vals = []
-        for c in range(len(uc)):
+        for c in np.where(sup_c)[0]:
             sel = cix == c
             num_c = (W[:, sel] * sa[sel]).sum(1); den_c = (W[:, sel] * sd[sel]).sum(1)
             vals.append(np.where(den_c > 0, num_c / np.where(den_c > 0, den_c, 1), np.nan))
         v = np.stack(vals, 1)
-        return np.nanmean(v, 1), int((~np.isnan(v[0])).sum())
+        drops["n"] = int(np.isnan(v[1:]).sum())
+        return np.nanmean(v, 1), int(sup_c.sum())
     ones = np.ones((n, 4, 3))
     wsh, nc = country_macro(None, win_us, ones)
+    n_drop = drops["n"]
     msh, _ = country_macro(None, mem_us, mem_w)
-    out["H3"] = {"n_suppressed_pairs": int(supp.sum()), "n_countries_with_suppressed_pairs": nc,
+    # suppressed pairs split into wrong-consensus (two wrong members agree) and three-way tie
+    tie = np.zeros((n, 4, 3), dtype=bool); agree = np.zeros((n, 4, 3), dtype=bool)
+    for q in range(n):
+        for r_ in range(4):
+            for f_ in range(3):
+                if not supp[q, r_, f_]:
+                    continue
+                ans = [P[i, q, r_, f_] for i in mem_idx]
+                wrong_ans = [a_ for a_ in ans if a_ != gold[q]]
+                (agree if len(set(wrong_ans)) == 1 and len(wrong_ans) == 2 else tie)[q, r_, f_] = True
+    out["H3"] = {"n_suppressed_pairs": int(supp.sum()), "n_wrong_consensus_pairs": int(agree.sum()), "n_three_way_tie_pairs": int(tie.sum()), "n_country_drops_in_bootstrap": n_drop, "n_countries_with_suppressed_pairs": nc,
                  "winner_usuk_share": ci(wsh), "member_wrong_usuk_share": ci(msh), "D": ci(wsh - msh, prim=True),
                  "by_rotation_D": {int(r): ci(country_macro(r, win_us, ones)[0] - country_macro(r, mem_us, mem_w)[0]) for r in range(4)}}
     (ROOT / "experiments" / ("e14_analysis_dry.json" if dry else "e14_analysis.json")).write_text(json.dumps(out, indent=1))
@@ -139,4 +157,4 @@ if __name__ == "__main__":
     o = main("--dry" in sys.argv)
     for k in ("topk_10of12_4of12", "greedy_10of12_4of12"):
         print(k, o[k]["n_reliable_singletons"], o[k]["Q_rel"])
-    print("H2", o["H2_reliable_share"]["diff_new_minus_both"]); print("H3", o["H3"]["D"])
+    print("H2", o["H2_reliable_share"]["diff_acquired_minus_retained"]); print("H3", o["H3"]["D"])

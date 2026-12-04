@@ -1,13 +1,13 @@
 {
  "n_items": 640,
  "dry": true,
- "intervals_primary": "98.33% (Bonferroni, 3 primary hypotheses)",
+ "intervals_primary": "97.5% two-sided, endpoints 1.25/98.75",
  "topk_10of12_4of12": {
   "n_reliable_singletons": 10,
   "Q_rel": {
    "est": 0.29999999999999993,
-   "lo": 0.23611111111111108,
-   "hi": 0.3611111111111111,
+   "lo": 0.2416435185185185,
+   "hi": 0.35834935897435904,
    "n_boot_valid": 1999
   },
   "Q_all_items_plurality_wrong": {
@@ -24,6 +24,19 @@
    "hi": 0.34475908858719495,
    "n_boot_valid": 2000
   },
+  "Q_rel_unavailable_part": {
+   "est": 0.06666666666666667,
+   "lo": 0.03571428571428571,
+   "hi": 0.1,
+   "n_boot_valid": 1999
+  },
+  "Q_rel_suppressed_part": {
+   "est": 0.23333333333333334,
+   "lo": 0.16666666666666669,
+   "hi": 0.2878787878787879,
+   "n_boot_valid": 1999
+  },
+  "n_templates_reliable_singletons": 10,
   "by_rotation_Q_rel": {
    "0": {
     "est": 0.2333333333333333,
@@ -73,6 +86,19 @@
    "hi": 0.335660836003408,
    "n_boot_valid": 2000
   },
+  "Q_rel_unavailable_part": {
+   "est": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "n_boot_valid": 0
+  },
+  "Q_rel_suppressed_part": {
+   "est": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "n_boot_valid": 0
+  },
+  "n_templates_reliable_singletons": 0,
   "by_rotation_Q_rel": {
    "0": {
     "est": NaN,
@@ -122,6 +148,19 @@
    "hi": 0.3792021819741113,
    "n_boot_valid": 2000
   },
+  "Q_rel_unavailable_part": {
+   "est": 0.08333333333333333,
+   "lo": 0.08333333333333333,
+   "hi": 0.08333333333333333,
+   "n_boot_valid": 1743
+  },
+  "Q_rel_suppressed_part": {
+   "est": 0.33333333333333337,
+   "lo": 0.3333333333333333,
+   "hi": 0.33333333333333337,
+   "n_boot_valid": 1743
+  },
+  "n_templates_reliable_singletons": 2,
   "by_rotation_Q_rel": {
    "0": {
     "est": 0.16666666666666666,
@@ -171,6 +210,19 @@
    "hi": 0.3841887019230771,
    "n_boot_valid": 2000
   },
+  "Q_rel_unavailable_part": {
+   "est": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "n_boot_valid": 0
+  },
+  "Q_rel_suppressed_part": {
+   "est": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "n_boot_valid": 0
+  },
+  "n_templates_reliable_singletons": 0,
   "by_rotation_Q_rel": {
    "0": {
     "est": NaN,
@@ -220,6 +272,19 @@
    "hi": 0.3156809601626132,
    "n_boot_valid": 2000
   },
+  "Q_rel_unavailable_part": {
+   "est": 0.046296296296296294,
+   "lo": 0.016666666666666666,
+   "hi": 0.07291666666666667,
+   "n_boot_valid": 2000
+  },
+  "Q_rel_suppressed_part": {
+   "est": 0.12962962962962965,
+   "lo": 0.05952380952380953,
+   "hi": 0.21671874999999974,
+   "n_boot_valid": 2000
+  },
+  "n_templates_reliable_singletons": 8,
   "by_rotation_Q_rel": {
    "0": {
     "est": 0.18518518518518517,
@@ -269,6 +334,19 @@
    "hi": 0.3009693389394734,
    "n_boot_valid": 2000
   },
+  "Q_rel_unavailable_part": {
+   "est": 0.023809523809523808,
+   "lo": 0.0,
+   "hi": 0.05555555555555555,
+   "n_boot_valid": 1996
+  },
+  "Q_rel_suppressed_part": {
+   "est": 0.16666666666666666,
+   "lo": 0.05555555555555555,
+   "hi": 0.27534722222222224,
+   "n_boot_valid": 1996
+  },
+  "n_templates_reliable_singletons": 7,
   "by_rotation_Q_rel": {
    "0": {
     "est": 0.23809523809523808,
@@ -297,29 +375,33 @@
   }
  },
  "H2_reliable_share": {
-  "n_new": 39,
-  "n_both": 557,
-  "new": {
+  "n_acquired": 39,
+  "n_retained": 557,
+  "n_templates_acquired": 35,
+  "acquired_greedy": {
    "est": 0.3333333333333333,
    "lo": 0.19226190476190477,
    "hi": 0.48218605990783386,
    "n_boot_valid": 2000
   },
-  "both": {
-   "est": 0.35368043087971274,
-   "lo": 0.31136580474178066,
-   "hi": 0.395716482967021,
+  "retained_topk": {
+   "est": 0.3087971274685817,
+   "lo": 0.26818711344573415,
+   "hi": 0.34845377533459204,
    "n_boot_valid": 2000
   },
-  "diff_new_minus_both": {
-   "est": -0.020347097546379422,
-   "lo": -0.1933236819686262,
-   "hi": 0.16505596028989888,
+  "diff_acquired_minus_retained": {
+   "est": 0.024536205864751637,
+   "lo": -0.1379549658670133,
+   "hi": 0.20170283663704716,
    "n_boot_valid": 2000
   }
  },
  "H3": {
   "n_suppressed_pairs": 1615,
+  "n_wrong_consensus_pairs": 879,
+  "n_three_way_tie_pairs": 736,
+  "n_country_drops_in_bootstrap": 0,
   "n_countries_with_suppressed_pairs": 16,
   "winner_usuk_share": {
    "est": 0.18302735504082418,
@@ -335,8 +417,8 @@
   },
   "D": {
    "est": -0.004289565201371137,
-   "lo": -0.01401259842961197,
-   "hi": 0.005477198672248959,
+   "lo": -0.01359952817611443,
+   "hi": 0.004985017261951719,
    "n_boot_valid": 2000
   },
   "by_rotation_D": {
