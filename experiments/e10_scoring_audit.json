@@ -843,20 +843,20 @@
    "plurality_acc_all_correct": 0.7335233345208407
   },
   "llmrouterbench_flagship|k5": {
-   "strings_with_multiple_members": 2342,
+   "strings_with_multiple_members": 1127,
    "conflicting": 0,
    "conflict_rate": 0.0,
-   "plurality_acc_representative": 0.5680212014134276,
-   "plurality_acc_any_correct": 0.5680212014134276,
-   "plurality_acc_all_correct": 0.5680212014134276
+   "plurality_acc_representative": 0.6511794138670479,
+   "plurality_acc_any_correct": 0.6511794138670479,
+   "plurality_acc_all_correct": 0.6511794138670479
   },
   "llmrouterbench_flagship|k8": {
-   "strings_with_multiple_members": 2814,
-   "conflicting": 2,
-   "conflict_rate": 0.0007107320540156361,
-   "plurality_acc_representative": 0.5375441696113075,
-   "plurality_acc_any_correct": 0.5379858657243817,
-   "plurality_acc_all_correct": 0.5375441696113075
+   "strings_with_multiple_members": 1485,
+   "conflicting": 1,
+   "conflict_rate": 0.0006734006734006734,
+   "plurality_acc_representative": 0.6268763402430307,
+   "plurality_acc_any_correct": 0.6275911365260901,
+   "plurality_acc_all_correct": 0.6268763402430307
   },
   "culturalbench|k5": {
    "strings_with_multiple_members": 269,
