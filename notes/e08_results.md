@@ -1,3 +1,5 @@
+> **Superseded 2026-12-04 (flagship rows).** The LRB-flagship numbers below include SimpleQA, whose records hold the grader verdict, not an answer. Corrected values: see README.md, `reports/external_audit_2026-12-04.md` and `experiments/e08_summary_llmrouterbench_flagship.json` (suppression share 39% at k=8; plurality .634 vs best single .665; no majority-suppression claim for the flagship pool).
+
 # E8 (KPES-4) results: unavailability vs suppression, and aggregation (updated after ARIS round 1, 2026-11-28)
 
 Numbers come from `experiments/e08_summary{,_llmrouterbench,_llmrouterbench_flagship,_llmrouterbench_shared4,_llmrouterbench_flagship_shared4}.json`, produced by `experiments/e08_aggregation.py`. The protocol matches E2–E5:

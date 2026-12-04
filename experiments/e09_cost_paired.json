@@ -14,7 +14,7 @@
   "qwen3-235b-a22b-thinking-2507": 0.009247774728260863
  },
  "budgets": {
-  "0.00426": {
+  "0.004260148459637722": {
    "picks_seed0": [
     [
      "qwen3-235b-a22b-2507"
@@ -43,7 +43,7 @@
     "ci": "shared-question Poisson bootstrap, percentile"
    }
   },
-  "0.0213": {
+  "0.02130074229818861": {
    "picks_seed0": [
     [
      "qwen3-235b-a22b-2507"
@@ -72,10 +72,10 @@
     "ci": "shared-question Poisson bootstrap, percentile"
    }
   },
-  "0.0426": {
+  "0.04260148459637722": {
    "picks_seed0": [
     [
-     "deepseek-r1-0528"
+     "gpt-5"
     ],
     [
      "claude-sonnet-4",
@@ -86,22 +86,22 @@
    ],
    "n_distinct_ensembles": 2,
    "n_distinct_singles": 1,
-   "test_acc_single": 0.5858470335954253,
+   "test_acc_single": 0.6651894210150107,
    "test_acc_ens": 0.5954253037884204,
    "overall": {
-    "gap": 0.009578270192995019,
-    "lo": 0.005248322585118119,
-    "hi": 0.013978915729185092,
+    "gap": -0.0697641172265904,
+    "lo": -0.08094151663935746,
+    "hi": -0.05886363570672877,
     "ci": "shared-question Poisson bootstrap, percentile"
    },
    "worst": {
-    "gap": -0.007870370370370371,
-    "lo": -0.012105471946099346,
-    "hi": 0.004861274522214906,
+    "gap": -0.12175925925925926,
+    "lo": -0.1477123266188422,
+    "hi": -0.09761608166452428,
     "ci": "shared-question Poisson bootstrap, percentile"
    }
   },
-  "0.04686": {
+  "0.04686163305601495": {
    "picks_seed0": [
     [
      "gpt-5"
@@ -129,7 +129,7 @@
     "ci": "shared-question Poisson bootstrap, percentile"
    }
   },
-  "0.0852": {
+  "0.08520296919275444": {
    "picks_seed0": [
     [
      "gpt-5"
@@ -157,7 +157,7 @@
     "ci": "shared-question Poisson bootstrap, percentile"
    }
   },
-  "0.1278": {
+  "0.12780445378913166": {
    "picks_seed0": [
     [
      "gpt-5"
@@ -185,7 +185,7 @@
     "ci": "shared-question Poisson bootstrap, percentile"
    }
   },
-  "0.17041": {
+  "0.17040593838550888": {
    "picks_seed0": [
     [
      "gpt-5"

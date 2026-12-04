@@ -1,3 +1,5 @@
+> **Superseded 2026-12-04 (flagship rows).** The LRB-flagship numbers below include SimpleQA, whose records hold the grader verdict, not an answer. Corrected values: see README.md, `reports/external_audit_2026-12-04.md` and `experiments/e08_summary_llmrouterbench_flagship.json` (suppression share 39% at k=8; plurality .634 vs best single .665; no majority-suppression claim for the flagship pool).
+
 # Pivoted Paper 3: claims under review (ARIS auto-review-loop, revised for round 2)
 
 **Working title:** *Present but Outvoted: Unavailability vs Suppression in LLM Ensembles*

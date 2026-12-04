@@ -91,9 +91,9 @@ for m in Fm:
     for f in root.rglob(f"{m}/*.json"):
         meta = json.loads(f.read_text(encoding="utf-8"))
         ds = f.relative_to(root).parts[0]
-        if meta.get("counts", 0) > best.get(ds, (0, 0))[0]:
+        if ds in [str(x) for x in fl.group_names] and meta.get("counts", 0) > best.get(ds, (0, 0))[0]:
             best[ds] = (meta["counts"], meta["cost"])
-    cost[m] = sum(v[1] for v in best.values()) / max(1, sum(v[0] for v in best.values()))
+    cost[m] = sum(v[1] for v in best.values()) / max(1, sum(v[0] for v in best.values()))  # retained datasets only
 acc_f = 1 - fl.E.mean(0)
 res9 = []
 for k in (1, 2, 3, 4, 5):

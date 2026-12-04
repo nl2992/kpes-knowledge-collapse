@@ -1,6 +1,8 @@
 #!/bin/bash
 # Re-run every analysis that touches the LRB flagship pool after excluding simpleqa (grader-letter "predictions").
-set -x
+set -ex
+cd "$(dirname "$0")/.."
+rm -f data/processed/llmrouterbench_flagship_bench.npz  # force rebuild so exclusions apply
 cd "$(dirname "$0")/.."
 export PYTHONPATH=src
 python experiments/e02_e04_selection.py --bench llmrouterbench_flagship
