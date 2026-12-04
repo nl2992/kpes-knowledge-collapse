@@ -1,11 +1,11 @@
 # E14/E15 confirmatory results (frozen protocol v2, `reports/confirmatory_protocol_v2.md`)
 
-Run 2026-12-04. 640 items (190 templates, 16 countries), five models, 12 presentations (4 cyclic rotations x 3 prompt formulations), 38,400 local forward passes, no API calls. Logit hashes: `experiments/blend/e14_logit_hashes.txt`, committed before the analysis. Intervals are 97.5% template-cluster percentile intervals (2,000 Poisson-bootstrap replicates, seed 20261206). Output: `experiments/e14_analysis.json`. Deviation D1 (token check recorded, not asserted; all 30,720 checks per model mismatch by design) is in `reports/protocol_deviations.md`. Qwen2.5-1.5B was scored with full logits and batch 8, the other four with `logits_to_keep=1` and batch 8 after an out-of-memory restart; this can change bf16 logits in the last digits only.
+Run 2026-12-04. 640 items (190 templates, 16 countries), five models, 12 presentations (4 cyclic rotations x 3 prompt formulations), 38,400 local forward passes, no API calls. Logit hashes: `experiments/blend/e14_logit_hashes.txt`, committed before the analysis. Primary decision intervals (H1 Q_rel, H2 difference, H3 D) are 97.5% template-cluster percentile intervals; all other reported intervals (decomposition, secondary thresholds, rotations, individual shares) are 95% (2,000 Poisson-bootstrap replicates, seed 20261206). Output: `experiments/e14_analysis.json`. Deviation D1 (token check recorded, not asserted; all 30,720 checks per model mismatch by design) is in `reports/protocol_deviations.md`. Qwen2.5-1.5B was scored with full logits and batch 8, the other four with `logits_to_keep=1` and batch 8 after an out-of-memory restart; the effect of this difference on logits was not measured; Qwen2.5-1.5B is in neither frozen ensemble. The frozen abort-on-mismatch rule was waived (D1).
 
 ## H1 (top-k ensemble, reliable singletons): supported, narrowly
 - 26 reliable singletons from 23 templates (gate: at least 20). Q_rel = .622, 97.5% CI [.513, .726]; lower bound > .50, so the rule is met by 1.3 points.
 - Decomposition: reliable member itself wrong .074 [.048, .103]; correct member outvoted .548 [.442, .644]. Almost all of Q_rel is suppression proper.
-- Secondary (not rescue, all labelled secondary): thresholds 9/3: 29 singletons, Q_rel .678 [.598, .770]; 11/5: 22 singletons, .606 [.534, .681]. Greedy ensemble, 10/4: 27 singletons, .617 [.511, .710]; greedy 11/5: .535 [.435, .618] (lower bound below .50). By rotation the top-k estimate is .58-.65 and every rotation interval includes values below .50 (n is small).
+- Secondary (not rescue, all labelled secondary): thresholds 9/3: 29 singletons, Q_rel .678 [.598, .770]; 11/5: 22 singletons, .606 [.534, .681]. Greedy ensemble, 10/4: 27 singletons, .617 [.511, .710]; greedy 11/5: .535 [.435, .618] (lower bound below .50). By rotation (secondary, 95%) the top-k estimate is .58-.65 and three of four rotation intervals include values below .50 (n is small).
 - Incidental coverage, top-k (covered at P0, no reliable member): 123 items, plurality wrong in .673 [.632, .713] of presentations.
 
 ## H2 (acquired versus retained coverage): supported as a descriptive contrast
@@ -15,11 +15,11 @@ Run 2026-12-04. 640 items (190 templates, 16 countries), five models, 12 present
 ## H3 (US/UK tag in the tie-break among suppressed pairs): not supported
 - 1,202 suppressed (item, presentation) pairs, all 16 countries supported, 0 bootstrap country drops. 847 pairs are wrong-consensus (D contribution zero by construction) and 355 are three-way ties.
 - Winner US/UK share .222 [.169, .274]; member-wrong US/UK share .212 [.164, .260]; D = +.010 [-.010, +.029]. The lower bound is below 0, so H3 is not supported. By rotation D = +.010, +.017, -.005, +.021, all intervals include 0.
-- Consequence: the BLEnD e12 observation (24.4% against 18.4% US/UK winners) does not carry over once options are rotated. It was most likely position-linked, as the e12 gold-letter concentration at A and B suggested.
+- Consequence: the prespecified contrast is not supported. It does not establish the explanation for the e12 excess (24.4% against 18.4%), which compared winners with a uniform-distractor benchmark, not with members' wrong answers.
 
 ## Claims allowed
 - Reliable answer production is lost to plurality: when exactly one member reliably answers (>= 10/12 presentations) and the others are reliably wrong, plurality is wrong in 62% of presentations, 55 points of it with a correct member outvoted. Conditional on the frozen k = 3 ensembles and this five-model pool.
 - Greedy coverage selection adds mostly unreliable coverage (about 12% of acquired items have a reliable member, against 79% for retained items).
-- No evidence for a US/UK preference in the suppression tie-break; not a claim of absence (CI upper .029).
+- No evidence of a US/UK preference in the suppression tie-break; not a claim of absence (CI upper .029).
 ## Claims not allowed
 - Anything about cultural homogenisation, cross-lingual behaviour or larger models. The margin on H1 is small (lower bound .513) and sensitive to the reliability thresholds on the greedy ensemble.
