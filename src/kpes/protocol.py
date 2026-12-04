@@ -86,6 +86,27 @@ def covered(b: Bench, S) -> np.ndarray:
     return (b.E[:, list(S)] == 0).any(axis=1).astype(float)
 
 
+def selectable(b: Bench, S) -> np.ndarray:
+    """(n, |S|) bool: member gave a valid, voteable answer (code >= 0 and not the invalid code)."""
+    c = b.codes[:, list(S)]
+    ok = c >= 0
+    if b.invalid >= 0:
+        ok &= c != b.invalid
+    return ok
+
+
+def covered_eligible(b: Bench, S) -> np.ndarray:
+    """Oracle coverage restricted to correct answers an aggregator could actually select."""
+    S = list(S)
+    return ((b.E[:, S] == 0) & selectable(b, S)).any(axis=1).astype(float)
+
+
+def three_stage(b: Bench, S, acc: np.ndarray) -> dict:
+    """1-A = (1-C_raw) + (C_raw-C_elig) + (C_elig-A); the middle term is interface/parsing loss."""
+    raw, elig = covered(b, S).mean(), covered_eligible(b, S).mean()
+    return {"unavailable": 1 - raw, "parsing_loss": raw - elig, "suppressed": elig - float(np.mean(acc)), "error": 1 - float(np.mean(acc))}
+
+
 def vote_correct(b: Bench, S, rank_acc: np.ndarray) -> np.ndarray:
     """Plurality vote; ties broken by the best-ranked (calibration accuracy) member."""
     S = sorted(S, key=lambda m: -rank_acc[m])
@@ -122,6 +143,12 @@ def answer_correct(b: Bench, pred: np.ndarray, S=None, rank_acc=None) -> np.ndar
         out[hit] = 1.0 - b.E[hit, m]
         done |= hit
     return out
+
+
+def group_means_strict(x: np.ndarray, g: np.ndarray, G: int) -> np.ndarray:
+    """Per-group mean with NaN for groups with no observations (never a silent zero)."""
+    c = np.bincount(g, minlength=G).astype(float)
+    return np.where(c > 0, np.bincount(g, weights=x, minlength=G) / np.maximum(c, 1), np.nan)
 
 
 def group_means(x: np.ndarray, g: np.ndarray, G: int) -> np.ndarray:
