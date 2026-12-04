@@ -63,7 +63,7 @@ def score(mid, sample, rows, batch=8):
         for s in range(0, len(order), batch):
             chunk = order[s:s + batch]
             enc = tok([texts[k] for k in chunk], return_tensors="pt", padding=True).to("cuda")
-            lg = model(**enc).logits[:, -1, ids].float().cpu().numpy()
+            lg = model(**enc, logits_to_keep=1).logits[:, -1, ids].float().cpu().numpy()
             for k, v in zip(chunk, lg):
                 res[k] = v.tolist()
     assert len(res) == len(texts) == len(sample) * 12
