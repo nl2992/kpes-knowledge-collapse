@@ -1,0 +1,283 @@
+{
+ "protocol": "80/20 split by subject, 5 seeds, test metrics averaged over seeds; random_k = mean of 20 draws",
+ "table": {
+  "2": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5898409893992933,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5700704503232104
+   },
+   "exact_coverage": {
+    "cov_overall": 0.6899293286219081,
+    "cov_worst": 0.29814814814814816,
+    "cov_worst5": 0.6450223051174891,
+    "vote_overall": 0.5904593639575972,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5797371169898771
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.6899293286219081,
+    "cov_worst": 0.29814814814814816,
+    "cov_worst5": 0.6450223051174891,
+    "vote_overall": 0.5904593639575972,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5797371169898771
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.6899293286219081,
+    "cov_worst": 0.29814814814814816,
+    "cov_worst5": 0.6450223051174891,
+    "vote_overall": 0.5904593639575972,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5797371169898771
+   },
+   "random_k": {
+    "cov_overall": 0.5610203180212014,
+    "cov_worst": 0.18006944444444445,
+    "cov_worst5": 0.4899519906583021,
+    "vote_overall": 0.5024558303886926,
+    "vote_worst": 0.13542129629629632,
+    "vote_worst5": 0.4277552463115665
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.6930212014134275,
+    "cov_worst": 0.36157407407407405,
+    "cov_worst5": 0.6618878325576487,
+    "vote_overall": 0.5903710247349824,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5780704503232104
+   }
+  },
+  "3": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5898409893992933,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5700704503232104
+   },
+   "exact_coverage": {
+    "cov_overall": 0.7467314487632508,
+    "cov_worst": 0.3800925925925926,
+    "cov_worst5": 0.7002100644188555,
+    "vote_overall": 0.6058303886925795,
+    "vote_worst": 0.24212962962962964,
+    "vote_worst5": 0.5845491486747412
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.7467314487632508,
+    "cov_worst": 0.3800925925925926,
+    "cov_worst5": 0.7002100644188555,
+    "vote_overall": 0.6058303886925795,
+    "vote_worst": 0.24212962962962964,
+    "vote_worst5": 0.5845491486747412
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.704416961130742,
+    "cov_worst": 0.3277777777777778,
+    "cov_worst5": 0.6599908302818338,
+    "vote_overall": 0.5379858657243817,
+    "vote_worst": 0.21574074074074073,
+    "vote_worst5": 0.5364036276064575
+   },
+   "random_k": {
+    "cov_overall": 0.6297040636042402,
+    "cov_worst": 0.2481435185185185,
+    "cov_worst5": 0.5669482451061861,
+    "vote_overall": 0.49631625441696114,
+    "vote_worst": 0.1458148148148148,
+    "vote_worst5": 0.44609403067835113
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.7467314487632508,
+    "cov_worst": 0.3800925925925926,
+    "cov_worst5": 0.7002100644188555,
+    "vote_overall": 0.6058303886925795,
+    "vote_worst": 0.24212962962962964,
+    "vote_worst5": 0.5845491486747412
+   }
+  },
+  "5": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5898409893992933,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5700704503232104
+   },
+   "exact_coverage": {
+    "cov_overall": 0.7702296819787986,
+    "cov_worst": 0.42638888888888893,
+    "cov_worst5": 0.7229561421131292,
+    "vote_overall": 0.55839222614841,
+    "vote_worst": 0.2125,
+    "vote_worst5": 0.5531127048918354
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.7704946996466431,
+    "cov_worst": 0.41990740740740745,
+    "cov_worst5": 0.7260283954337593,
+    "vote_overall": 0.5675795053003534,
+    "vote_worst": 0.20277777777777778,
+    "vote_worst5": 0.5542709323738992
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.7634275618374559,
+    "cov_worst": 0.4083333333333333,
+    "cov_worst5": 0.7172097407519017,
+    "vote_overall": 0.5363957597173145,
+    "vote_worst": 0.1935185185185185,
+    "vote_worst5": 0.5410192987689495
+   },
+   "random_k": {
+    "cov_overall": 0.7085424028268552,
+    "cov_worst": 0.34954629629629624,
+    "cov_worst5": 0.6533252657823152,
+    "vote_overall": 0.5073851590106007,
+    "vote_worst": 0.15717592592592594,
+    "vote_worst5": 0.4850330696513021
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.7705830388692579,
+    "cov_worst": 0.4208333333333334,
+    "cov_worst5": 0.726167337844378,
+    "vote_overall": 0.566696113074205,
+    "vote_worst": 0.2050925925925926,
+    "vote_worst5": 0.557632739267498
+   }
+  },
+  "8": {
+   "best_single": {
+    "cov_overall": 0.5898409893992933,
+    "cov_worst": 0.2675925925925926,
+    "cov_worst5": 0.5700704503232104,
+    "vote_overall": 0.5898409893992933,
+    "vote_worst": 0.2675925925925926,
+    "vote_worst5": 0.5700704503232104
+   },
+   "exact_coverage": {
+    "cov_overall": 0.7908127208480565,
+    "cov_worst": 0.4638888888888889,
+    "cov_worst5": 0.7403059489783184,
+    "vote_overall": 0.5369257950530035,
+    "vote_worst": 0.17222222222222222,
+    "vote_worst5": 0.5304544381435925
+   },
+   "greedy_coverage": {
+    "cov_overall": 0.791696113074205,
+    "cov_worst": 0.4666666666666667,
+    "cov_worst5": 0.7411435635427225,
+    "vote_overall": 0.538339222614841,
+    "vote_worst": 0.17731481481481481,
+    "vote_worst5": 0.5308062899954443
+   },
+   "pairwise_diverse": {
+    "cov_overall": 0.7896643109540636,
+    "cov_worst": 0.4546296296296296,
+    "cov_worst5": 0.7377872249972351,
+    "vote_overall": 0.5207597173144876,
+    "vote_worst": 0.15833333333333335,
+    "vote_worst5": 0.5060300203636231
+   },
+   "random_k": {
+    "cov_overall": 0.7648674911660778,
+    "cov_worst": 0.4256481481481481,
+    "cov_worst5": 0.708734359225675,
+    "vote_overall": 0.5079681978798587,
+    "vote_worst": 0.14828703703703705,
+    "vote_worst5": 0.4874844292047026
+   },
+   "topk_accuracy": {
+    "cov_overall": 0.7894876325088339,
+    "cov_worst": 0.461574074074074,
+    "cov_worst5": 0.7408892287899218,
+    "vote_overall": 0.5385159010600706,
+    "vote_worst": 0.175462962962963,
+    "vote_worst5": 0.5292786028748525
+   }
+  }
+ },
+ "O2": {
+  "2": {
+   "coverage_method": "greedy_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": -0.06342592592592591,
+    "lo": -0.0763888888888889,
+    "hi": -0.05046296296296295
+   },
+   "overall_cov_gain": {
+    "gap": -0.0030918727915194345,
+    "lo": -0.008836130742049485,
+    "hi": 0.0032707597173145084
+   },
+   "vote_overall_change": {
+    "gap": 8.833922261484162e-05,
+    "lo": -0.00017667844522968325,
+    "hi": 0.00035556537102475656
+   },
+   "pass_2pp": false
+  },
+  "3": {
+   "coverage_method": "greedy_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "overall_cov_gain": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "vote_overall_change": {
+    "gap": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "pass_2pp": false
+  },
+  "5": {
+   "coverage_method": "exact_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": 0.005555555555555547,
+    "lo": -0.0018518518518518489,
+    "hi": 0.0125
+   },
+   "overall_cov_gain": {
+    "gap": -0.0003533568904593665,
+    "lo": -0.0029151943462897515,
+    "hi": 0.0020340106007067254
+   },
+   "vote_overall_change": {
+    "gap": -0.008303886925795067,
+    "lo": -0.012014134275618394,
+    "hi": -0.00459363957597172
+   },
+   "pass_2pp": false
+  },
+  "8": {
+   "coverage_method": "greedy_coverage",
+   "worst_cov_gain_over_topk": {
+    "gap": 0.005092592592592604,
+    "lo": -0.001388888888888884,
+    "hi": 0.011111111111111117
+   },
+   "overall_cov_gain": {
+    "gap": 0.0022084805653710404,
+    "lo": 0.00026501766784450267,
+    "hi": 0.004063604240282693
+   },
+   "vote_overall_change": {
+    "gap": -0.00017667844522966102,
+    "lo": -0.0032685512367490953,
+    "hi": 0.0026523851590105948
+   },
+   "pass_2pp": false
+  }
+ }
+}

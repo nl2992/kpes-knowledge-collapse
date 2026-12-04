@@ -47,10 +47,14 @@ def load_bench(name: str = "helm_mmlu") -> Bench:
         z = np.load(cache, allow_pickle=True)
         return Bench(z["E"], z["codes"], z["gold"], z["g"], list(z["group_names"]), list(z["models"]),
                      int(z["invalid"]) if "invalid" in z else 4)
-    if name in ("llmrouterbench", "llmrouterbench_flagship"):
+    if name in ("llmrouterbench", "llmrouterbench_flagship", "llmrouterbench_flagship_simpleqa"):
         from kpes.data import LRB_FLAGSHIP, load_llmrouterbench
+        # simpleqa records store the grader's verdict letter (A correct / B incorrect / C not attempted) in
+        # `prediction`, not the model's answer, so answer voting over it is meaningless: the flagship pool excludes it.
+        # The "_simpleqa" name keeps the earlier (invalid for voting) pool for the record only.
         E, codes, gold, groups, models, _ = load_llmrouterbench(
-            pool_models=LRB_FLAGSHIP if name.endswith("flagship") else None)
+            pool_models=LRB_FLAGSHIP if "flagship" in name else None,
+            exclude_datasets=("simpleqa",) if name == "llmrouterbench_flagship" else ())
         names, g = np.unique(groups, return_inverse=True)
         cache.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(cache, E=E, codes=codes, gold=gold, g=g, group_names=names, models=np.array(models), invalid=-1)

@@ -59,7 +59,8 @@ def load_helm_mmlu(path: Path | None = None, min_coverage: float = 0.99) -> Erro
     )
 
 
-def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20, pool_models: list | None = None, norm=None):
+def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 20, pool_models: list | None = None, norm=None,
+                        exclude_datasets: tuple = ()):
     """LLMRouterBench JSON results -> (E, codes, gold, groups, models) on the model pool that
     appears in every binary-scored dataset (groups = datasets). Answer codes index the
     distinct normalised prediction strings of each question; -1 = empty/unparseable."""
@@ -73,6 +74,8 @@ def load_llmrouterbench(base: Path | None = None, min_models_per_dataset: int = 
         files["/".join(rel[:-2])][rel[-2]] = f
     data = {}
     for ds, ms in files.items():
+        if ds.split("/")[0] in exclude_datasets:
+            continue
         if pool_models is not None:
             if not set(pool_models) <= set(ms):
                 continue

@@ -1,0 +1,878 @@
+{
+ "A": {
+  "helm_mmlu": {
+   "topk|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   }
+  },
+  "llmrouterbench": {
+   "topk|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   }
+  },
+  "llmrouterbench_flagship": {
+   "topk|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   }
+  },
+  "culturalbench": {
+   "topk|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k5|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "topk|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|plurality": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|acc_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|discipline_competence": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dawid_skene": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|dependence_adjusted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_logistic": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|stacked_discipline": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|subject_exp_weighted": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   },
+   "greedy_cov|k8|group_routing": {
+    "novel_rate": 0.0,
+    "novel_equals_gold": 0.0,
+    "all_members_invalid": 0.0
+   }
+  }
+ },
+ "B": {
+  "helm_mmlu|k5": {
+   "strings_with_multiple_members": 3042,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.8885724457102172,
+   "plurality_acc_any_correct": 0.8885724457102172,
+   "plurality_acc_all_correct": 0.8885724457102172
+  },
+  "helm_mmlu|k8": {
+   "strings_with_multiple_members": 3324,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.8928444286222855,
+   "plurality_acc_any_correct": 0.8928444286222855,
+   "plurality_acc_all_correct": 0.8928444286222855
+  },
+  "llmrouterbench|k5": {
+   "strings_with_multiple_members": 2733,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.7356608478802993,
+   "plurality_acc_any_correct": 0.7356608478802993,
+   "plurality_acc_all_correct": 0.7356608478802993
+  },
+  "llmrouterbench|k8": {
+   "strings_with_multiple_members": 3337,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.7335233345208407,
+   "plurality_acc_any_correct": 0.7335233345208407,
+   "plurality_acc_all_correct": 0.7335233345208407
+  },
+  "llmrouterbench_flagship|k5": {
+   "strings_with_multiple_members": 2342,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.5680212014134276,
+   "plurality_acc_any_correct": 0.5680212014134276,
+   "plurality_acc_all_correct": 0.5680212014134276
+  },
+  "llmrouterbench_flagship|k8": {
+   "strings_with_multiple_members": 2814,
+   "conflicting": 2,
+   "conflict_rate": 0.0007107320540156361,
+   "plurality_acc_representative": 0.5375441696113075,
+   "plurality_acc_any_correct": 0.5379858657243817,
+   "plurality_acc_all_correct": 0.5375441696113075
+  },
+  "culturalbench|k5": {
+   "strings_with_multiple_members": 269,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.9020408163265307,
+   "plurality_acc_any_correct": 0.9020408163265307,
+   "plurality_acc_all_correct": 0.9020408163265307
+  },
+  "culturalbench|k8": {
+   "strings_with_multiple_members": 381,
+   "conflicting": 0,
+   "conflict_rate": 0.0,
+   "plurality_acc_representative": 0.9102040816326531,
+   "plurality_acc_any_correct": 0.9102040816326531,
+   "plurality_acc_all_correct": 0.9102040816326531
+  }
+ }
+}
