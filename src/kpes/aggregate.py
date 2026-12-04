@@ -101,7 +101,9 @@ def weighted_vote(b: Bench, S, W: np.ndarray, rank_acc) -> np.ndarray:
         col = np.where(_valid(b, m), b.codes[:, m], C)
         score[rows, col] += W[:, j] + 1e-9 * 0.5 ** r  # tiny rank term breaks exact ties
     score[:, C] = -np.inf
-    return score.argmax(1)
+    pred = score.argmax(1)
+    pred[~np.stack([_valid(b, m) for m in S], 1).any(1)] = -1   # explicit abstention: no member gave a valid answer
+    return pred
 
 
 def correct_of(b: Bench, pred, S=None, rank_acc=None) -> np.ndarray:
