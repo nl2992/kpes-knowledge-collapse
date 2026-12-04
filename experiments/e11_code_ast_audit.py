@@ -44,7 +44,7 @@ def norm_ast(p: str) -> str:
 
 
 def build(pool, norm):
-    E, codes, gold, groups, models, qids = load_llmrouterbench(pool_models=pool, norm=norm)
+    E, codes, gold, groups, models, qids = load_llmrouterbench(pool_models=pool, norm=norm, exclude_datasets=("simpleqa",) if pool is not None else ())
     names, g = np.unique(groups, return_inverse=True)
     return Bench(E, codes, gold, g, list(names), models, -1)
 
