@@ -9,6 +9,7 @@ Shared code: `style.py` (PALETTE, `apply_publication_style`, `finalize_figure`, 
 All numbers are read from the tracked JSON summaries in `experiments/`; nothing is typed by hand.
 
 Lessons taken from the figures4papers schematics (ImmunoStruct, RNAGenScape, VIGIL, Dispersion):
+- Fig 1 was redrawn on 2026-12-04 after viewing the VIGIL teaser, Dispersion motivation, ImmunoStruct and RNAGenScape images: one worked example (a BLEnD-style question, five model glyphs, vote tally, verdict card), gradient block arrows, bold monospace key words, speech-bubble card, a tinted headline pill; the pipeline panel moved to the caption.
 - one left-to-right flow per row, rounded pastel boxes with a darker outline, block arrows between stages;
 - a coloured bold title over each component instead of a legend;
 - panel letters (a, b) in bold at the top-left;

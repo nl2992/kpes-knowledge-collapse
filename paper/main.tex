@@ -51,7 +51,7 @@ One response is to ensemble \emph{different} models, chosen for complementarity 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_schematic.pdf}
-\caption{\textbf{(a)} The pipeline we study. A selector picks $k$ models from the pool, every member answers a question $q$, and an aggregator turns their answers into one. Selectors and aggregators are fit on a calibration split and scored on held-out questions. \textbf{(b)} The error split. An ensemble error is \emph{unavailable} when no member is right and \emph{suppressed} when some member is right but the aggregate is not. Under plurality vote, a suppressed answer is outvoted by a wrong answer, fragmented across distinct correct strings (e.g.\ two correct programs), or loses a tie.}
+\caption{\textbf{(a)} The question we ask, on one BLEnD-style item. A selector picks $k$ models from the pool, every member answers, and an aggregator turns the answers into one; here plurality returns B and loses the correct C that one member gave. Selectors and aggregators are fit on a calibration split and scored on held-out questions. \textbf{(b)} The error split. An ensemble error is \emph{unavailable} when no member is right and \emph{suppressed} when some member is right but the aggregate is not. Under plurality vote, a suppressed answer is outvoted by a wrong answer, fragmented across distinct correct strings (e.g.\ two correct programs), or loses a tie. The example is illustrative.}
 \label{fig:schematic}
 \end{figure*}
 
