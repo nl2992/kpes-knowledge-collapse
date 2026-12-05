@@ -1,0 +1,50 @@
+{
+ "helm_mmlu": {
+  "cond_suppression": {
+   "coef_coverage": -0.21463707663347215,
+   "coef_best": -0.09840595619797901,
+   "coef_mean": -0.29227291133954936
+  },
+  "plurality_acc": {
+   "coef_coverage": 1.0618523861380305,
+   "coef_best": 0.08369618518521627,
+   "coef_mean": 0.2617350023633797
+  },
+  "mean_item_gain_vs_best": 0.027091012676256944,
+  "mean_item_loss_vs_best": 0.041830490670844614,
+  "mean_plurality_minus_best": -0.014739477994587673,
+  "corr_coverage_best": 0.9470279894131927
+ },
+ "llmrouterbench": {
+  "cond_suppression": {
+   "coef_coverage": 0.8728506754227379,
+   "coef_best": -0.9228922144072966,
+   "coef_mean": -0.10867850645869581
+  },
+  "plurality_acc": {
+   "coef_coverage": 0.1730369705531435,
+   "coef_best": 0.6865693008847562,
+   "coef_mean": 0.0888396606785389
+  },
+  "mean_item_gain_vs_best": 0.03222437860551243,
+  "mean_item_loss_vs_best": 0.021723630795527384,
+  "mean_plurality_minus_best": 0.010500747809985032,
+  "corr_coverage_best": 0.9278876737153557
+ },
+ "llmrouterbench_flagship": {
+  "cond_suppression": {
+   "coef_coverage": 0.7144656685641616,
+   "coef_best": -0.7663553499849416,
+   "coef_mean": 0.0453272214615455
+  },
+  "plurality_acc": {
+   "coef_coverage": 0.4305958598247366,
+   "coef_best": 0.5067863206368965,
+   "coef_mean": -0.04411435324889473
+  },
+  "mean_item_gain_vs_best": 0.020266232837528604,
+  "mean_item_loss_vs_best": 0.015741025457665904,
+  "mean_plurality_minus_best": 0.004525207379862694,
+  "corr_coverage_best": 0.9722696366295049
+ }
+}
