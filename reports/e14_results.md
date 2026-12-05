@@ -23,3 +23,10 @@ Run 2026-12-04. 640 items (190 templates, 16 countries), five models, 12 present
 - No evidence of a US/UK preference in the suppression tie-break; not a claim of absence (CI upper .029).
 ## Claims not allowed
 - Anything about cultural homogenisation, cross-lingual behaviour or larger models. The margin on H1 is small (lower bound .513) and sensitive to the reliability thresholds on the greedy ensemble.
+
+## H2 sensitivity (secondary, post-hoc, added after the mock review; `experiments/e14_h2_sensitivity.py`)
+The review noted that acquired items are classified on presentation P0 and that H2 also compares different ensembles. Reliability was re-measured on the 11 presentations other than P0 (reliable = at least 10 of 11 correct), and with the same ensemble for both cohorts (97.5% intervals):
+- mixed ensembles (as H2): acquired-minus-retained -.612 [-.735, -.458];
+- greedy ensemble for both cohorts: acquired .115 vs retained .716, difference -.600 [-.723, -.445];
+- top-k ensemble for both cohorts: acquired .038 vs retained .728, difference -.689 [-.771, -.569].
+The H2 verdict does not depend on the P0 classification or on the choice of ensemble. It remains descriptive, with 26 acquired items.
