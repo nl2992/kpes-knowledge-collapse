@@ -21,3 +21,11 @@ Free-text plurality needs answer-equivalence classes defined independently of co
 
 ## Non-claims
 A pilot measures feasibility only. Matching error is expected to be language-dependent, so cross-language comparisons of retention require the manual audit first.
+
+## v2 amendments after the failed pilot (2026-12-05; Codex review pending, no run authorised)
+Pilot v1 failed its gate (`reports/e16_pilot.md`: match 8.4%, 38% truncated, 7 of 16 countries at zero). Changes for a second pilot, same 200 questions and model so that only the prompt and decoding differ:
+1. Prompt: a fixed system line plus three worked examples per language written in the question's language, each ending in a bare one-to-three-word answer; examples come from BLEnD questions outside the 200-item sample and are listed in the protocol file before running.
+2. Decoding: `max_new_tokens = 48`, stop at the first newline, greedy.
+3. Matching: primary stays strict normalised equality. A secondary containment match is reported alongside (token-boundary for space-delimited scripts, plain substring for Chinese, Korean and Ge'ez; numeric gold requires whole-answer equality), clearly labelled secondary and used only to size the equality rule's miss rate in the manual audit.
+4. Gate unchanged, plus: truncation under 10% and no country at zero matches without a stated reason.
+5. If pilot v2 also fails, E16 is dropped from the paper plan and recorded as a limitation, not retried with a larger model without a new budget decision.
