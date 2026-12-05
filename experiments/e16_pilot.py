@@ -64,7 +64,7 @@ def run():
         n = len(out[0]) - enc.input_ids.shape[1]
         res.append({"country": r.country, "id": r.id, "gen": g, "match": norm(first) in set(r.gold), "empty": not g.strip(), "truncated": n >= 24})
     d = pd.DataFrame(res); d.to_json(OUT / "generations.json", orient="records", force_ascii=False, indent=1)
-    print("n", len(d), "seconds", round(time.time() - t0), "match", d.match.mean(), "empty", d.empty.mean(), "trunc", d.truncated.mean())
+    print("n", len(d), "seconds", round(time.time() - t0), "match", d.match.mean(), "empty", d["empty"].mean(), "trunc", d.truncated.mean())
     print(d.groupby("country").match.mean().round(2).to_dict())
 
 
