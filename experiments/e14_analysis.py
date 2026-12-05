@@ -13,6 +13,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e14_presentations import ROOT, load_rows, render  # noqa: E402
 
+import os
+VARIANT = os.environ.get("E14_VARIANT", "frozen")
+E14DIR = "e14" if VARIANT == "frozen" else "e14_natural"
 NB, SEED = 2000, 20261206
 POOL = ["Qwen2.5-1.5B-Instruct", "Qwen2.5-3B-Instruct", "Qwen3-1.7B", "Phi-4-mini-instruct", "SmolLM3-3B"]
 ENS = {"topk": ["Qwen2.5-3B-Instruct", "Qwen3-1.7B", "SmolLM3-3B"], "greedy": ["Phi-4-mini-instruct", "Qwen2.5-3B-Instruct", "SmolLM3-3B"]}
@@ -30,7 +33,7 @@ def load(dry):
     rng = np.random.default_rng(0)
     P = np.zeros((len(POOL), n, 4, 3), dtype=int)                       # original option chosen
     for mi, m in enumerate(POOL):
-        L = None if dry else json.load(open(ROOT / "data" / "raw" / "blend" / "e14" / m / "presentations.json"))
+        L = None if dry else json.load(open(ROOT / "data" / "raw" / "blend" / E14DIR / m / "presentations.json"))
         for qi, q in enumerate(s.mcqid):
             for r in range(4):
                 for f in range(3):
@@ -149,7 +152,7 @@ def main(dry=False):
     out["H3"] = {"n_suppressed_pairs": int(supp.sum()), "n_wrong_consensus_pairs": int(agree.sum()), "n_three_way_tie_pairs": int(tie.sum()), "n_country_drops_in_bootstrap": n_drop, "n_countries_with_suppressed_pairs": nc,
                  "winner_usuk_share": ci(wsh), "member_wrong_usuk_share": ci(msh), "D": ci(wsh - msh, prim=True),
                  "by_rotation_D": {int(r): ci(country_macro(r, win_us, ones)[0] - country_macro(r, mem_us, mem_w)[0]) for r in range(4)}}
-    (ROOT / "experiments" / ("e14_analysis_dry.json" if dry else "e14_analysis.json")).write_text(json.dumps(out, indent=1))
+    (ROOT / "experiments" / ("e14_analysis_dry.json" if dry else ("e14_analysis.json" if VARIANT == "frozen" else "e14_analysis_natural.json"))).write_text(json.dumps(out, indent=1))
     return out
 
 
