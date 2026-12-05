@@ -18,7 +18,8 @@ from e14_presentations import ROOT, load_rows, render  # noqa: E402
 from e12_blend_score import DATE, MODELS, cached_revision  # noqa: E402
 
 import os
-VARIANT = os.environ.get("E14_VARIANT", "frozen")          # "natural": prefix ends "Answer:" and letters are the " A".." D" tokens (reports/e14_natural_protocol.md)
+VARIANT = os.environ.get("E14_VARIANT", "frozen")
+assert VARIANT in ("frozen", "natural"), f"E14_VARIANT must be frozen or natural, got {VARIANT!r}"          # "natural": prefix ends "Answer:" and letters are the " A".." D" tokens (reports/e14_natural_protocol.md)
 OUT = ROOT / "data" / "raw" / "blend" / ("e14" if VARIANT == "frozen" else "e14_natural")
 POOL = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct", "HuggingFaceTB/SmolLM3-3B"]
 assert all(m in MODELS for m in POOL)
@@ -76,7 +77,7 @@ def score(mid, sample, rows, batch=8):
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "presentations.json").write_text(json.dumps(res))
     (dest / "presentations.meta.json").write_text(json.dumps({
-        "model": mid, "revision": rev, "letter_token_ids": ids, "contextual_token_check": {"checked": n_checked, "mismatch": n_mismatch, "deviation": "D1"}, "dtype": "bfloat16",
+        "model": mid, "revision": rev, "letter_token_ids": ids, "contextual_token_check": {"checked": n_checked, "mismatch": n_mismatch, "deviation": ("D1" if VARIANT == "frozen" else None), "variant": VARIANT}, "dtype": "bfloat16",
         "n": len(res), "keys_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest(),
         "prompt_samples": {f: texts[f"{sample.mcqid[0]}|0|{f}"] for f in range(3)}}, indent=1))
     del model
