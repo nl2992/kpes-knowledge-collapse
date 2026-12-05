@@ -1,0 +1,5 @@
+# Sandboxed code check: blocked (2026-12-04)
+Checked: no Docker or Podman on the Windows host; WSL has one distro (Ubuntu-24.04, WSL2, currently stopped) with `unshare` but no `docker`, `podman` or `bwrap`, and the Windows drives are mounted inside it (`/mnt/c` is writable from the guest). Model-generated programs there would run with access to the user's files, so it is not an acceptable sandbox. Nothing was executed.
+
+Options that satisfy the safety rule (all need the user): (a) install Docker Desktop or Podman and run with `--network none --read-only --cap-drop ALL --memory 512m --pids-limit 128` and no mounts besides a read-only input directory; (b) a throwaway cloud VM with no credentials; (c) WSL2 with automount disabled (`[automount] enabled=false` in `/etc/wsl.conf`, then `wsl --shutdown`) plus bubblewrap installed; this changes the user's WSL configuration, so it needs their approval.
+Until one is chosen the paper keeps its statement that code suppression is not execution-verified (Limitations). The harness design is in `reports/future_designs.md`.
