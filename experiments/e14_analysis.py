@@ -15,6 +15,7 @@ from e14_presentations import ROOT, load_rows, render  # noqa: E402
 
 import os
 VARIANT = os.environ.get("E14_VARIANT", "frozen")
+assert VARIANT in ("frozen", "natural"), f"E14_VARIANT must be frozen or natural, got {VARIANT!r}"
 E14DIR = "e14" if VARIANT == "frozen" else "e14_natural"
 NB, SEED = 2000, 20261206
 POOL = ["Qwen2.5-1.5B-Instruct", "Qwen2.5-3B-Instruct", "Qwen3-1.7B", "Phi-4-mini-instruct", "SmolLM3-3B"]

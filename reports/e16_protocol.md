@@ -29,3 +29,10 @@ Pilot v1 failed its gate (`reports/e16_pilot.md`: match 8.4%, 38% truncated, 7 o
 3. Matching: primary stays strict normalised equality. A secondary containment match is reported alongside (token-boundary for space-delimited scripts, plain substring for Chinese, Korean and Ge'ez; numeric gold requires whole-answer equality), clearly labelled secondary and used only to size the equality rule's miss rate in the manual audit.
 4. Gate unchanged, plus: truncation under 10% and no country at zero matches without a stated reason.
 5. If pilot v2 also fails, E16 is dropped from the paper plan and recorded as a limitation, not retried with a larger model without a new budget decision.
+
+### v2.1 (after Codex batch review, 2026-12-05)
+- Budget: worst-case output 200 x 48 = 9,600 tokens plus few-shot inputs; the 15-minute wall cap stays, timed from the first generation; if fewer than 200 questions finish, the gate is judged on those that did and the missing countries are listed, never imputed.
+- Examples: three per language, chosen before running as the first three questions (by ID) of each country's file that are not in the 200-item sample and share no question/template ID with any sampled question in any country (translated counterparts could leak answers); the example list is written into this file and `data/raw/blend/e16_pilot_v2/examples.json` before the run.
+- Containment: diagnostic only and human-adjudicated; it is not a false-negative estimate for equality (negation, lists and incidental substrings can match). Boundary and numeric handling are fixed as above, and false positives are audited separately. Korean and Ge'ez use token-level matching unless the audit shows otherwise.
+- Implementation: v2 lives in a separate runner and output path (`data/raw/blend/e16_pilot_v2/`); v1 outputs stay as they are; thinking stays disabled; the newline stop is implemented at generation time.
+- A successful pilot v2 shows mechanics and scoring feasibility only, not enough singletons for the five-model study; the human audit remains an unmet gate.
