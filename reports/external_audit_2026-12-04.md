@@ -9,7 +9,7 @@ Claim 1 (correct minority answers are discarded) is well supported. Claim 2 (ens
 | ID | Concern | Sev | Action | Status |
 |---|---|---|---|---|
 | A01 | Decomposition is an oracle-gap identity | Critical | Report coverage C, retention R=A/C, conditional suppression (C-A)/C, suppression share; exact attribution dA = Rbar dC + Cbar dR (e13) | open |
-| A02 | Overlap with Kim 2025/2026 (x3), Wright 2026, Zhang 2026, Ram 2026 | Critical | reports/novelty_matrix.md; reproduce the Kim diagnostic on our pools | open |
+| A02 | Overlap with Kim 2025/2026 (x3), Wright 2026, Zhang 2026, Ram 2026 | Critical | reports/novelty_matrix.md; reproduce the Kim diagnostic on our pools | Kim reproduced (e17); Ram 2026 = Tang et al. ACL 2026 context compression, not ensemble work |
 | A03 | Correct answer is not knowledge | Critical | E14: 12 presentations (4 option rotations x 3 paraphrases), reliable singleton (>=10/12 vs others <=4/12) | open |
 | A04 | Suppression is not homogenization | Critical | E15: cultural distortion matrix with four controls | open |
 | A05 | BLEnD pool underpowered | High | New frozen study (separate from the failed original); SemEval BLEnD extension; keep original result | open |
