@@ -1,4 +1,4 @@
-# Retention-aware aggregator protocol (draft v2, 2026-12-04; revised after Codex review; not yet frozen, awaiting the authors' go-ahead for the 36,000-pass label run)
+# Retention-aware aggregator protocol (FROZEN 2026-12-05 before any scoring; v2 revised after Codex review, user go-ahead given 2026-12-05; sample experiments/blend/agg_cal_sample.csv, 600 items, quotas 38x8+37x8)
 
 ## Question
 Does weighting members by an estimate of how reliably they answer a given item recover suppressed answers beyond competence weighting, at equal cost?
