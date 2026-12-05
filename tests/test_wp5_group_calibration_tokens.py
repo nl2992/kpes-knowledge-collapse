@@ -36,12 +36,19 @@ def test_split_is_disjoint_complete_and_stratified(seed):
         assert c == int(round(0.8 * n))
 
 
-def test_selection_sees_only_calibration_rows():
-    """Nested calibration: a selector fed the calibration subset must not depend on test rows. Flip every test label and the calibration coverage is unchanged."""
-    b = mk((20, 20)); cal, test = grouped_split(b, 0)
-    before = covered(b.subset(cal), [0, 1]).mean()
-    b.E[test] = 1 - b.E[test]
-    assert covered(b.subset(cal), [0, 1]).mean() == before
+def test_selectors_depend_only_on_calibration_rows():
+    """Real selection path: fit greedy and top-k on the calibration slice; perturbing test outcomes must not change the fitted choice."""
+    from kpes.select.baselines import Cal, greedy_coverage, topk_accuracy
+    rng = np.random.default_rng(3)
+    n, M = 120, 5
+    E = (rng.random((n, M)) < np.array([.2, .3, .4, .5, .6])).astype(np.int8)
+    g = np.repeat([0, 1], n // 2); codes = np.zeros((n, M), dtype=np.int8); gold = np.zeros(n, dtype=np.int8)
+    b = Bench(E, codes, gold, g, ["g0", "g1"], [f"m{j}" for j in range(M)], 4)
+    cal, test = grouped_split(b, 1)
+    pick = lambda bb: (topk_accuracy(Cal(bb.subset(cal)), 3), greedy_coverage(Cal(bb.subset(cal)), 3))
+    before = pick(b)
+    b.E[test] = 1 - b.E[test]                      # flip every test outcome, reversing the test-set ranking of models
+    assert pick(b) == before
 
 
 def test_e14_plurality_tie_break_follows_calibration_rank():
