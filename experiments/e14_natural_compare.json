@@ -1,0 +1,46 @@
+{
+ "prediction_change_rate": 0.13544270833333333,
+ "per_model": {
+  "Qwen2.5-1.5B-Instruct": {
+   "acc_frozen": 0.53984375,
+   "acc_natural": 0.5645833333333333,
+   "change_rate": 0.175
+  },
+  "Qwen2.5-3B-Instruct": {
+   "acc_frozen": 0.6170572916666667,
+   "acc_natural": 0.6278645833333333,
+   "change_rate": 0.12369791666666667
+  },
+  "Qwen3-1.7B": {
+   "acc_frozen": 0.53828125,
+   "acc_natural": 0.5389322916666667,
+   "change_rate": 0.09296875
+  },
+  "Phi-4-mini-instruct": {
+   "acc_frozen": 0.5625,
+   "acc_natural": 0.5903645833333333,
+   "change_rate": 0.17604166666666668
+  },
+  "SmolLM3-3B": {
+   "acc_frozen": 0.6201822916666667,
+   "acc_natural": 0.626171875,
+   "change_rate": 0.10950520833333334
+  }
+ },
+ "topk": {
+  "singletons_frozen": 26,
+  "singletons_natural": 34,
+  "overlap": 18,
+  "gained": 16,
+  "lost": 8,
+  "gate_ge20_natural": true
+ },
+ "greedy": {
+  "singletons_frozen": 27,
+  "singletons_natural": 30,
+  "overlap": 16,
+  "gained": 14,
+  "lost": 11,
+  "gate_ge20_natural": true
+ }
+}

@@ -1,0 +1,5 @@
+4a66bd3ddaaf1b1c300a3a15c66c996ec87ef732b5cff98f0b5c9770f384729e *Phi-4-mini-instruct/presentations.json
+70ec2576d0adf2a538ca0c054070ececfe623e0ddcaf1b4cb8f3bc4406494917 *Qwen2.5-1.5B-Instruct/presentations.json
+d3881b7e4b07fdd248641fbb2378cdedff3eada32f12b35bb6df7197df93537a *Qwen2.5-3B-Instruct/presentations.json
+3ab62d6ab719053e9247bf59e69321e863c62ee1ddb4086a0d13db9eb5fd9792 *Qwen3-1.7B/presentations.json
+af93d7957c6f0605738095490966f7b3249584fe7c3a98c7bcb7f90a88ea13e9 *SmolLM3-3B/presentations.json
