@@ -20,7 +20,8 @@ from e12_blend_score import DATE, MODELS, cached_revision  # noqa: E402
 import os
 VARIANT = os.environ.get("E14_VARIANT", "frozen")
 assert VARIANT in ("frozen", "natural"), f"E14_VARIANT must be frozen or natural, got {VARIANT!r}"          # "natural": prefix ends "Answer:" and letters are the " A".." D" tokens (reports/e14_natural_protocol.md)
-OUT = ROOT / "data" / "raw" / "blend" / ("e14" if VARIANT == "frozen" else "e14_natural")
+SAMPLE = os.environ.get("E14_SAMPLE", "e14_sample.csv")   # aggregator labels use agg_cal_sample.csv (output dir agg_cal)
+OUT = ROOT / "data" / "raw" / "blend" / (("e14" if VARIANT == "frozen" else "e14_natural") if SAMPLE == "e14_sample.csv" else "agg_cal")
 POOL = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct", "HuggingFaceTB/SmolLM3-3B"]
 assert all(m in MODELS for m in POOL)
 
@@ -87,7 +88,7 @@ def score(mid, sample, rows, batch=8):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--models", nargs="+", default=POOL)
     a = ap.parse_args()
-    sample = pd.read_csv(ROOT / "experiments" / "blend" / "e14_sample.csv")
+    sample = pd.read_csv(ROOT / "experiments" / "blend" / SAMPLE)
     rows = load_rows(sample.mcqid)
     for mid in a.models:
         if (OUT / mid.split("/")[-1] / "presentations.json").exists():
