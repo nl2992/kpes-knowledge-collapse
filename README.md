@@ -68,3 +68,6 @@ Data lands in `data/raw/` and cached matrices in `data/processed/` (both gitigno
 ## Status
 
 E1, E2, E4, E5, E7, E8 and the 2026-12 additions (E3, E6, E9, E10 proxy, audit, capability controls) are run and written into the manuscript. Remaining: execution-based check of code suppression, a frozen balanced cultural or multilingual confirmation pool (needs new inference), and a final claims audit of the abstract.
+
+## Environment used for the reported runs
+Python 3.13.1, numpy 2.4.2, scipy 1.17.1, pandas 3.0.1, scikit-learn 1.6.1, matplotlib 3.10.8, torch 2.6.0+cu124, transformers 4.57.1 (E14 scoring, one 8 GB GPU, bf16). Model revisions are in `data/raw/blend/e14/*/presentations.meta.json`. Licences of the data and models are listed in `reports/responsible_nlp_checklist.md`; derived BLEnD files are CC BY-SA 4.0.
