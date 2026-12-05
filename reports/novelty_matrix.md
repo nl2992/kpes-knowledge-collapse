@@ -16,7 +16,7 @@ Scope: the coverage-versus-voting result is established on HELM MMLU only; other
 Gaps found: none of the checked abstracts reports the coverage / retention / parsing-loss accounting with exact attribution, nor a reliable-singleton analysis under option rotation. This is a statement about abstracts only; a full-text read of Turkmen et al. and Zhang et al. is still required before claiming novelty in print.
 
 ## Additions (2026-12-04, second pass)
-- Audit item A02 names a "Ram 2026" paper. A web search for an LLM-ensemble paper by that name found nothing; unresolved, ask the auditor for the exact citation before the paper claims novelty over it.
+- Audit item A02 'Ram 2026' resolved by the user (2026-12-05): Tang et al., 'Read As Human: Compressing Context via Parallelizable Close Reading and Skimming', ACL 2026 long, pp. 28393-28406 (aclanthology.org/2026.acl-long.1309). It is a context-compression method, not an LLM-ensemble or aggregation paper, so it does not threaten the novelty claims. Not cited in the paper unless a related-work sentence on context compression is wanted.
 - Wisdom of LLM Crowds: Aggregation and Contamination in Language Model Ensembles (arXiv 2607.18269). Search-summary read of the abstract; a second reviewer confirmed the weighting claim in section 3.4 of the full text (not read by us). Overlaps our aggregation findings; not yet cited or read in full. Must be read before submission.
 - Hidden Clones (arXiv 2603.17111, vision-language models): same-family correlated errors reduce effective voters. Related, different modality; optional citation.
 
