@@ -17,7 +17,9 @@ import pandas as pd  # noqa: E402
 from e14_presentations import ROOT, load_rows, render  # noqa: E402
 from e12_blend_score import DATE, MODELS, cached_revision  # noqa: E402
 
-OUT = ROOT / "data" / "raw" / "blend" / "e14"
+import os
+VARIANT = os.environ.get("E14_VARIANT", "frozen")          # "natural": prefix ends "Answer:" and letters are the " A".." D" tokens (reports/e14_natural_protocol.md)
+OUT = ROOT / "data" / "raw" / "blend" / ("e14" if VARIANT == "frozen" else "e14_natural")
 POOL = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct", "HuggingFaceTB/SmolLM3-3B"]
 assert all(m in MODELS for m in POOL)
 
@@ -28,7 +30,7 @@ def chat(tok, system, user):
         t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     except Exception:
         t = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-    return re.sub(r"Today Date: \d{2} \w+ \d{4}", f"Today Date: {DATE}", t) + "Answer: "
+    return re.sub(r"Today Date: \d{2} \w+ \d{4}", f"Today Date: {DATE}", t) + ("Answer: " if VARIANT == "frozen" else "Answer:")
 
 
 def score(mid, sample, rows, batch=8):
@@ -39,7 +41,8 @@ def score(mid, sample, rows, batch=8):
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(mid, revision=rev, dtype=torch.bfloat16, device_map="cuda", use_kernels=False).eval()
-    ids = [tok.encode(L, add_special_tokens=False) for L in "ABCD"]
+    LET = "ABCD" if VARIANT == "frozen" else [" A", " B", " C", " D"]
+    ids = [tok.encode(L, add_special_tokens=False) for L in LET]
     assert all(len(e) == 1 for e in ids) and len({e[0] for e in ids}) == 4, (mid, ids)
     ids = [e[0] for e in ids]
     texts = {}
@@ -54,9 +57,11 @@ def score(mid, sample, rows, batch=8):
     n_mismatch = n_checked = 0
     for key in texts:
         base = tok(texts[key], add_special_tokens=False).input_ids
-        for L, i in zip("ABCD", ids):
+        for L, i in zip(LET, ids):
             full = tok(texts[key] + L, add_special_tokens=False).input_ids
             n_checked += 1; n_mismatch += int(full != base + [i])
+    if VARIANT != "frozen":
+        assert n_mismatch == 0, f"natural variant must pass the contextual token check: {mid} {n_mismatch}/{n_checked}"
     order = sorted(texts, key=lambda k: len(texts[k]))
     res = {}
     with torch.no_grad():
