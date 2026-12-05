@@ -1,0 +1,35 @@
+{
+ "helm_mmlu": {
+  "models": 79,
+  "pairs_used": 3081,
+  "pair_mean": 0.6323307901108773,
+  "pooled": 0.6189054228390942,
+  "pooled_ci95": [
+   0.6129416958876793,
+   0.6252672202778772
+  ],
+  "chance_if_4option_uniform": 0.3333333333333333
+ },
+ "llmrouterbench": {
+  "models": 20,
+  "pairs_used": 190,
+  "pair_mean": 0.33184322720917764,
+  "pooled": 0.3179383008845274,
+  "pooled_ci95": [
+   0.3107429652346455,
+   0.32690196738336336
+  ],
+  "chance_if_4option_uniform": null
+ },
+ "llmrouterbench_flagship": {
+  "models": 12,
+  "pairs_used": 66,
+  "pair_mean": 0.25305973708301743,
+  "pooled": 0.2513565657783673,
+  "pooled_ci95": [
+   0.24101002009782654,
+   0.26140436951158025
+  ],
+  "chance_if_4option_uniform": null
+ }
+}

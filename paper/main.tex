@@ -38,7 +38,7 @@ In these pools, many correct minority answers are present in the ensemble and ar
 \section{Introduction}
 
 A recurring concern in the homogenisation literature is that widely deployed models make the same mistakes on the same inputs \citep{kleinberg2021monoculture,bommasani2022picking,toups2023ecosystem}. The knowledge a population of systems can express may then collapse toward what the strongest systems share \citep{peterson2024collapse}.
-For LLMs, \citet{kim2025correlated} find strongly correlated errors across hundreds of models: when two models are wrong, they give the same wrong answer about 60\% of the time.
+For LLMs, \citet{kim2025correlated} find strongly correlated errors across hundreds of models: when two models are wrong, they give the same wrong answer about 60\% of the time. On our 79 HELM MMLU models the pooled rate is 62\% against 33\% by chance (95\% CI [61.3, 62.5]).
 One response is to ensemble \emph{different} models, chosen for complementarity rather than raw accuracy \citep{zhang2026complementary,cohen2026dfpe,turkmen2026dont}.
 
 \begin{figure*}[t]
