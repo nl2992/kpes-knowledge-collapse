@@ -14,3 +14,8 @@ KPES claim in one line: ensemble error splits into unavailable knowledge (covera
 | Wright et al., What and Whose Knowledge? (EMNLP 2026 main, pp. 35186-35203, arXiv 2510.04226) | Epistemic diversity of single LLMs | Knowledge diversity framing | Ensemble-level, per-item accounting | yes (ACL Anthology listing) |
 
 Gaps found: none of the checked abstracts reports the coverage / retention / parsing-loss accounting with exact attribution, nor a reliable-singleton analysis under option rotation. This is a statement about abstracts only; a full-text read of Turkmen et al. and Zhang et al. is still required before claiming novelty in print.
+
+## Additions (2026-12-04, second pass)
+- Audit item A02 names a "Ram 2026" paper. A web search for an LLM-ensemble paper by that name found nothing; unresolved, ask the auditor for the exact citation before the paper claims novelty over it.
+- Wisdom of LLM Crowds: Aggregation and Contamination in Language Model Ensembles (arXiv 2607.18269). Abstract-level read: defines diversity as weakly or negatively correlated errors, finds aggregators upweight independent-error models. Overlaps our aggregation findings; not yet cited or read in full. Must be read before submission.
+- Hidden Clones (arXiv 2603.17111, vision-language models): same-family correlated errors reduce effective voters. Related, different modality; optional citation.
