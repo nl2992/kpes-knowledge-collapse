@@ -4,4 +4,18 @@
 - C. Computational experiments: models and parameters listed; local GPU inference on one 8 GB GPU for BLEnD E12/E14 (38,400 passes for E14); everything else CPU on cached outputs; hyperparameters fixed and frozen in the protocol files; seeds reported; summary statistics with template or question bootstrap intervals; software versions to be pinned in the README (open item: transformers 4.57.1, torch 2.6.0+cu124).
 - D. Human annotators: none.
 - E. AI assistants: used for code and drafting under the authors' direction (disclose per ARR policy).
-Open items: licence audit of artifacts; pin software versions in README.
+
+## Artifact licences (2026-12-04; verified = read from a cached card or a fetched page, to confirm = from general knowledge)
+| Artifact | Licence | Status |
+|---|---|---|
+| BLEnD data | CC BY-SA 4.0 | verified (HF card). Released derived files (manifests, cached outputs) must carry CC BY-SA 4.0 |
+| CulturalBench | CC BY 4.0 | verified (HF card, paper) |
+| LLMRouterBench code | MIT | verified (LICENSE file in repo) |
+| SmolLM3-3B | Apache-2.0 | verified (cached card) |
+| Qwen2.5-3B-Instruct | Qwen research licence (non-commercial) | verified (HF card, search); we use it for research only and do not redistribute weights |
+| Qwen2.5-1.5B-Instruct, Qwen3-1.7B | Apache-2.0 | to confirm |
+| Phi-4-mini-instruct | MIT | to confirm |
+| HELM MMLU predictions, LLMRouterBench model outputs | follow upstream terms | to confirm; outputs of commercial APIs are subject to provider terms |
+
+Software (pinned in README): Python 3.13.1, numpy 2.4.2, scipy 1.17.1, pandas 3.0.1, torch 2.6.0+cu124, transformers 4.57.1, scikit-learn 1.6.1, matplotlib 3.10.8. Model revisions are recorded in each `presentations.meta.json`.
+Remaining open: confirm the 'to confirm' rows.
