@@ -1,0 +1,5 @@
+- **Leakage in regularization tuning:** [lines 67–89](C:/Users/nigel/Desktop/ACL-27/kpes-knowledge-collapse/experiments/e19_agg_analysis.py:67) compute global and country accuracy features using all calibration templates before grouped CV. Held-out folds therefore influence their own features. Recompute both tables excluding each validation fold’s templates, then refit on all calibration data after choosing `C`. This can distort tuning; its effect on the negative recovery contrast is unknown.
+
+- **Protocol omission:** the frozen protocol specifies a secondary family-capped variant, but the script and JSON contain none. This does not affect the primary uncapped result.
+
+No defect found in the requested alignment, member-order, bootstrap-row, macro-country, or threshold logic. Numerical reproduction was blocked by Python execution permissions.
