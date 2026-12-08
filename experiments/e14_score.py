@@ -21,7 +21,8 @@ import os
 VARIANT = os.environ.get("E14_VARIANT", "frozen")
 assert VARIANT in ("frozen", "natural"), f"E14_VARIANT must be frozen or natural, got {VARIANT!r}"          # "natural": prefix ends "Answer:" and letters are the " A".." D" tokens (reports/e14_natural_protocol.md)
 SAMPLE = os.environ.get("E14_SAMPLE", "e14_sample.csv")   # aggregator labels use agg_cal_sample.csv (output dir agg_cal)
-OUT = ROOT / "data" / "raw" / "blend" / (("e14" if VARIANT == "frozen" else "e14_natural") if SAMPLE == "e14_sample.csv" else "agg_cal")
+P0ONLY = os.environ.get("E14_P0_ONLY") == "1"   # E23: one presentation (r=0, f=0) per item
+OUT = ROOT / "data" / "raw" / "blend" / (("e14" if VARIANT == "frozen" else "e14_natural") if SAMPLE == "e14_sample.csv" else ("e23_" + VARIANT if SAMPLE == "manifest.csv" else "agg_cal"))
 POOL = ["Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-1.7B", "microsoft/Phi-4-mini-instruct", "HuggingFaceTB/SmolLM3-3B"]
 assert all(m in MODELS for m in POOL)
 
@@ -49,8 +50,8 @@ def score(mid, sample, rows, batch=8):
     ids = [e[0] for e in ids]
     texts = {}
     for q in sample.mcqid:
-        for r in range(4):
-            for f in range(3):
+        for r in range(1 if P0ONLY else 4):
+            for f in range(1 if P0ONLY else 3):
                 s, u, _ = render(rows.loc[q], r, f)
                 texts[f"{q}|{r}|{f}"] = chat(tok, s, u)
     # contextual check: prompt + letter must tokenise as the prompt's tokens followed by exactly the letter id
@@ -73,7 +74,7 @@ def score(mid, sample, rows, batch=8):
             lg = model(**enc, logits_to_keep=1).logits[:, -1, ids].float().cpu().numpy()
             for k, v in zip(chunk, lg):
                 res[k] = v.tolist()
-    assert len(res) == len(texts) == len(sample) * 12
+    assert len(res) == len(texts) == len(sample) * (1 if P0ONLY else 12)
     dest = OUT / mid.split("/")[-1]
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "presentations.json").write_text(json.dumps(res))
