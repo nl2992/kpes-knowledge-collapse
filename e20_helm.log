@@ -1,0 +1,39 @@
+seed 0 done
+seed 1 done
+seed 2 done
+topk@k3|plurality                  acc 0.8818 vs_best +0.0080 worst5 0.6526 rec 0 des 0
+topk@k3|group_competence           acc 0.8845 vs_best +0.0107 worst5 0.6563 rec 10 des 3
+topk@k3|stacked                    acc 0.8838 vs_best +0.0100 worst5 0.6566 rec 10 des 5
+topk@k3|family_balanced            acc 0.8838 vs_best +0.0100 worst5 0.6566 rec 10 des 5
+topk@k3|r3_specialist              acc 0.8862 vs_best +0.0123 worst5 0.6673 rec 30 des 17
+topk@k3|r4_gate                    acc 0.8862 vs_best +0.0123 worst5 0.6673 rec 30 des 17
+greedy@k3|plurality                acc 0.8745 vs_best +0.0006 worst5 0.6382 rec 0 des 0
+greedy@k3|group_competence         acc 0.8791 vs_best +0.0052 worst5 0.6639 rec 56 des 43
+greedy@k3|stacked                  acc 0.8755 vs_best +0.0017 worst5 0.6396 rec 31 des 28
+greedy@k3|family_balanced          acc 0.8745 vs_best +0.0006 worst5 0.6382 rec 0 des 0
+greedy@k3|r3_specialist            acc 0.8810 vs_best +0.0071 worst5 0.6683 rec 58 des 40
+greedy@k3|r4_gate                  acc 0.8810 vs_best +0.0071 worst5 0.6683 rec 58 des 40
+pairwise@k3|plurality              acc 0.7911 vs_best -0.0827 worst5 0.5231 rec 0 des 0
+pairwise@k3|group_competence       acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 257 des 25
+pairwise@k3|stacked                acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 257 des 25
+pairwise@k3|family_balanced        acc 0.7911 vs_best -0.0827 worst5 0.5231 rec 0 des 0
+pairwise@k3|r3_specialist          acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 257 des 25
+pairwise@k3|r4_gate                acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 257 des 25
+topk@k5|plurality                  acc 0.8847 vs_best +0.0108 worst5 0.6696 rec 0 des 0
+topk@k5|group_competence           acc 0.8870 vs_best +0.0132 worst5 0.6785 rec 14 des 7
+topk@k5|stacked                    acc 0.8856 vs_best +0.0117 worst5 0.6686 rec 19 des 17
+topk@k5|family_balanced            acc 0.8845 vs_best +0.0107 worst5 0.6685 rec 27 des 27
+topk@k5|r3_specialist              acc 0.8873 vs_best +0.0134 worst5 0.6798 rec 38 des 31
+topk@k5|r4_gate                    acc 0.8886 vs_best +0.0147 worst5 0.6948 rec 32 des 21
+greedy@k5|plurality                acc 0.8676 vs_best -0.0063 worst5 0.6430 rec 0 des 0
+greedy@k5|group_competence         acc 0.8792 vs_best +0.0053 worst5 0.6669 rec 86 des 53
+greedy@k5|stacked                  acc 0.8743 vs_best +0.0005 worst5 0.6471 rec 68 des 49
+greedy@k5|family_balanced          acc 0.8676 vs_best -0.0063 worst5 0.6430 rec 0 des 0
+greedy@k5|r3_specialist            acc 0.8782 vs_best +0.0044 worst5 0.6566 rec 82 des 52
+greedy@k5|r4_gate                  acc 0.8778 vs_best +0.0039 worst5 0.6600 rec 74 des 45
+pairwise@k5|plurality              acc 0.7723 vs_best -0.1016 worst5 0.4625 rec 0 des 0
+pairwise@k5|group_competence       acc 0.8717 vs_best -0.0021 worst5 0.6356 rec 322 des 43
+pairwise@k5|stacked                acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 330 des 44
+pairwise@k5|family_balanced        acc 0.7923 vs_best -0.0815 worst5 0.4831 rec 83 des 27
+pairwise@k5|r3_specialist          acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 330 des 44
+pairwise@k5|r4_gate                acc 0.8739 vs_best +0.0000 worst5 0.6388 rec 330 des 44
