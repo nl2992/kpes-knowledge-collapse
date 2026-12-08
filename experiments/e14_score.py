@@ -81,7 +81,7 @@ def score(mid, sample, rows, batch=8):
     (dest / "presentations.meta.json").write_text(json.dumps({
         "model": mid, "revision": rev, "letter_token_ids": ids, "contextual_token_check": {"checked": n_checked, "mismatch": n_mismatch, "deviation": ("D1" if VARIANT == "frozen" else None), "variant": VARIANT}, "dtype": "bfloat16",
         "n": len(res), "keys_sha256": hashlib.sha256("\n".join(sorted(res)).encode()).hexdigest(),
-        "prompt_samples": {f: texts[f"{sample.mcqid[0]}|0|{f}"] for f in range(3)}}, indent=1))
+        "prompt_samples": {f: texts[f"{sample.mcqid[0]}|0|{f}"] for f in range(1 if P0ONLY else 3)}}, indent=1))
     del model
     torch.cuda.empty_cache()
 
