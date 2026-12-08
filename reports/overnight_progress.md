@@ -13,3 +13,4 @@
 - 2026-12-08 tick0: branch + protocol created.
 - 2026-12-08 tick1: WP0 done; input hashes for processed benches written. Next: E20 design (dev/test split of cached pools).
 - 2026-12-08 tick2: R1, R3, R4 implemented and unit-tested (3 tests pass). Cached HELM/LRB benches carry answer codes only (no probabilities), so R2 applies only to BLEnD/INCLUDE logits. Next: E20 runner on LRB flagship/HELM with calibration/dev split.
+- 2026-12-08 tick3: E20 runner experiments/e20_retention_dev.py written; smoke on CulturalBench (2 seeds) works (r3/r4 ~ stacked/competence there; family_balanced hurts when it up-weights weak models). Launched LRB flagship 5-seed run (nohup, CPU, log e20_lrb.log). Next: read result, run helm_mmlu and culturalbench full.
