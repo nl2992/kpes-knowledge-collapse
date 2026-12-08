@@ -1,0 +1,58 @@
+{
+ "n_test": 3057,
+ "n_clusters": 84,
+ "n_fit": 4243,
+ "members": [
+  "Qwen2.5-3B-Instruct",
+  "Phi-4-mini-instruct",
+  "SmolLM3-3B"
+ ],
+ "best_member": "Qwen2.5-3B-Instruct",
+ "best_member_acc": 0.4067,
+ "plurality_acc": 0.4098,
+ "plurality_vs_best": [
+  0.0032,
+  -0.0169,
+  0.0168
+ ],
+ "r3p_specialist": {
+  "acc": 0.4274,
+  "vs_plurality": [
+   0.0176,
+   -0.0071,
+   0.0302
+  ],
+  "vs_best": [
+   0.0208,
+   -0.0119,
+   0.0391
+  ],
+  "recovered": 246,
+  "destroyed": 190,
+  "suppression_reduction": 0.0721,
+  "lq_diff": 0.0101
+ },
+ "r4p_gate": {
+  "acc": 0.4274,
+  "vs_plurality": [
+   0.0176,
+   -0.0071,
+   0.0302
+  ],
+  "vs_best": [
+   0.0208,
+   -0.0119,
+   0.0391
+  ],
+  "recovered": 246,
+  "destroyed": 190,
+  "suppression_reduction": 0.0721,
+  "lq_diff": 0.0101
+ },
+ "primary_supported": false,
+ "pooled_e29_e30_vs_plurality": [
+  0.0152,
+  0.0031,
+  0.0272
+ ]
+}
