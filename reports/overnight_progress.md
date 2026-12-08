@@ -6,7 +6,7 @@
 - [ ] R3 stacker, R4 gate
 - [x] E23 scoring done (25,405 passes, 0/20,324 token mismatches per model); reanalysis k=3 done (experiments/e23_reanalysis_blend_k3.json); k=5 and report still to do
 - [x] E24 INCLUDE audit, dev scoring, frozen test scoring done; RESULT: frozen criteria c1-c3 FAIL, c4 pass (reports/retention_method_results.md)
-- [ ] E25 matched cost / holdouts / self-ensemble
+- [x] E25 self-ensemble control done (experiments/e25_controls.py); matched cost = same 3 calls (E9 cost results already in paper); group-blind covered by r3p/plurality (no group info) and group_competence comparison; family holdout not run (pool has 4 families, 3 in the ensemble) - noted as limitation
 - [ ] E26 stats + figures
 - [ ] claims_audit, Codex method review, manuscript update, final verdict
 ## Log
@@ -23,3 +23,4 @@
 - 2026-12-08 tick10: Codex freeze review still running (no output yet); wrote experiments/e24_analysis.py (frozen contrasts incl. suppression reduction and lower-quartile). Not run (needs test logits). Next: when review lands fix defects, then score INCLUDE test and run e24_analysis.py.
 - 2026-12-08 tick11: Codex freeze review hung >35 min with no output (stopped, not retried); freeze was already committed, so INCLUDE test scoring launched (nohup, cap 6,400 passes; log e24_test.log). Deviation recorded: the planned pre-test Codex review did not complete; a post-hoc Codex review of the frozen pipeline will be attempted once after test results and any defect disclosed. Next: run e24_analysis.py when all five models are done.
 - 2026-12-08 tick12: INCLUDE test scored once and analysed with frozen e24_analysis.py: r3p +0.3 pp [-3.5,+3.5] vs best single, -0.7 pp vs plurality, suppression +3.8%; r4p +1.0/+0.0 pp. KPES-R FAILS held-out. Wrote reports/retention_method_results.md. Remaining: E25 controls (CPU, existing logits), claims audit, post-hoc Codex review, manuscript update (add INCLUDE negative + corrected BLEnD reanalysis, keep 8 pages), merge to main.
+- 2026-12-08 tick13: E25 self-ensemble control on E14-S 640 items: 3-model plurality .661 vs best single .634 (+2.7 pp [+0.2,+5.1]); every same-model 3-prompt/3-rotation self-ensemble is lower (-1.2 to -8.8 pp, best two Qwen2.5-3B/SmolLM3 not significant). Retrospective. Next: E26 figures + results tables, then claims audit.
