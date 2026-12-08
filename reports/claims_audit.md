@@ -15,3 +15,5 @@
 Deviations: (1) planned pre-test Codex freeze review did not complete (hung); post-hoc review in review-stage/E24_POSTHOC_REVIEW.md if it completes. (2) INCLUDE-2.0 not located; original INCLUDE used. (3) Family holdout not run. (4) R5 (verification cascade) not run. (5) No GPU rotation-robustness subset on INCLUDE.
 
 Verdict: the sprint did not produce a successful ensemble method. The paper's honest positioning is the diagnosis (availability, suppression) plus corrected-scoring and held-out negative results for recovery methods. Do not describe KPES-R as an ensemble contribution.
+
+Post-hoc Codex review (review-stage/E24_POSTHOC_REVIEW.md): all paper numbers match the JSON files; no test-to-fitting leakage or probability/candidate misalignment. Disclosed defects: (a) R4/R4p gate: temperatures and group competence are fitted on all calibration labels before the cross-fit used to choose tau (internal calibration leakage, no test leakage); (b) e24_analysis.py pass/fail used the 97.5% intervals while e24_protocol.md says 95%: the stricter test was used, no criterion changes, the paper quotes 95%; (c) recovery counts are versus plurality (paper wording fixed).
