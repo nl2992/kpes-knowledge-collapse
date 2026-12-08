@@ -1,0 +1,74 @@
+{
+ "best_single_model": "SmolLM3-3B",
+ "acc_macro": {
+  "best_single_P0": 0.6343749999999999,
+  "3model_plurality_P0": 0.6609375,
+  "self_Qwen2.5-1.5B-Instruct_3prompts": 0.584375,
+  "self_Qwen2.5-1.5B-Instruct_3rotations": 0.5828125,
+  "self_Qwen2.5-3B-Instruct_3prompts": 0.6484375,
+  "self_Qwen2.5-3B-Instruct_3rotations": 0.6390625000000001,
+  "self_Qwen3-1.7B_3prompts": 0.5734374999999999,
+  "self_Qwen3-1.7B_3rotations": 0.5828125,
+  "self_Phi-4-mini-instruct_3prompts": 0.5921875000000001,
+  "self_Phi-4-mini-instruct_3rotations": 0.590625,
+  "self_SmolLM3-3B_3prompts": 0.6343749999999999,
+  "self_SmolLM3-3B_3rotations": 0.6437499999999999
+ },
+ "vs_3model_plurality": {
+  "best_single_P0": [
+   -0.026562500000000044,
+   -0.05123962046033441,
+   -0.0021800637368034103
+  ],
+  "self_Qwen2.5-1.5B-Instruct_3prompts": [
+   -0.07656249999999998,
+   -0.11358983303961599,
+   -0.03760258337569162
+  ],
+  "self_Qwen2.5-1.5B-Instruct_3rotations": [
+   -0.078125,
+   -0.117446857313861,
+   -0.041284076708581474
+  ],
+  "self_Qwen2.5-3B-Instruct_3prompts": [
+   -0.012499999999999956,
+   -0.04396140882979015,
+   0.018919473601280316
+  ],
+  "self_Qwen2.5-3B-Instruct_3rotations": [
+   -0.021874999999999867,
+   -0.05651129460759495,
+   0.01101871214139989
+  ],
+  "self_Qwen3-1.7B_3prompts": [
+   -0.08750000000000002,
+   -0.1270297376138841,
+   -0.050564954768881135
+  ],
+  "self_Qwen3-1.7B_3rotations": [
+   -0.078125,
+   -0.11069202679725679,
+   -0.04408470549588923
+  ],
+  "self_Phi-4-mini-instruct_3prompts": [
+   -0.06874999999999987,
+   -0.10625062935041568,
+   -0.03077074816619464
+  ],
+  "self_Phi-4-mini-instruct_3rotations": [
+   -0.0703125,
+   -0.1048440120255339,
+   -0.034580489314639216
+  ],
+  "self_SmolLM3-3B_3prompts": [
+   -0.026562500000000044,
+   -0.058767413013507755,
+   0.0040025760758466665
+  ],
+  "self_SmolLM3-3B_3rotations": [
+   -0.017187500000000022,
+   -0.044145587193344354,
+   0.010469096974895635
+  ]
+ }
+}
