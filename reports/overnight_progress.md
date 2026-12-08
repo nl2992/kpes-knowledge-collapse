@@ -5,7 +5,7 @@
 - [x] R1 family-balanced, R3 stacker, R4 gate implemented + tested (src/kpes/retention.py, tests/test_retention.py; code-only features). R2 calibrated-probability aggregation needs logits: BLEnD/INCLUDE only, to do in E23/E24
 - [ ] R3 stacker, R4 gate
 - [x] E23 scoring done (25,405 passes, 0/20,324 token mismatches per model); reanalysis k=3 done (experiments/e23_reanalysis_blend_k3.json); k=5 and report still to do
-- [ ] E24 INCLUDE audit, throughput benchmark, dev scoring, frozen test scoring
+- [x] E24 INCLUDE audit, dev scoring, frozen test scoring done; RESULT: frozen criteria c1-c3 FAIL, c4 pass (reports/retention_method_results.md)
 - [ ] E25 matched cost / holdouts / self-ensemble
 - [ ] E26 stats + figures
 - [ ] claims_audit, Codex method review, manuscript update, final verdict
@@ -22,3 +22,4 @@
 - 2026-12-08 tick9: KPES-R config frozen on INCLUDE dev (cluster-CV; experiments/e24_frozen_config.json, addendum in reports/e24_protocol.md): topk k=3, primary r3p_specialist, strongest baseline plurality; dev CV best single .443, plurality/r3p .473, r4p .480. Codex review of the freeze launched (review-stage/E24_FREEZE_REVIEW.md, running). Test not scored. Next: read review, fix defects, then score INCLUDE test (GPU) and analyse.
 - 2026-12-08 tick10: Codex freeze review still running (no output yet); wrote experiments/e24_analysis.py (frozen contrasts incl. suppression reduction and lower-quartile). Not run (needs test logits). Next: when review lands fix defects, then score INCLUDE test and run e24_analysis.py.
 - 2026-12-08 tick11: Codex freeze review hung >35 min with no output (stopped, not retried); freeze was already committed, so INCLUDE test scoring launched (nohup, cap 6,400 passes; log e24_test.log). Deviation recorded: the planned pre-test Codex review did not complete; a post-hoc Codex review of the frozen pipeline will be attempted once after test results and any defect disclosed. Next: run e24_analysis.py when all five models are done.
+- 2026-12-08 tick12: INCLUDE test scored once and analysed with frozen e24_analysis.py: r3p +0.3 pp [-3.5,+3.5] vs best single, -0.7 pp vs plurality, suppression +3.8%; r4p +1.0/+0.0 pp. KPES-R FAILS held-out. Wrote reports/retention_method_results.md. Remaining: E25 controls (CPU, existing logits), claims audit, post-hoc Codex review, manuscript update (add INCLUDE negative + corrected BLEnD reanalysis, keep 8 pages), merge to main.
