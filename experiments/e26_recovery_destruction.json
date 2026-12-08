@@ -1,0 +1,80 @@
+{
+ "blend": {
+  "group_competence": [
+   99,
+   127
+  ],
+  "dawid_skene": [
+   0,
+   0
+  ],
+  "stacked": [
+   0,
+   0
+  ],
+  "family_balanced": [
+   0,
+   0
+  ],
+  "r2_prob_average": [
+   148,
+   130
+  ],
+  "r3_specialist": [
+   64,
+   76
+  ],
+  "r4_gate": [
+   64,
+   76
+  ],
+  "r3p_specialist": [
+   164,
+   142
+  ],
+  "r4p_gate": [
+   164,
+   142
+  ],
+  "n_test": 3489
+ },
+ "include": {
+  "group_competence": [
+   49,
+   73
+  ],
+  "dawid_skene": [
+   0,
+   0
+  ],
+  "stacked": [
+   0,
+   0
+  ],
+  "family_balanced": [
+   34,
+   53
+  ],
+  "r2_prob_average": [
+   48,
+   66
+  ],
+  "r3_specialist": [
+   28,
+   36
+  ],
+  "r4_gate": [
+   3,
+   8
+  ],
+  "r3p_specialist": [
+   54,
+   61
+  ],
+  "r4p_gate": [
+   28,
+   28
+  ],
+  "n_test": 1031
+ }
+}
