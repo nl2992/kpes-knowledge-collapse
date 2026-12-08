@@ -1,0 +1,797 @@
+{
+ "bench": "blend",
+ "n_cal": 1592,
+ "n_test": 3489,
+ "k": 3,
+ "cal_acc": {
+  "Qwen2.5-1.5B-Instruct": 0.5327,
+  "Qwen2.5-3B-Instruct": 0.593,
+  "Qwen3-1.7B": 0.5333,
+  "Phi-4-mini-instruct": 0.5628,
+  "SmolLM3-3B": 0.6018
+ },
+ "best_single": {
+  "model": "SmolLM3-3B",
+  "acc_macro": 0.6168800014558479
+ },
+ "topk|plurality": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "topk|group_competence": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6323474038779027,
+  "vs_best_single": [
+   0.015467402422054799,
+   0.004402868136504978,
+   0.02699362435308465
+  ],
+  "vs_plurality": [
+   -0.007879142678448803,
+   -0.01600474471973953,
+   0.0006763040207172312
+  ],
+  "vs_group_competence": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recovered_vs_plurality": 99,
+  "destroyed_vs_plurality": 127,
+  "lower_quartile_acc": 0.5122301148068842
+ },
+ "topk|dawid_skene": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "topk|stacked": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "topk|family_balanced": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "topk|r2_prob_average": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6453762634375257,
+  "vs_best_single": [
+   0.028496261981677873,
+   0.01354729126337115,
+   0.04247029477148652
+  ],
+  "vs_plurality": [
+   0.005149716881174271,
+   -0.004841024189972992,
+   0.014567990759418562
+  ],
+  "vs_group_competence": [
+   0.013028859559623074,
+   0.0011033925796092858,
+   0.024426142921598264
+  ],
+  "recovered_vs_plurality": 148,
+  "destroyed_vs_plurality": 130,
+  "lower_quartile_acc": 0.5385125684434775
+ },
+ "topk|r3_specialist": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6371762452495586,
+  "vs_best_single": [
+   0.020296243793710755,
+   0.010205832813825772,
+   0.03054887377347796
+  ],
+  "vs_plurality": [
+   -0.0030503013067928464,
+   -0.009708066282082383,
+   0.0037428084621160145
+  ],
+  "vs_group_competence": [
+   0.004828841371655956,
+   -0.0005062998232599286,
+   0.010215757418210831
+  ],
+  "recovered_vs_plurality": 64,
+  "destroyed_vs_plurality": 76,
+  "lower_quartile_acc": 0.5246147273488381
+ },
+ "topk|r4_gate": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6371762452495586,
+  "vs_best_single": [
+   0.020296243793710755,
+   0.010205832813825772,
+   0.03054887377347796
+  ],
+  "vs_plurality": [
+   -0.0030503013067928464,
+   -0.009708066282082383,
+   0.0037428084621160145
+  ],
+  "vs_group_competence": [
+   0.004828841371655956,
+   -0.0005062998232599286,
+   0.010215757418210831
+  ],
+  "recovered_vs_plurality": 64,
+  "destroyed_vs_plurality": 76,
+  "lower_quartile_acc": 0.5246147273488381
+ },
+ "topk|r3p_specialist": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.64598211291062,
+  "vs_best_single": [
+   0.02910211145477215,
+   0.015628719431146916,
+   0.042120179973420394
+  ],
+  "vs_plurality": [
+   0.005755566354268549,
+   -0.004458926905320254,
+   0.015848280214918388
+  ],
+  "vs_group_competence": [
+   0.013634709032717351,
+   0.003313602712856237,
+   0.024185430788338524
+  ],
+  "recovered_vs_plurality": 164,
+  "destroyed_vs_plurality": 142,
+  "lower_quartile_acc": 0.5290535450987537
+ },
+ "topk|r4p_gate": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.64598211291062,
+  "vs_best_single": [
+   0.02910211145477215,
+   0.015628719431146916,
+   0.042120179973420394
+  ],
+  "vs_plurality": [
+   0.005755566354268549,
+   -0.004458926905320254,
+   0.015848280214918388
+  ],
+  "vs_group_competence": [
+   0.013634709032717351,
+   0.003313602712856237,
+   0.024185430788338524
+  ],
+  "recovered_vs_plurality": 164,
+  "destroyed_vs_plurality": 142,
+  "lower_quartile_acc": 0.5290535450987537
+ },
+ "greedy|plurality": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "greedy|group_competence": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6323474038779027,
+  "vs_best_single": [
+   0.015467402422054799,
+   0.004402868136504978,
+   0.02699362435308465
+  ],
+  "vs_plurality": [
+   -0.007879142678448803,
+   -0.01600474471973953,
+   0.0006763040207172312
+  ],
+  "vs_group_competence": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recovered_vs_plurality": 99,
+  "destroyed_vs_plurality": 127,
+  "lower_quartile_acc": 0.5122301148068842
+ },
+ "greedy|dawid_skene": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "greedy|stacked": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "greedy|family_balanced": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6402265465563515,
+  "vs_best_single": [
+   0.023346545100503602,
+   0.012249515536806723,
+   0.034589069144006286
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   0.007879142678448803,
+   -0.0006763040207172388,
+   0.01600474471973953
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.5214610078773724
+ },
+ "greedy|r2_prob_average": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6453762634375257,
+  "vs_best_single": [
+   0.028496261981677873,
+   0.01354729126337115,
+   0.04247029477148652
+  ],
+  "vs_plurality": [
+   0.005149716881174271,
+   -0.004841024189972992,
+   0.014567990759418562
+  ],
+  "vs_group_competence": [
+   0.013028859559623074,
+   0.0011033925796092858,
+   0.024426142921598264
+  ],
+  "recovered_vs_plurality": 148,
+  "destroyed_vs_plurality": 130,
+  "lower_quartile_acc": 0.5385125684434775
+ },
+ "greedy|r3_specialist": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6371762452495586,
+  "vs_best_single": [
+   0.020296243793710755,
+   0.010205832813825772,
+   0.03054887377347796
+  ],
+  "vs_plurality": [
+   -0.0030503013067928464,
+   -0.009708066282082383,
+   0.0037428084621160145
+  ],
+  "vs_group_competence": [
+   0.004828841371655956,
+   -0.0005062998232599286,
+   0.010215757418210831
+  ],
+  "recovered_vs_plurality": 64,
+  "destroyed_vs_plurality": 76,
+  "lower_quartile_acc": 0.5246147273488381
+ },
+ "greedy|r4_gate": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6371762452495586,
+  "vs_best_single": [
+   0.020296243793710755,
+   0.010205832813825772,
+   0.03054887377347796
+  ],
+  "vs_plurality": [
+   -0.0030503013067928464,
+   -0.009708066282082383,
+   0.0037428084621160145
+  ],
+  "vs_group_competence": [
+   0.004828841371655956,
+   -0.0005062998232599286,
+   0.010215757418210831
+  ],
+  "recovered_vs_plurality": 64,
+  "destroyed_vs_plurality": 76,
+  "lower_quartile_acc": 0.5246147273488381
+ },
+ "greedy|r3p_specialist": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.64598211291062,
+  "vs_best_single": [
+   0.02910211145477215,
+   0.015628719431146916,
+   0.042120179973420394
+  ],
+  "vs_plurality": [
+   0.005755566354268549,
+   -0.004458926905320254,
+   0.015848280214918388
+  ],
+  "vs_group_competence": [
+   0.013634709032717351,
+   0.003313602712856237,
+   0.024185430788338524
+  ],
+  "recovered_vs_plurality": 164,
+  "destroyed_vs_plurality": 142,
+  "lower_quartile_acc": 0.5290535450987537
+ },
+ "greedy|r4p_gate": {
+  "S": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.64598211291062,
+  "vs_best_single": [
+   0.02910211145477215,
+   0.015628719431146916,
+   0.042120179973420394
+  ],
+  "vs_plurality": [
+   0.005755566354268549,
+   -0.004458926905320254,
+   0.015848280214918388
+  ],
+  "vs_group_competence": [
+   0.013634709032717351,
+   0.003313602712856237,
+   0.024185430788338524
+  ],
+  "recovered_vs_plurality": 164,
+  "destroyed_vs_plurality": 142,
+  "lower_quartile_acc": 0.5290535450987537
+ },
+ "pairwise|plurality": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6142060656798676,
+  "vs_best_single": [
+   -0.002673935775980296,
+   -0.012420334298297617,
+   0.007695185544606426
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   -0.0032555940684668716,
+   -0.011370582814959057,
+   0.005094631918669302
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.48227769856771974
+ },
+ "pairwise|group_competence": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6174616597483344,
+  "vs_best_single": [
+   0.0005816582924865754,
+   -0.005240799561161422,
+   0.006400600947344325
+  ],
+  "vs_plurality": [
+   0.0032555940684668716,
+   -0.005094631918669312,
+   0.011370582814959056
+  ],
+  "vs_group_competence": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "recovered_vs_plurality": 114,
+  "destroyed_vs_plurality": 105,
+  "lower_quartile_acc": 0.49797121343142237
+ },
+ "pairwise|dawid_skene": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6142060656798676,
+  "vs_best_single": [
+   -0.002673935775980296,
+   -0.012420334298297617,
+   0.007695185544606426
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   -0.0032555940684668716,
+   -0.011370582814959057,
+   0.005094631918669302
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.48227769856771974
+ },
+ "pairwise|stacked": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6142060656798676,
+  "vs_best_single": [
+   -0.002673935775980296,
+   -0.012420334298297617,
+   0.007695185544606426
+  ],
+  "vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_group_competence": [
+   -0.0032555940684668716,
+   -0.011370582814959057,
+   0.005094631918669302
+  ],
+  "recovered_vs_plurality": 0,
+  "destroyed_vs_plurality": 0,
+  "lower_quartile_acc": 0.48227769856771974
+ },
+ "pairwise|family_balanced": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6168800014558479,
+  "vs_best_single": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "vs_plurality": [
+   0.002673935775980296,
+   -0.0076951855446064366,
+   0.012420334298297616
+  ],
+  "vs_group_competence": [
+   -0.0005816582924865754,
+   -0.006400600947344332,
+   0.0052407995611614185
+  ],
+  "recovered_vs_plurality": 158,
+  "destroyed_vs_plurality": 151,
+  "lower_quartile_acc": 0.49797121343142237
+ },
+ "pairwise|r2_prob_average": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6056305022326057,
+  "vs_best_single": [
+   -0.011249499223242143,
+   -0.02716277781932936,
+   0.004600777127544095
+  ],
+  "vs_plurality": [
+   -0.008575563447261847,
+   -0.02145885155927834,
+   0.003827806595357791
+  ],
+  "vs_group_competence": [
+   -0.011831157515728719,
+   -0.02764265384342204,
+   0.003461722254729144
+  ],
+  "recovered_vs_plurality": 182,
+  "destroyed_vs_plurality": 213,
+  "lower_quartile_acc": 0.5001095611492977
+ },
+ "pairwise|r3_specialist": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6183005059378173,
+  "vs_best_single": [
+   0.001420504481969398,
+   -0.006359165565150471,
+   0.009759051711638909
+  ],
+  "vs_plurality": [
+   0.004094440257949694,
+   -0.001745924297509624,
+   0.009771917570899784
+  ],
+  "vs_group_competence": [
+   0.0008388461894828225,
+   -0.005040096777397135,
+   0.00685882035477717
+  ],
+  "recovered_vs_plurality": 50,
+  "destroyed_vs_plurality": 37,
+  "lower_quartile_acc": 0.4985093584140118
+ },
+ "pairwise|r4_gate": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6166733707248104,
+  "vs_best_single": [
+   -0.00020663073103743823,
+   -0.009339070193570515,
+   0.009291185687654416
+  ],
+  "vs_plurality": [
+   0.002467305044942858,
+   -0.001372061430913679,
+   0.0064366361856906095
+  ],
+  "vs_group_competence": [
+   -0.0007882890235240136,
+   -0.00793690767058397,
+   0.006386384796289533
+  ],
+  "recovered_vs_plurality": 30,
+  "destroyed_vs_plurality": 21,
+  "lower_quartile_acc": 0.48978842818145363
+ },
+ "pairwise|r3p_specialist": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6266403538000171,
+  "vs_best_single": [
+   0.009760352344169276,
+   0.0008069323601142682,
+   0.01891944514909284
+  ],
+  "vs_plurality": [
+   0.012434288120149573,
+   0.0028003767456819457,
+   0.02158430599490465
+  ],
+  "vs_group_competence": [
+   0.009178694051682701,
+   0.0008473883731951987,
+   0.0175898090018001
+  ],
+  "recovered_vs_plurality": 157,
+  "destroyed_vs_plurality": 115,
+  "lower_quartile_acc": 0.5041850102118905
+ },
+ "pairwise|r4p_gate": {
+  "S": [
+   "Qwen2.5-1.5B-Instruct",
+   "Qwen3-1.7B",
+   "SmolLM3-3B"
+  ],
+  "acc_macro": 0.6246129145908528,
+  "vs_best_single": [
+   0.007732913135004904,
+   -0.0013391892855524167,
+   0.016742763823562063
+  ],
+  "vs_plurality": [
+   0.0104068489109852,
+   0.002993445544720916,
+   0.017387037937943817
+  ],
+  "vs_group_competence": [
+   0.007151254842518329,
+   -0.000587899480778864,
+   0.015231349821905554
+  ],
+  "recovered_vs_plurality": 95,
+  "destroyed_vs_plurality": 60,
+  "lower_quartile_acc": 0.49911967275218294
+ }
+}

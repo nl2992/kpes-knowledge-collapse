@@ -164,3 +164,52 @@ class GatedOverride(SpecialistStacker):
             if d["a1"] >= 0 and d["p1"] - d["p0"] > self.tau:
                 pred[i] = d["a1"]
         return pred
+
+
+# ---------------------------------------------------------------- probability-aware variants (benchmarks with member logits)
+def _softmax(L):
+    e = np.exp(L - L.max(-1, keepdims=True)); return e / e.sum(-1, keepdims=True)
+
+
+def fit_temperatures(L, gold, grid=(0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0, 3.0, 5.0)):
+    """Per-member temperature on calibration logits L (n, M, 4) by NLL; gold in 0..3."""
+    T = []
+    for m in range(L.shape[1]):
+        nll = [-np.log(np.clip(_softmax(L[:, m] / t)[np.arange(len(gold)), gold], 1e-9, 1)).mean() for t in grid]
+        T.append(grid[int(np.argmin(nll))])
+    return np.array(T)
+
+
+class ProbMixin:
+    """Needs bench attribute .L (n, M_all, 4) of raw member logits aligned with codes columns (letters A-D = codes 0-3)."""
+
+    def fit(self, cal, S):
+        self.T = fit_temperatures(cal.L, cal.gold.astype(int))
+        return super().fit(cal, S)
+
+    def _cands(self, b):
+        X, qid, cand = super()._cands(b)
+        P = _softmax(b.L / self.T[None, :, None])[:, self.S, :]           # (n, |S|, 4) calibrated
+        ps = P[qid, :, cand]                                               # (rows, |S|) prob each member gives the candidate
+        extra = np.stack([ps.sum(1), ps.max(1), ps.mean(1)], 1)
+        return np.hstack([X, extra]), qid, cand
+
+
+class ProbAverage(Aggregator):
+    """R2: argmax of the summed temperature-calibrated member probabilities (candidate answers only come from members' top choices)."""
+    name = "r2_prob_average"
+
+    def fit(self, cal, S):
+        super().fit(cal, S); self.T = fit_temperatures(cal.L, cal.gold.astype(int)); return self
+
+    def predict(self, b):
+        P = _softmax(b.L / self.T[None, :, None])[:, self.S, :].sum(1)
+        return P.argmax(1)
+
+
+class ProbStacker(ProbMixin, SpecialistStacker):
+    name = "r3p_specialist"
+
+
+class ProbGate(ProbMixin, GatedOverride):
+    name = "r4p_gate"

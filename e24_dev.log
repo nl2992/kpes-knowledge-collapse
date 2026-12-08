@@ -1,0 +1,9 @@
+done Qwen/Qwen2.5-1.5B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:04<00:04,  4.75s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:07<00:00,  3.58s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:07<00:00,  3.76s/it]
+done Qwen/Qwen2.5-3B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:05<00:05,  5.60s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:06<00:00,  2.75s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:06<00:00,  3.17s/it]
+done Qwen/Qwen3-1.7B
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:06<00:06,  6.35s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:09<00:00,  4.65s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:09<00:00,  4.91s/it]
+done microsoft/Phi-4-mini-instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|#####     | 1/2 [00:07<00:07,  7.88s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:09<00:00,  4.16s/it]Loading checkpoint shards: 100%|##########| 2/2 [00:09<00:00,  4.71s/it]
+done HuggingFaceTB/SmolLM3-3B
