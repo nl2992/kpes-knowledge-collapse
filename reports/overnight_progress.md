@@ -1,14 +1,14 @@
 # Overnight progress log (append-only)
 ## Checklist
 - [x] WP0 freeze, input audit (experiments/overnight_inputs.json)
-- [ ] E20 cached-output search (HELM MMLU, LRB corrected)
+- [x] E20 cached-output search (LRB flagship, HELM MMLU, CulturalBench dev splits)
 - [x] R1 family-balanced, R3 stacker, R4 gate implemented + tested (src/kpes/retention.py, tests/test_retention.py; code-only features). R2 calibrated-probability aggregation needs logits: BLEnD/INCLUDE only, to do in E23/E24
-- [ ] R3 stacker, R4 gate
+- [x] R3 stacker, R4 gate (code-only and probability-aware)
 - [x] E23 scoring done (25,405 passes, 0/20,324 token mismatches per model); reanalysis k=3 done (experiments/e23_reanalysis_blend_k3.json); k=5 and report still to do
 - [x] E24 INCLUDE audit, dev scoring, frozen test scoring done; RESULT: frozen criteria c1-c3 FAIL, c4 pass (reports/retention_method_results.md)
 - [x] E25 self-ensemble control done (experiments/e25_controls.py); matched cost = same 3 calls (E9 cost results already in paper); group-blind covered by r3p/plurality (no group info) and group_competence comparison; family holdout not run (pool has 4 families, 3 in the ensemble) - noted as limitation
 - [x] E26 recovery-vs-destruction figure (paper/figs/fig_recovery_destruction.pdf, experiments/e26_recovery_destruction.json); main stats already in e24_analysis.json / e23_reanalysis json
-- [ ] claims_audit, Codex method review, manuscript update, final verdict
+- [x] claims_audit, post-hoc Codex review, manuscript update, final verdict (reports/retention_method_results.md)
 ## Log
 - 2026-12-08 tick0: branch + protocol created.
 - 2026-12-08 tick1: WP0 done; input hashes for processed benches written. Next: E20 design (dev/test split of cached pools).
@@ -27,3 +27,4 @@
 - 2026-12-08 tick14: E26 figure made. Net (recovered-destroyed vs plurality): BLEnD test R3p +164/-142 (net +22 of 3,489), R2 +148/-130; INCLUDE test R3p +54/-61 (net -7 of 1,031), group competence +49/-73. Next: claims audit, then manuscript update (appendix) + post-hoc Codex review.
 - 2026-12-08 tick15: paper appendix section 'Retention-aware aggregation: a held-out negative result' + figure + one Limitations sentence added; builds clean (15 pages, 0 undefined, Discussion p8). Next: claims audit report (reports/claims_audit.md), post-hoc Codex review, merge branch to main, final verdict.
 - 2026-12-08 tick16: wrote reports/claims_audit.md; post-hoc Codex review launched once in background (review-stage/E24_POSTHOC_REVIEW.md). Next: read review when it lands (do not retry), fix wrong numbers, merge to main, final verdict.
+- 2026-12-08 tick17: post-hoc Codex review landed: numbers match; three disclosed minor defects (R4 calibration cross-fit leakage, 97.5% vs 95% pass/fail level, comparator wording fixed). All checklist items done. Merging to main and stopping the loop.
