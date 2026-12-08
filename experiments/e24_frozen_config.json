@@ -1,0 +1,24 @@
+{
+ "frozen": "2026-12-08",
+ "dev_n": 569,
+ "dev_cv_acc": {
+  "plurality": 0.4727592267135325,
+  "group_competence": 0.46045694200351495,
+  "dawid_skene": 0.4727592267135325,
+  "stacked": 0.4727592267135325,
+  "family_balanced": 0.4358523725834798,
+  "r2_prob_average": 0.4727592267135325,
+  "r3_specialist": 0.46221441124780316,
+  "r4_gate": 0.46397188049209137,
+  "r3p_specialist": 0.4727592267135325,
+  "r4p_gate": 0.4797891036906854
+ },
+ "dev_cv_best_single": 0.4428822495606327,
+ "selector": "topk_accuracy",
+ "k": 3,
+ "primary_method": "r3p_specialist",
+ "secondary_method": "r4p_gate",
+ "strongest_baseline": "plurality",
+ "bootstrap": "paired cluster Poisson, 2000 reps, seed 20261211, 95% intervals (primary 97.5%)",
+ "fit_data_for_test": "INCLUDE dev only"
+}
