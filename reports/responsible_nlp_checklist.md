@@ -13,9 +13,10 @@
 | LLMRouterBench code | MIT | verified (LICENSE file in repo) |
 | SmolLM3-3B | Apache-2.0 | verified (cached card) |
 | Qwen2.5-3B-Instruct | Qwen research licence (non-commercial) | verified (HF card, search); we use it for research only and do not redistribute weights |
-| Qwen2.5-1.5B-Instruct, Qwen3-1.7B | Apache-2.0 | verified from secondary listings that cite the HF repos (2026-12-05); read the HF cards before release |
-| Phi-4-mini-instruct | MIT (from memory) | still unverified: no source found in search; read the HF card |
-| HELM MMLU predictions, LLMRouterBench model outputs | follow upstream terms | to confirm; outputs of commercial APIs are subject to provider terms |
+| Qwen2.5-1.5B-Instruct, Qwen3-1.7B | Apache-2.0 | verified (HF card YAML, 2026-12-08) |
+| Phi-4-mini-instruct | MIT | verified (HF card YAML and body, 2026-12-08) |
+| HELM code | Apache-2.0 | verified (LICENSE file, 2026-12-08) |
+| HELM MMLU predictions, LLMRouterBench model outputs | follow upstream terms | data licence not stated in the code licence; outputs of commercial APIs are subject to provider terms; do not redistribute raw outputs |
 
 Software (pinned in README): Python 3.13.1, numpy 2.4.2, scipy 1.17.1, pandas 3.0.1, torch 2.6.0+cu124, transformers 4.57.1, scikit-learn 1.6.1, matplotlib 3.10.8. Model revisions are recorded in each `presentations.meta.json`.
 Remaining open: confirm the 'to confirm' rows.
