@@ -4,7 +4,7 @@
 - [ ] E20 cached-output search (HELM MMLU, LRB corrected)
 - [x] R1 family-balanced, R3 stacker, R4 gate implemented + tested (src/kpes/retention.py, tests/test_retention.py; code-only features). R2 calibrated-probability aggregation needs logits: BLEnD/INCLUDE only, to do in E23/E24
 - [ ] R3 stacker, R4 gate
-- [x] E23 scoring done (25,405 passes, 0/101,620... token mismatches: 0/20,324 per model); reanalysis k=3 done (experiments/e23_reanalysis_blend_k3.json); k=5 and report still to do
+- [x] E23 scoring done (25,405 passes, 0/20,324 token mismatches per model); reanalysis k=3 done (experiments/e23_reanalysis_blend_k3.json); k=5 and report still to do
 - [ ] E24 INCLUDE audit, throughput benchmark, dev scoring, frozen test scoring
 - [ ] E25 matched cost / holdouts / self-ensemble
 - [ ] E26 stats + figures
@@ -19,3 +19,4 @@
 - 2026-12-08 tick6: fixed E23 crash (prompt_samples key with P0-only), relaunched E23. INCLUDE-2.0 not on Hub; original INCLUDE (CohereLabs/include-base-44, Apache-2.0) downloaded, 1,600-item sample (8 languages, dev/test by (language, subject) cluster) frozen in reports/e24_protocol.md. No models scored on it yet. Next: E23 progress; throughput benchmark; then scoring INCLUDE dev with the five models after E23 (GPU serial).
 - 2026-12-08 tick7: wrote experiments/e24_score.py (INCLUDE scorer, cap 8,000, token check asserted). Not run (GPU busy with E23). Dev split to be scored after E23.
 - 2026-12-08 tick8: E23 scoring finished; INCLUDE dev scored (5 models). e23_reanalysis.py (BLEnD cal->test, corrected logits, retrospective): top-k plurality +2.33 pp over best single (SmolLM3), r3p_specialist +2.91 pp [+1.56,+4.21], r4p_gate same, r2_prob_average +2.85, group_competence +1.55; r3p vs group_competence +1.36 pp. Greedy and top-k pick the same k=3 ensemble. Pairwise ensemble: r3p +0.98 [+0.08,+1.89]. These are retrospective (test split was inspected); the held-out decision is INCLUDE test. Next: freeze KPES-R config (r3p/r4p, k, selector) on BLEnD cal + INCLUDE dev only, Codex review, then score INCLUDE test.
+- 2026-12-08 tick9: KPES-R config frozen on INCLUDE dev (cluster-CV; experiments/e24_frozen_config.json, addendum in reports/e24_protocol.md): topk k=3, primary r3p_specialist, strongest baseline plurality; dev CV best single .443, plurality/r3p .473, r4p .480. Codex review of the freeze launched (review-stage/E24_FREEZE_REVIEW.md, running). Test not scored. Next: read review, fix defects, then score INCLUDE test (GPU) and analyse.
