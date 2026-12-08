@@ -17,3 +17,7 @@ Deviations: (1) planned pre-test Codex freeze review did not complete (hung); po
 Verdict: the sprint did not produce a successful ensemble method. The paper's honest positioning is the diagnosis (availability, suppression) plus corrected-scoring and held-out negative results for recovery methods. Do not describe KPES-R as an ensemble contribution.
 
 Post-hoc Codex review (review-stage/E24_POSTHOC_REVIEW.md): all paper numbers match the JSON files; no test-to-fitting leakage or probability/candidate misalignment. Disclosed defects: (a) R4/R4p gate: temperatures and group competence are fitted on all calibration labels before the cross-fit used to choose tau (internal calibration leakage, no test leakage); (b) e24_analysis.py pass/fail used the 97.5% intervals while e24_protocol.md says 95%: the stricter test was used, no criterion changes, the paper quotes 95%; (c) recovery counts are versus plurality (paper wording fixed).
+
+## Addendum 2026-12-08 (open-items loop)
+- Appendix paragraph 'Composition sensitivity and simple baselines': numbers from experiments/e27_subsets.json (INCLUDE r3p-plurality +3.9 [1.6,5.9] and +3.0 [0.2,4.4] for the two Qwen2.5+Phi+SmolLM3 subsets; frozen subset +0.3 reported; CI excludes 0 in 2/10 on INCLUDE and 2/10 on BLEnD) and e28_baselines.json. Labelled post hoc; no claim of a KPES-R success. E28 methods are generic stand-ins, not DFPE/LENS/CAAF.
+- Licences verified 2026-12-08 (reports/responsible_nlp_checklist.md). E16 v2 failed the per-country gate; not in paper beyond the limitation.
