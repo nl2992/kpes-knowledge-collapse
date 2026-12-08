@@ -2,7 +2,7 @@
 ## Checklist
 - [x] WP0 freeze, input audit (experiments/overnight_inputs.json)
 - [ ] E20 cached-output search (HELM MMLU, LRB corrected)
-- [ ] R1/R2 baselines implemented + tested
+- [x] R1 family-balanced, R3 stacker, R4 gate implemented + tested (src/kpes/retention.py, tests/test_retention.py; code-only features). R2 calibrated-probability aggregation needs logits: BLEnD/INCLUDE only, to do in E23/E24
 - [ ] R3 stacker, R4 gate
 - [ ] E23 BLEnD corrected full scoring (25,405 passes) + reanalysis
 - [ ] E24 INCLUDE audit, throughput benchmark, dev scoring, frozen test scoring
@@ -12,3 +12,4 @@
 ## Log
 - 2026-12-08 tick0: branch + protocol created.
 - 2026-12-08 tick1: WP0 done; input hashes for processed benches written. Next: E20 design (dev/test split of cached pools).
+- 2026-12-08 tick2: R1, R3, R4 implemented and unit-tested (3 tests pass). Cached HELM/LRB benches carry answer codes only (no probabilities), so R2 applies only to BLEnD/INCLUDE logits. Next: E20 runner on LRB flagship/HELM with calibration/dev split.
