@@ -1,6 +1,6 @@
 # Overnight progress log (append-only)
 ## Checklist
-- [ ] WP0 freeze, input audit
+- [x] WP0 freeze, input audit (experiments/overnight_inputs.json)
 - [ ] E20 cached-output search (HELM MMLU, LRB corrected)
 - [ ] R1/R2 baselines implemented + tested
 - [ ] R3 stacker, R4 gate
@@ -11,3 +11,4 @@
 - [ ] claims_audit, Codex method review, manuscript update, final verdict
 ## Log
 - 2026-12-08 tick0: branch + protocol created.
+- 2026-12-08 tick1: WP0 done; input hashes for processed benches written. Next: E20 design (dev/test split of cached pools).
