@@ -1,0 +1,970 @@
+{
+ "include": [
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B"
+   ],
+   "families": [
+    "qwen"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.5814,
+   "r3p_specialist": {
+    "acc": 0.5523,
+    "vs_plurality": [
+     -0.0291,
+     -0.0483,
+     0.0065
+    ],
+    "vs_best_in_subset": [
+     -0.0189,
+     -0.0479,
+     0.0159
+    ],
+    "recovered": 45,
+    "destroyed": 73
+   },
+   "r4p_gate": {
+    "acc": 0.5555,
+    "vs_plurality": [
+     -0.0259,
+     -0.047,
+     -0.0026
+    ],
+    "vs_best_in_subset": [
+     -0.0157,
+     -0.047,
+     0.0091
+    ],
+    "recovered": 40,
+    "destroyed": 64
+   },
+   "plurality_vs_best_in_subset": [
+    0.0103,
+    -0.0079,
+    0.0201
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct"
+   ],
+   "families": [
+    "phi",
+    "qwen"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.5684,
+   "r3p_specialist": {
+    "acc": 0.5768,
+    "vs_plurality": [
+     0.0085,
+     -0.0094,
+     0.0326
+    ],
+    "vs_best_in_subset": [
+     0.0057,
+     -0.014,
+     0.0314
+    ],
+    "recovered": 63,
+    "destroyed": 52
+   },
+   "r4p_gate": {
+    "acc": 0.581,
+    "vs_plurality": [
+     0.0127,
+     -0.0045,
+     0.0361
+    ],
+    "vs_best_in_subset": [
+     0.0098,
+     -0.0096,
+     0.0337
+    ],
+    "recovered": 58,
+    "destroyed": 43
+   },
+   "plurality_vs_best_in_subset": [
+    -0.0028,
+    -0.0229,
+    0.0147
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.569,
+   "r3p_specialist": {
+    "acc": 0.5804,
+    "vs_plurality": [
+     0.0114,
+     -0.0095,
+     0.0226
+    ],
+    "vs_best_in_subset": [
+     0.0092,
+     -0.0218,
+     0.0331
+    ],
+    "recovered": 50,
+    "destroyed": 38
+   },
+   "r4p_gate": {
+    "acc": 0.5809,
+    "vs_plurality": [
+     0.0119,
+     -0.0056,
+     0.0211
+    ],
+    "vs_best_in_subset": [
+     0.0097,
+     -0.0192,
+     0.0335
+    ],
+    "recovered": 38,
+    "destroyed": 26
+   },
+   "plurality_vs_best_in_subset": [
+    -0.0022,
+    -0.0212,
+    0.0219
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct"
+   ],
+   "families": [
+    "phi",
+    "qwen"
+   ],
+   "best_in_subset": "Qwen3-1.7B",
+   "plurality_acc": 0.5373,
+   "r3p_specialist": {
+    "acc": 0.5379,
+    "vs_plurality": [
+     0.0006,
+     -0.0201,
+     0.0198
+    ],
+    "vs_best_in_subset": [
+     0.0329,
+     0.0066,
+     0.0508
+    ],
+    "recovered": 59,
+    "destroyed": 57
+   },
+   "r4p_gate": {
+    "acc": 0.5424,
+    "vs_plurality": [
+     0.0051,
+     -0.0105,
+     0.0228
+    ],
+    "vs_best_in_subset": [
+     0.0374,
+     0.0115,
+     0.057
+    ],
+    "recovered": 46,
+    "destroyed": 39
+   },
+   "plurality_vs_best_in_subset": [
+    0.0323,
+    0.0085,
+    0.0479
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen3-1.7B",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.5536,
+   "r3p_specialist": {
+    "acc": 0.5564,
+    "vs_plurality": [
+     0.0027,
+     -0.0327,
+     0.0221
+    ],
+    "vs_best_in_subset": [
+     0.0409,
+     -0.0015,
+     0.0618
+    ],
+    "recovered": 61,
+    "destroyed": 58
+   },
+   "r4p_gate": {
+    "acc": 0.5564,
+    "vs_plurality": [
+     0.0027,
+     -0.0327,
+     0.0221
+    ],
+    "vs_best_in_subset": [
+     0.0409,
+     -0.0015,
+     0.0618
+    ],
+    "recovered": 61,
+    "destroyed": 58
+   },
+   "plurality_vs_best_in_subset": [
+    0.0381,
+    0.019,
+    0.0498
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "phi",
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.5249,
+   "r3p_specialist": {
+    "acc": 0.5643,
+    "vs_plurality": [
+     0.0394,
+     0.0156,
+     0.0585
+    ],
+    "vs_best_in_subset": [
+     0.0488,
+     0.0176,
+     0.0696
+    ],
+    "recovered": 85,
+    "destroyed": 41
+   },
+   "r4p_gate": {
+    "acc": 0.5506,
+    "vs_plurality": [
+     0.0257,
+     0.0078,
+     0.043
+    ],
+    "vs_best_in_subset": [
+     0.0351,
+     0.0083,
+     0.0574
+    ],
+    "recovered": 60,
+    "destroyed": 31
+   },
+   "plurality_vs_best_in_subset": [
+    0.0094,
+    -0.01,
+    0.024
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct"
+   ],
+   "families": [
+    "phi",
+    "qwen"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.5719,
+   "r3p_specialist": {
+    "acc": 0.5864,
+    "vs_plurality": [
+     0.0144,
+     -0.0114,
+     0.0429
+    ],
+    "vs_best_in_subset": [
+     0.0152,
+     -0.0152,
+     0.0485
+    ],
+    "recovered": 66,
+    "destroyed": 50
+   },
+   "r4p_gate": {
+    "acc": 0.5864,
+    "vs_plurality": [
+     0.0144,
+     -0.0114,
+     0.0429
+    ],
+    "vs_best_in_subset": [
+     0.0152,
+     -0.0152,
+     0.0485
+    ],
+    "recovered": 66,
+    "destroyed": 50
+   },
+   "plurality_vs_best_in_subset": [
+    0.0007,
+    -0.0178,
+    0.0196
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.5811,
+   "r3p_specialist": {
+    "acc": 0.5739,
+    "vs_plurality": [
+     -0.0072,
+     -0.0363,
+     0.0221
+    ],
+    "vs_best_in_subset": [
+     0.0027,
+     -0.0347,
+     0.0347
+    ],
+    "recovered": 54,
+    "destroyed": 61
+   },
+   "r4p_gate": {
+    "acc": 0.5812,
+    "vs_plurality": [
+     0.0001,
+     -0.0267,
+     0.0245
+    ],
+    "vs_best_in_subset": [
+     0.01,
+     -0.0254,
+     0.0352
+    ],
+    "recovered": 28,
+    "destroyed": 28
+   },
+   "plurality_vs_best_in_subset": [
+    0.0099,
+    -0.0106,
+    0.0275
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "phi",
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.5641,
+   "r3p_specialist": {
+    "acc": 0.5944,
+    "vs_plurality": [
+     0.0303,
+     0.0023,
+     0.0443
+    ],
+    "vs_best_in_subset": [
+     0.0232,
+     -0.0067,
+     0.045
+    ],
+    "recovered": 77,
+    "destroyed": 47
+   },
+   "r4p_gate": {
+    "acc": 0.5944,
+    "vs_plurality": [
+     0.0303,
+     0.0023,
+     0.0443
+    ],
+    "vs_best_in_subset": [
+     0.0232,
+     -0.0067,
+     0.045
+    ],
+    "recovered": 77,
+    "destroyed": 47
+   },
+   "plurality_vs_best_in_subset": [
+    -0.0071,
+    -0.0293,
+    0.016
+   ]
+  },
+  {
+   "members": [
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "phi",
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.5356,
+   "r3p_specialist": {
+    "acc": 0.5593,
+    "vs_plurality": [
+     0.0237,
+     -0.0024,
+     0.0426
+    ],
+    "vs_best_in_subset": [
+     0.0438,
+     0.0143,
+     0.0648
+    ],
+    "recovered": 76,
+    "destroyed": 51
+   },
+   "r4p_gate": {
+    "acc": 0.5537,
+    "vs_plurality": [
+     0.0182,
+     -0.0,
+     0.0363
+    ],
+    "vs_best_in_subset": [
+     0.0382,
+     0.0133,
+     0.064
+    ],
+    "recovered": 48,
+    "destroyed": 29
+   },
+   "plurality_vs_best_in_subset": [
+    0.0201,
+    0.0001,
+    0.0429
+   ]
+  }
+ ],
+ "blend": [
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B"
+   ],
+   "families": [
+    "qwen"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.6102,
+   "r3p_specialist": {
+    "acc": 0.619,
+    "vs_plurality": [
+     0.0088,
+     -0.0017,
+     0.0191
+    ],
+    "vs_best_in_subset": [
+     0.0045,
+     -0.0072,
+     0.0166
+    ],
+    "recovered": 169,
+    "destroyed": 139
+   },
+   "r4p_gate": {
+    "acc": 0.6194,
+    "vs_plurality": [
+     0.0092,
+     -0.0008,
+     0.0185
+    ],
+    "vs_best_in_subset": [
+     0.0049,
+     -0.0067,
+     0.0164
+    ],
+    "recovered": 160,
+    "destroyed": 129
+   },
+   "plurality_vs_best_in_subset": [
+    -0.0043,
+    -0.0161,
+    0.0078
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct"
+   ],
+   "families": [
+    "phi",
+    "qwen"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.618,
+   "r3p_specialist": {
+    "acc": 0.6314,
+    "vs_plurality": [
+     0.0133,
+     0.0018,
+     0.0248
+    ],
+    "vs_best_in_subset": [
+     0.0169,
+     0.0049,
+     0.0286
+    ],
+    "recovered": 202,
+    "destroyed": 158
+   },
+   "r4p_gate": {
+    "acc": 0.6314,
+    "vs_plurality": [
+     0.0133,
+     0.0018,
+     0.0248
+    ],
+    "vs_best_in_subset": [
+     0.0169,
+     0.0049,
+     0.0286
+    ],
+    "recovered": 202,
+    "destroyed": 158
+   },
+   "plurality_vs_best_in_subset": [
+    0.0036,
+    -0.0099,
+    0.0169
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.6293,
+   "r3p_specialist": {
+    "acc": 0.6388,
+    "vs_plurality": [
+     0.0095,
+     -0.0025,
+     0.0214
+    ],
+    "vs_best_in_subset": [
+     0.0219,
+     0.01,
+     0.0338
+    ],
+    "recovered": 221,
+    "destroyed": 189
+   },
+   "r4p_gate": {
+    "acc": 0.6388,
+    "vs_plurality": [
+     0.0095,
+     -0.0025,
+     0.0214
+    ],
+    "vs_best_in_subset": [
+     0.0219,
+     0.01,
+     0.0338
+    ],
+    "recovered": 221,
+    "destroyed": 189
+   },
+   "plurality_vs_best_in_subset": [
+    0.0124,
+    0.0001,
+    0.025
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct"
+   ],
+   "families": [
+    "phi",
+    "qwen"
+   ],
+   "best_in_subset": "Phi-4-mini-instruct",
+   "plurality_acc": 0.5995,
+   "r3p_specialist": {
+    "acc": 0.6068,
+    "vs_plurality": [
+     0.0074,
+     -0.0048,
+     0.0199
+    ],
+    "vs_best_in_subset": [
+     0.0119,
+     -0.0015,
+     0.0252
+    ],
+    "recovered": 195,
+    "destroyed": 172
+   },
+   "r4p_gate": {
+    "acc": 0.6068,
+    "vs_plurality": [
+     0.0074,
+     -0.0048,
+     0.0199
+    ],
+    "vs_best_in_subset": [
+     0.0119,
+     -0.0015,
+     0.0252
+    ],
+    "recovered": 195,
+    "destroyed": 172
+   },
+   "plurality_vs_best_in_subset": [
+    0.0045,
+    -0.006,
+    0.0146
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen3-1.7B",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.6142,
+   "r3p_specialist": {
+    "acc": 0.6266,
+    "vs_plurality": [
+     0.0124,
+     0.0028,
+     0.0216
+    ],
+    "vs_best_in_subset": [
+     0.0098,
+     0.0008,
+     0.0189
+    ],
+    "recovered": 157,
+    "destroyed": 115
+   },
+   "r4p_gate": {
+    "acc": 0.6246,
+    "vs_plurality": [
+     0.0104,
+     0.003,
+     0.0174
+    ],
+    "vs_best_in_subset": [
+     0.0077,
+     -0.0013,
+     0.0167
+    ],
+    "recovered": 95,
+    "destroyed": 60
+   },
+   "plurality_vs_best_in_subset": [
+    -0.0027,
+    -0.0124,
+    0.0077
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-1.5B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "phi",
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.6212,
+   "r3p_specialist": {
+    "acc": 0.6299,
+    "vs_plurality": [
+     0.0086,
+     -0.0029,
+     0.0203
+    ],
+    "vs_best_in_subset": [
+     0.013,
+     0.0022,
+     0.0239
+    ],
+    "recovered": 190,
+    "destroyed": 161
+   },
+   "r4p_gate": {
+    "acc": 0.6317,
+    "vs_plurality": [
+     0.0105,
+     0.0,
+     0.0209
+    ],
+    "vs_best_in_subset": [
+     0.0148,
+     0.0042,
+     0.0252
+    ],
+    "recovered": 163,
+    "destroyed": 128
+   },
+   "plurality_vs_best_in_subset": [
+    0.0044,
+    -0.0068,
+    0.0154
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct"
+   ],
+   "families": [
+    "phi",
+    "qwen"
+   ],
+   "best_in_subset": "Qwen2.5-3B-Instruct",
+   "plurality_acc": 0.6193,
+   "r3p_specialist": {
+    "acc": 0.6279,
+    "vs_plurality": [
+     0.0086,
+     -0.0017,
+     0.0191
+    ],
+    "vs_best_in_subset": [
+     0.0134,
+     0.001,
+     0.0262
+    ],
+    "recovered": 168,
+    "destroyed": 139
+   },
+   "r4p_gate": {
+    "acc": 0.6279,
+    "vs_plurality": [
+     0.0086,
+     -0.0017,
+     0.0191
+    ],
+    "vs_best_in_subset": [
+     0.0134,
+     0.001,
+     0.0262
+    ],
+    "recovered": 168,
+    "destroyed": 139
+   },
+   "plurality_vs_best_in_subset": [
+    0.0048,
+    -0.0086,
+    0.0181
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.6379,
+   "r3p_specialist": {
+    "acc": 0.6379,
+    "vs_plurality": [
+     0.0,
+     -0.0098,
+     0.0098
+    ],
+    "vs_best_in_subset": [
+     0.021,
+     0.0085,
+     0.0335
+    ],
+    "recovered": 133,
+    "destroyed": 130
+   },
+   "r4p_gate": {
+    "acc": 0.6379,
+    "vs_plurality": [
+     0.0,
+     -0.0098,
+     0.0098
+    ],
+    "vs_best_in_subset": [
+     0.021,
+     0.0085,
+     0.0335
+    ],
+    "recovered": 133,
+    "destroyed": 130
+   },
+   "plurality_vs_best_in_subset": [
+    0.021,
+    0.0107,
+    0.0313
+   ]
+  },
+  {
+   "members": [
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "phi",
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.6402,
+   "r3p_specialist": {
+    "acc": 0.646,
+    "vs_plurality": [
+     0.0058,
+     -0.0045,
+     0.0158
+    ],
+    "vs_best_in_subset": [
+     0.0291,
+     0.0156,
+     0.0421
+    ],
+    "recovered": 164,
+    "destroyed": 142
+   },
+   "r4p_gate": {
+    "acc": 0.646,
+    "vs_plurality": [
+     0.0058,
+     -0.0045,
+     0.0158
+    ],
+    "vs_best_in_subset": [
+     0.0291,
+     0.0156,
+     0.0421
+    ],
+    "recovered": 164,
+    "destroyed": 142
+   },
+   "plurality_vs_best_in_subset": [
+    0.0233,
+    0.0122,
+    0.0346
+   ]
+  },
+  {
+   "members": [
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "families": [
+    "phi",
+    "qwen",
+    "smol"
+   ],
+   "best_in_subset": "SmolLM3-3B",
+   "plurality_acc": 0.6282,
+   "r3p_specialist": {
+    "acc": 0.6296,
+    "vs_plurality": [
+     0.0015,
+     -0.009,
+     0.0115
+    ],
+    "vs_best_in_subset": [
+     0.0128,
+     0.0016,
+     0.0237
+    ],
+    "recovered": 145,
+    "destroyed": 139
+   },
+   "r4p_gate": {
+    "acc": 0.6334,
+    "vs_plurality": [
+     0.0053,
+     -0.0011,
+     0.0121
+    ],
+    "vs_best_in_subset": [
+     0.0166,
+     0.0043,
+     0.0282
+    ],
+    "recovered": 83,
+    "destroyed": 64
+   },
+   "plurality_vs_best_in_subset": [
+    0.0113,
+    -0.0018,
+    0.024
+   ]
+  }
+ ]
+}
