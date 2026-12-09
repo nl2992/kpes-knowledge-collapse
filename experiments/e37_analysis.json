@@ -1,0 +1,111 @@
+{
+ "U": {
+  "members": [
+   "granite-3.3-2b-instruct",
+   "Falcon3-3B-Instruct",
+   "SmolLM2-1.7B-Instruct"
+  ],
+  "n_test": 1789,
+  "certified_tau": null,
+  "acc_macro": {
+   "plurality": 0.3475,
+   "kpes_rc": 0.3475,
+   "prob_avg": 0.3684,
+   "conf_sum": 0.3608,
+   "dfpe_style": 0.3552,
+   "best_single": 0.3535
+  },
+  "strongest_baseline_by_dev": "prob_avg",
+  "dev_acc_cal": {
+   "plurality": 0.3548922056384743,
+   "prob_avg": 0.36981757877280264,
+   "conf_sum": 0.3548922056384743,
+   "dfpe_style": 0.3582089552238806
+  },
+  "kpes_rc_vs_plurality": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "kpes_rc_vs_strongest": [
+   -0.0209,
+   -0.0306,
+   -0.0011
+  ],
+  "kpes_rc_vs_best_single": [
+   -0.006,
+   -0.0204,
+   0.0146
+  ],
+  "prob_avg_vs_plurality": [
+   0.0209,
+   0.0011,
+   0.0306
+  ],
+  "recovered": 0,
+  "destroyed": 0,
+  "suppression_reduction": 0.0,
+  "lq_diff": 0.0,
+  "criteria": {
+   "vs_plurality_ge_2pp_ci_pos": false,
+   "vs_strongest_ge_1pp_ci_pos": false,
+   "suppression_reduction_ge_15pct": false,
+   "lq_noninferior": true
+  }
+ },
+ "S": {
+  "members": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "n_test": 1789,
+  "certified_tau": 0.23342495471824354,
+  "acc_macro": {
+   "plurality": 0.4413,
+   "kpes_rc": 0.4452,
+   "prob_avg": 0.4385,
+   "conf_sum": 0.4355,
+   "dfpe_style": 0.4312,
+   "best_single": 0.4357
+  },
+  "strongest_baseline_by_dev": "plurality",
+  "dev_acc_cal": {
+   "plurality": 0.4925373134328358,
+   "prob_avg": 0.4792703150912106,
+   "conf_sum": 0.4892205638474295,
+   "dfpe_style": 0.4892205638474295
+  },
+  "kpes_rc_vs_plurality": [
+   0.004,
+   -0.0041,
+   0.0048
+  ],
+  "kpes_rc_vs_strongest": [
+   0.004,
+   -0.0041,
+   0.0048
+  ],
+  "kpes_rc_vs_best_single": [
+   0.0096,
+   -0.0076,
+   0.0166
+  ],
+  "prob_avg_vs_plurality": [
+   -0.0028,
+   -0.0128,
+   0.0161
+  ],
+  "recovered": 17,
+  "destroyed": 12,
+  "suppression_reduction": 0.0107,
+  "lq_diff": 0.0072,
+  "criteria": {
+   "vs_plurality_ge_2pp_ci_pos": false,
+   "vs_strongest_ge_1pp_ci_pos": false,
+   "suppression_reduction_ge_15pct": false,
+   "lq_noninferior": true
+  }
+ },
+ "all_criteria_met_both_regimes": false
+}
