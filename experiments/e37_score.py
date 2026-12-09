@@ -22,7 +22,11 @@ def prompt(tok, row):
     return re.sub(r"Today Date: \d{2} \w+ \d{4}", f"Today Date: {DATE}", t) + "Answer:"
 
 
-def score(mid, df, split, batch=8):
+import os
+BATCH = int(os.environ.get('E37_BATCH', '8'))  # speed/memory setting only; recorded in meta
+
+
+def score(mid, df, split, batch=BATCH):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     rev = cached_revision(mid)
