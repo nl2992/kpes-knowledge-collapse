@@ -1,0 +1,24 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:08<00:08,  8.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  3.54s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:08<00:00,  4.25s/it]
+done ibm-granite/granite-3.3-2b-instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:09<00:09,  9.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:11<00:00,  4.93s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:11<00:00,  5.54s/it]
+done tiiuae/Falcon3-3B-Instruct
+Traceback (most recent call last):
+  File "C:\Users\nigel\Desktop\ACL-27\kpes-knowledge-collapse\experiments\e37_score.py", line 62, in <module>
+    score(m, df, a.split); print("done", m, flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\nigel\Desktop\ACL-27\kpes-knowledge-collapse\experiments\e37_score.py", line 31, in score
+    model = AutoModelForCausalLM.from_pretrained(mid, revision=rev, dtype=torch.bfloat16, device_map="cuda", use_kernels=False).eval()
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nigel\AppData\Local\Programs\Python\Python313\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nigel\AppData\Local\Programs\Python\Python313\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\nigel\AppData\Local\Programs\Python\Python313\Lib\site-packages\transformers\modeling_utils.py", line 4924, in from_pretrained
+    if is_from_file and not is_sharded and checkpoint_files[0].endswith(".safetensors"):
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'endswith'
