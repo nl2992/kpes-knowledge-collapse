@@ -1,0 +1,3 @@
+Saved the 64-claim audit to [REFRAME_AUDIT.md](review-stage/REFRAME_AUDIT.md).
+
+Core counts and E37 outcome numbers check out. The report flags aggregation labels, feature counts, AUROC reporting, family novelty, and unsupported safety/signal claims. No other files were edited.

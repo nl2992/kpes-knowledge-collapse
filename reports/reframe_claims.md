@@ -13,12 +13,14 @@ Ensembles of heterogeneous LLMs are meant to retain knowledge any single model l
 | items with a competing candidate / challenger right and plurality wrong / plurality right and challenger wrong (8,900 INCLUDE items, 30 languages, E24+E29+E30, 3-model fixed ensemble) | experiments/e31_pairs.npz | 6,546 / 1,807 / 2,520 |
 | pair-oracle headroom (m) | e31_pairs.npz: sum(ok1>ok0)/8900 | +20.3 pp |
 | deployed R3p leave-languages-out: recovered / destroyed / net (m) | e31_pairs.npz (dp>0); e32_rc_include.json | 691 / 558 / +1.49 pp (fold mean +1.57) |
-| recovery-vs-destruction AUROC pooled: score dp / logistic 18 feat / boosting | e31_diagnosis.json | .649 / .648 / .643 |
+| recovery-vs-destruction AUROC pooled: score dp / logistic 20 feat / boosting | e31_diagnosis.json | .649 / .648 / .643 |
 | same with dependence features and separate pR,pD (INCLUDE; BLEnD) | e32_rc_include.json, e32_rc_blend.json | .650-.650 (RC-2/RC-4); .644 BLEnD; gain +1.46 / +0.33 pp (m) |
 | BLEnD deployed R3p gain (m, 5,081 items, 16 countries) | e32_rc_blend.json | +0.41 pp |
 | calibrated prob. average gain (m, leave-groups-out) INCLUDE / BLEnD | e36_baselines_*.json | +1.30 / +0.67 pp |
 | certification: fraction certified, test gain certified vs R3p (m, dev) | e35_certify.json | 97.7%; +1.44 vs +1.51 pp; 0 violations in 300 |
-| E37 unseen families (M): plurality / KPES-RC / prob avg; prob avg minus plurality | e37_analysis.json | .3475 / .3475 (no threshold certified) / .3684; +2.1 pp [+0.1,+3.1] |
-| E37 seen families (M): plurality / KPES-RC / prob avg; KPES-RC minus plurality; prob avg minus plurality | e37_analysis.json | .4413 / .4452 / .4385; +0.4 [-0.4,+0.5]; -0.3 [-1.3,+1.6] |
+| E37 three checkpoints new to the fit (granite, Falcon3, SmolLM2; two new families) (M): plurality / KPES-RC / prob avg; prob avg minus plurality | e37_analysis.json | .3475 / .3475 (no threshold certified) / .3684; +2.1 pp [+0.1,+3.1] |
+| E37 original three (M): plurality / KPES-RC / prob avg; KPES-RC minus plurality; prob avg minus plurality | e37_analysis.json | .4413 / .4452 / .4385; +0.4 [-0.4,+0.5]; -0.3 [-1.3,+1.6] |
 | E37 pooled prob avg minus plurality (inverse variance, derived) | e37_results.md | about +0.9 pp [-0.2,+1.9] |
 Metric labels: E31/E32/E36/E35 are micro (all test items pooled); E29/E30/E37 are macro-language. Do not mix.
+
+Corrections after the zero-context audit (review-stage/REFRAME_AUDIT.md): 20 features not 18; AUROC computed over the 4,327 pairs where exactly one of plurality/challenger is right (deployed 1,249 overrides: .55); boosted .64; fold range .61-.67; E31 +1.5 pooled vs +1.57 fold mean, E32/E36 numbers are fold means, E35 means over 300 splits; U is three new checkpoints (SmolLM2 shares a family with SmolLM3); certificate 'no threshold certified', normal-approximation heuristic not a guarantee; E37 pool is an approximate independence-based pool; 'nothing observable' and 'unless a new signal' removed as overclaims.
