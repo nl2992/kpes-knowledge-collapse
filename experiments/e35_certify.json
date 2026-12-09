@@ -1,0 +1,11 @@
+{
+ "reps": 300,
+ "certified_fraction": 0.9766666666666667,
+ "mean_test_gain_certified_policy_pp": 1.44,
+ "mean_test_gain_uncertified_R3p_pp": 1.508,
+ "mean_test_gain_plurality_pp": 0.0,
+ "violations_certified_test_gain_below_0": 0,
+ "min_test_gain_certified_pp": 0.282,
+ "P5_test_gain_certified_pp": 0.635,
+ "P5_test_gain_R3p_pp": 0.813
+}
