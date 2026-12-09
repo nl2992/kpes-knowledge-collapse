@@ -16,3 +16,4 @@ Rules: local GPU only, no paid APIs, no tuning on held-out test, Codex 6.1 mediu
 - 2026-12-08 tick5: item 5 done. Appendix paragraph (E27 composition sensitivity, E28 generic baselines, both labelled exploratory/post hoc) added to the sec:kpesr section; paper 15 pages, 0 undefined references, Limitations on page 8; 38 tests pass. Loop stopped.
 - 2026-12-08 E29 mixed-family prospective test done: primary R3p minus plurality +1.3 pp [-0.3,+2.9], not supported (see reports/e29_results.md). Mixed ensemble coincided with top-k control.
 - 2026-12-08 E30 done: primary +1.8 pp [-0.7,+3.0] not supported; pooled E29+E30 +1.5 [+0.3,+2.7]. reports/e30_results.md
+- 2026-12-09 E31 done (KPES 2.0 diagnostic): second-stage gating adds nothing (AUROC .65), reports/e31_results.md
