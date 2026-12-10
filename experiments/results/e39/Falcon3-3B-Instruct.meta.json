@@ -1,0 +1,1 @@
+{"model": "tiiuae/Falcon3-3B-Instruct", "revision": "411bb94318f94f7a5735b77109f456b1e74b42a1", "n_pairs": 1500, "passes_new": 7500, "passes_total": 7500, "prompt_tokens_new": 1408840, "by_method": {"v5": [1500, 308989], "v2_01": [1500, 281770], "v2_10": [1500, 282104], "v1_a1": [1500, 266839], "v1_a0": [1500, 269138]}}
