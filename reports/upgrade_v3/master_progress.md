@@ -11,7 +11,7 @@
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | NOT STARTED | |
 | 7 | Reliability / free-form | NOT STARTED | |
-| 9 | Power + confirmation protocol | NOT STARTED | |
+| 9 | Power + confirmation protocol | IMPLEMENTED (power prelim) | power_analysis.md written; protocol not started |
 | 12 | Ablations | NOT STARTED | |
 | 16 | Final review | NOT STARTED | |
 
@@ -21,3 +21,4 @@
 - 2026-12-09 tick3: Added src/kpes/verification scaffold + 4 unit tests (full suite green). Verified pair-table alignment: rebuilt 6,546 Pairs from e31_pairs.npz via pooled df item_ids; recovery/destruction labels match stored ok0/ok1 for all 6,546 (0 mismatches). Next: E39 pilot scoring script (local logit verifiers, dev only, hard call cap) after a pilot protocol is frozen.
 - 2026-12-09 tick4: Froze E39 protocol (reports/upgrade_v3/e39_protocol.md: 1,500 random pairs seed 0, verifiers Falcon3-3B / granite-3.3-2b / Qwen2.5-1.5B, 5 passes/pair, cap 25,000; decision rule fixed before scoring). Smoke test on 20 pairs OK (100 passes, finite, no degenerate outputs; counts toward ledger: total planned 22,600/25,000). Llama-8B 4-bit BLOCKED (bitsandbytes not installed; install needs approval). Full pilot launched in background -> e39_pilot.log; analysis script is next.
 - 2026-12-09 tick5: E39 pilot still RUNNING (Falcon3-3B ~5,600/7,500 passes new; GPU 100%, 7.9 GB used). Wrote experiments/e39_analysis.py (primary single-correct AUROC, overridden-subset AUROC, leave-language-out incremental AUROC over dp with cluster-bootstrap CI, bias stats, net gain); untested on real output until a model finishes. No results yet.
+- 2026-12-09 tick6: E39 Falcon3 ~6,800/7,500 new passes (slow on longer prompts; ~1,200 passes/10 min; expect >1 h for other two models). Wrote preliminary power analysis from dev data: paired sd .374, deff 1.07 (item clusters) / 1.21 (languages); N for 80% power: +2pp ~3,300, +1pp ~13,200 items -> the +1pp cost-matched contrast is the binding constraint.
