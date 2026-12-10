@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen2.5-1.5B-Instruct", "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "n_pairs": 1500, "passes_new": 7500, "passes_total": 7500, "prompt_tokens_new": 1106532, "by_method": {"v5": [1500, 241092], "v2_01": [1500, 221263], "v2_10": [1500, 221593], "v1_a1": [1500, 210660], "v1_a0": [1500, 211924]}}
