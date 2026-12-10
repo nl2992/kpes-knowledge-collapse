@@ -1,0 +1,80 @@
+{
+ "n": 10624,
+ "query_rate": 0.5430158132530121,
+ "cost_rel_full": 0.7484019645999729,
+ "acc_pct": {
+  "anchor": 48.362198795180724,
+  "full": 49.67055722891566,
+  "cascade": 49.75527108433735,
+  "probavg3": 47.232680722891565,
+  "plurality3": 46.42319277108434,
+  "random_cascade": 49.38817771084337
+ },
+ "P1_cascade_minus_anchor": {
+  "mean_pp": 1.3930722891566265,
+  "ci": [
+   0.5515553863373612,
+   2.278532441613618
+  ],
+  "level": 95
+ },
+ "S1_cascade_minus_random_cascade": {
+  "mean_pp": 0.3670933734939759,
+  "ci": [
+   -0.3989804258980426,
+   1.1185325756263873
+  ],
+  "level": 98.75
+ },
+ "S2a_cascade_minus_probavg3": {
+  "mean_pp": 2.522590361445783,
+  "ci": [
+   1.4840929025128788,
+   3.608992758525783
+  ],
+  "level": 98.75
+ },
+ "S2b_cascade_minus_plurality3": {
+  "mean_pp": 3.332078313253012,
+  "ci": [
+   2.2323244876381776,
+   4.5717753437158555
+  ],
+  "level": 98.75
+ },
+ "S3_cascade_minus_full_pool": {
+  "mean_pp": 0.08471385542168675,
+  "ci": [
+   -0.4838075771901059,
+   0.629408503406476
+  ],
+  "level": 98.75
+ },
+ "U_unseen_languages_cascade_minus_anchor": {
+  "mean_pp": 1.8076923076923077,
+  "ci": [
+   0.16648500233830565,
+   3.9932021688402366
+  ],
+  "level": 95
+ },
+ "Q_unseen_questions_cascade_minus_anchor": {
+  "mean_pp": 1.2587238285144566,
+  "ci": [
+   0.3556068796978561,
+   2.18746958870907
+  ],
+  "level": 95
+ },
+ "S4_lower_quartile_language_cascade_minus_anchor": {
+  "mean_pp": -0.2985074626865647,
+  "ci": [
+   -3.203807425847612,
+   3.544275775235855
+  ],
+  "level": 98.75
+ },
+ "P1_success": true,
+ "S3_noninferior_-0.5pp": true,
+ "S4_noninferior_-1.0pp": false
+}

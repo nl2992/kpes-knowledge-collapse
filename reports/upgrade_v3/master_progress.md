@@ -11,7 +11,7 @@
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | IMPLEMENTED (partial) | novelty_audit.md started; cost_matched_results.md has 4 same-cost methods; most baselines missing |
 | 7 | Reliability / free-form | NOT STARTED | |
-| 9 | Power + confirmation protocol | IMPLEMENTED (frozen 2026-12-10) | anchor-cascade frozen (e47_frozen_config.json), protocol committed before scoring; confirmation (E48) not yet scored |
+| 9 | Power + confirmation protocol | CONFIRMED (P1 only; S4 failed, S1 not shown) | anchor-cascade frozen (e47_frozen_config.json), protocol committed before scoring; confirmation (E48) not yet scored |
 | 12 | Ablations | NOT STARTED | |
 | 16 | Final review | IMPLEMENTED (interim) | final_review.md: no positive method yet; stays diagnosis-led |
 
@@ -47,3 +47,4 @@
 - 2026-12-10 tick41: Wrote E48 scorer (resumable, token-budget batching, hash-checked item list) and launched confirmation scoring in background (anchor first, then 3 small members; log e48_score.log). No confirmation outcome inspected; analysis script will be written without running on results.
 - 2026-12-10 tick42: Wrote confirmation protocol Amendment 1 (S2 comparators changed to 3-small prob-avg/plurality; Bonferroni 98.75% CIs; S4 spec) and experiments/e48_analysis.py, both committed BEFORE any outcome is analysed. Anchor scoring ~5,600/10,624.
 - 2026-12-10 tick(resume): E48 scorer process died (background task failure, cause not diagnosed; no error in log) with Anthropic-side session change; Llama and Qwen complete, Phi-4-mini 7,400/10,624 cached. Relaunched (resumable; log e48_score2.log). SmolLM3 still to score. Confirmation analysis NOT run; no outcomes inspected.
+- 2026-12-10 tick(E48): CONFIRMATION RUN (once, frozen protocol). Primary P1 cascade - anchor alone = +1.39pp [+0.55,+2.28]: SUCCESS rule met (n=10,624 unseen INCLUDE items; U +1.81 [+0.17,+3.99], Q +1.26 [+0.36,+2.19]). Cascade 49.76 vs anchor 48.36, 3-small plurality 46.42, prob avg 47.23, full pool 49.67, random cascade 49.39. S1 vs random cascade +0.37 [-0.40,+1.12] (gating not shown); S3 vs full pool +0.08 [-0.48,+0.63] non-inferior; S4 lower-quartile non-inferiority NOT established. Wrote confirmation_results.md.
