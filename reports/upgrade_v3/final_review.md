@@ -1,0 +1,20 @@
+# Adversarial review of the current state — INTERIM (internal, written by the same agent that ran the work; not external validation; no score inflation)
+
+Evidence base as of 2026-12-09: manuscript at b2478b5 (diagnosis-led); upgrade-v3 development results E38-E44.
+
+## What the upgrade programme has actually established
+- Diagnosis reproduced exactly: headroom 1,807/8,900 (+20.3 pp); deployed R3p 691 recovered vs 558 destroyed, net +1.49 pp.
+- Headroom captured is 7.4% (target >= 15%). Decision-relevant AUROC is .555 on overridden pairs, .649 only on the easier all-single-correct population.
+- Features beyond the stacker score (competence, confidence, support) add nothing (E40). Small verifiers (Falcon3-3B, granite-2b, Qwen-1.5B; V1/V2/V3/V5) add nothing (E39, incremental AUROC <= +0.006, CIs include 0). Composition selection has no headroom on the 5-model pool (E43).
+- Same-cost comparison: KPES-R beats plurality by +1.49 pp but beats calibrated probability averaging by only +0.25 pp [-0.20, +0.70] (E44).
+- **No positive method (contribution 3) exists.** KPES-V as specified has not produced a working component; the stronger-verifier test is unrun (needs bitsandbytes install or API budget approval).
+
+## Reviewer 1 — ensemble / inference-time compute
+Strongest contribution: availability-vs-suppression accounting with exact attribution. Strongest objection: no method beats a calibrated probability average at equal cost. Rejection grounds: no new method; 3-model, <=3B pool; baselines are stand-ins. Missing controls: stronger-model-at-equal-cost, self-consistency, LLM judge, published-method reproductions. Supports main-track acceptance? Not as a methods paper; borderline as a diagnostic/analysis paper if baselines are tightened. Minimum work: stronger-verifier test, full-pool baselines, reproduced competitor.
+## Reviewer 2 — statistics / experimental design
+Strongest contribution: preregistered confirmation that was allowed to fail (E37) and honest reporting. Objection: every dataset used here is inspected; E37 power (~2.7 pp MDE) cannot resolve effects the paper cares about; +1 pp over a cost-matched baseline needs ~13k items (power_analysis.md). AUROC reported on an easy population in the abstract-era text; must be restated on the overridden population. Missing: a frozen confirmation protocol and an untouched benchmark family. Minimum work: fix the endpoint population, freeze N, acquire untouched data.
+## Reviewer 3 — multilingual knowledge / homogenisation
+Strongest contribution: language-resolved suppression evidence (30 INCLUDE languages; 9 net-negative under the deployed rule). Objection: multiple-choice letter logits are not free-form knowledge; no free-form arm yet (WP7.2); reliability of retained minority answers not re-established under the corrected scoring (WP7.1). Minimum work: the free-form BLEnD arm with audited semantic matching and the reliability replication.
+
+## Verdict (internal)
+The paper is currently a solid diagnosis/analysis paper with an honest negative result about recoverability; it is not an 8.5/10 methods paper, and nothing in v3 so far changes that. The only route to a positive method still open is a stronger evidence source (stronger verifier, evidence-grounded V6, or new model families), each of which needs user approval for compute/downloads/budget. Do not restructure the manuscript around a recovery claim.
