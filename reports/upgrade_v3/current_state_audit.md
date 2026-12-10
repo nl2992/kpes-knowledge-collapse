@@ -1,0 +1,39 @@
+# Current-state audit (WP1.1) — PARTIAL, started 2026-12-09 (loop tick 1)
+
+Status: first pass. Rows marked "to verify" are taken from existing reports, not yet re-derived.
+
+## Repo state
+- HEAD b2478b5 "Restore pre-reframe paper" (restores main.tex/references.bib from 669f05d). The commit message gives no reason. Reframed version lives at cb29003 (identification-led). **Reason for revert: not documented in any commit or report found so far; do not assume.** Ask the user / search review-stage/ in a later tick.
+- Tests: 38 passed in one run; an earlier run showed 1 failure (`test_trailing_space_prefix_merges_letter_token`, missing `transformers` in one interpreter). Environment-dependent; record in baseline manifest.
+- Directory is a git repo; ACL-27 parent is not.
+
+## Reproduced this tick (CPU, from tracked `experiments/e31_pairs.npz`, N=8,900)
+| Quantity | Reported | Reproduced |
+|---|---|---|
+| Items with challenger right & plurality wrong (oracle headroom) | 1,807 = +20.3 pp | 1,807 = +20.30 pp |
+| Plurality right & challenger wrong | 2,520 | 2,520 |
+| Deployed R3p overrides / recovered / destroyed | 1,925 / 691 / 558 | 1,925 / 691 / 558, net +1.494 pp |
+| Always-override net | -8.0 pp | -8.01 pp |
+| AUROC of dp over the 4,327 single-correct pairs | .649 | .6489 (logistic .648, boosting .643) |
+| **AUROC among the 1,249 pairs actually overridden** | (reframe audit says .55) | **.555** |
+
+Caveat for the paper and for KPES-V: the .65 AUROC is over all single-correct pairs, a population easier than the one the policy acts on. The decision-relevant AUROC is ~.55 over deployed overrides. Success-criterion "R-D AUROC 0.72" must be defined on one prespecified population (use deployed-override or all-disagreement; decide before pilot). Also the "headroom" is a best-single-challenger oracle on a 3-model fixed ensemble.
+
+## Experiment table (first pass; limits/infra to be completed)
+| Exp | Question | Result (from reports) | Supports final paper? | More work? |
+|---|---|---|---|---|
+| E24/E29/E30 | INCLUDE/BLEnD stacker, macro-language | pooled dev data for E31; plurality ≈ best single (+0.3 pp [-1.7,1.7]) | Yes (diagnosis) | no |
+| E31 | Can recovery be separated from destruction? | AUROC .65 for score, logistic, GBM; net +1.5 pp; decision rule (AUROC≥.70) not met | Yes (mechanism) | Extend with verifier features only |
+| E32 | RC with dependence features | AUROC ~.65; +1.46 INCLUDE / +0.33 BLEnD (m) | Appendix | no |
+| E35 | Certification of threshold | 97.7% certified, 0 violations/300 splits (dev) | Appendix | reuse for fit/certify split |
+| E36 | Baselines (prob avg) | +1.30 INCLUDE / +0.67 BLEnD (m) | Yes (baseline) | reuse |
+| E37 | Frozen confirmation of KPES-RC | success rule NOT met; U: RC=plurality (+0 pp), prob avg +2.1 [+0.1,+3.1]; S: +0.4 [-0.4,+0.5]; power ~2.5 pp MDE | Yes, as negative/limitation | **Set already opened: cannot be reused as confirmation** |
+| E01–E23, E25–E28 | availability/suppression decomposition, reliability, retention | to verify | to verify | to verify |
+
+## Contaminated (inspected) data — cannot serve as confirmation
+INCLUDE E24+E29+E30 test sets (all inspected); E37's 9 INCLUDE languages (opened, rule failed); BLEnD, HELM MMLU, LLMRouterBench, CulturalBench (used for development/diagnostics repeatedly). A new benchmark family is required for confirmation.
+
+## Next ticks
+1. Baseline manifest (SHA, data hashes, model revisions, env) — `reports/upgrade_v3/baseline_manifest.json`.
+2. Finish audit table for E01–E28; ID/label alignment checks; HF cache + GPU inventory.
+3. Scope the E39 verification pilot: which cached items, which verifier models are local, compute budget (no API spend without approval).
