@@ -26,12 +26,12 @@ def main():
     with torch.no_grad():
         s = 0
         while s < len(todo):
-            bs = 8 if len(texts[todo[min(s + 7, len(todo) - 1)]]) < 1500 else 2; ch = todo[s:s + bs]; s += bs
+            ln = len(texts[todo[min(s + 7, len(todo) - 1)]]); bs = 8 if ln < 1500 else (2 if ln < 3000 else 1); ch = todo[s:s + bs]; s += bs
             enc = tok([texts[k] for k in ch], return_tensors="pt", padding=True, truncation=True, max_length=2048).to("cuda")
             lg = model(**enc, logits_to_keep=1).logits[:, -1, ids].float().cpu().numpy(); assert np.isfinite(lg).all()
             for k, v in zip(ch, lg): res[k] = v.tolist()
             n += 1
-            if n % 50 == 0: f.write_text(json.dumps(res)); print(len(res), flush=True)
+            if n % (50 if bs > 1 else 25) == 0: f.write_text(json.dumps(res)); print(len(res), flush=True)
     assert len(res) == len(df); f.write_text(json.dumps(res)); (OUT / "llama.meta.json").write_text(json.dumps({"model": MID, "revision": rev, "n": len(res)})); print("done", len(res))
 
 
