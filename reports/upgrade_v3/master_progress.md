@@ -2,7 +2,7 @@
 
 | WP | Item | Status | Notes |
 |---|---|---|---|
-| 1.1 | Current-state audit | IMPLEMENTED (partial) | table rows E01-E28 still to verify |
+| 1.1 | Current-state audit | IMPLEMENTED (partial) | E01-E30 rows filled from registers; E17/E18/E20/E23/E25-E28 still 'to verify'; numbers not re-derived |
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | IMPLEMENTED (notes + tests) | theory.md: identity, Bayes rule, V>=0, certificate caveats; multi-candidate/budget rules open |
@@ -41,3 +41,4 @@
 - 2026-12-10 tick35: E45 stalled again: root cause was char-length batching (remaining 500 items are short in chars but token-heavy, median 371, max 2,512 tokens; batches of 8 padded to 2,048 tokens spill 8GB GPU). Killed, switched to token-budget batching (<=3,000 padded tokens/batch, max 8, saves every 25 batches), resumed from 8,400 cached. Same prompts; only batch composition differs (disclosed).
 - 2026-12-10 tick36: E45 done (Llama-8B on all 8,900 items). Full-pop acc: plurality3 46.22, probavg3 47.47, R3p3 47.72, Llama alone 49.55, 4-member probavg 50.94, 4-member R3p 51.09. Llama alone beats 3-member KPES-R by +1.83 [+0.35,+3.31] (stronger single model at ~equal cost wins); 4-member KPES-R vs probavg +0.15 [-0.55,+0.84]. E39 verifier gain is a stronger-model effect, not verification. No positive KPES-V method; paper stays diagnosis-led (see final_review update).
 - 2026-12-10 tick37: E46 regime decomposition (no user decision yet; non-approval work): adding Llama-8B raises coverage 70.4->77.2% but suppression 22.9->26.3pp (prob avg); suppression share of error 43.7->53.6%. KPES-R recovers ~1.5-2pp of ~26pp suppressed in both regimes. Descriptive, single dataset.
+- 2026-12-10 tick38: Audit second pass: filled E01-E30 rows from the claims register/result reports (not independently re-derived); 5 row groups still 'to verify'.
