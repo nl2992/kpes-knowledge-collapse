@@ -1,0 +1,5 @@
+# Confirmation protocol — NOT FROZEN (status: BLOCKED, 2026-12-09)
+
+Blocker: confirmation requires a frozen method that passed development criteria. As of E39-E44 no KPES-V component passes (small verifiers add no information; KPES-R is +0.25 pp over a probability average). Freezing a protocol now would either confirm nothing or tempt post-hoc method choice. Per the brief (Branch D/G), do not freeze or run confirmation until a method with a development-supported gain exists.
+
+Prerequisites recorded so far (for when a method exists): (1) prespecified endpoint population for AUROC (overridden pairs, not all single-correct pairs); (2) N from power_analysis.md after estimating the paired SD against the cost-matched baseline (+1 pp needs ~13k items at dev SD); (3) an untouched benchmark family (MMLU-Pro / GPQA / MuSiQue are not in the local HF cache; downloads need approval); (4) multiplicity and non-inferiority margins fixed first; (5) the manuscript's inspected sets (INCLUDE E24/E29/E30/E37 languages, BLEnD, HELM MMLU, LLMRouterBench, CulturalBench) cannot be reused.
