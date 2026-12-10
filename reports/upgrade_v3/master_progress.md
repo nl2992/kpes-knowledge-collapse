@@ -6,7 +6,7 @@
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | NOT STARTED | |
-| 3 | KPES-V code + pilot (E39) | IMPLEMENTED (scaffold) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; pilot RUNNING (tick 4) |
+| 3 | KPES-V code + pilot (E39) | FAILED (small verifiers) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | NOT STARTED | |
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | NOT STARTED | |
@@ -26,3 +26,4 @@
 - 2026-12-09 tick8: Falcon3-3B pilot DONE; analysis ran. All verifier scores at chance (AUROC V1 .516, V2 .486, V3 .499, V5 .489 vs dp .645 on 985 single-correct pairs); incremental AUROC over dp +0.000 to -0.008 (no CI above 0). FAILS decision rule (interim: granite, Qwen2.5-1.5B pending). Wrote verification_pilot.md (interim).
 - 2026-12-09 tick9: E38 diagnostics: partition only-plurality 2,520 / only-challenger 1,807 / neither 2,219 (both=0 by construction); deployed headroom captured 7.4% (target 15%); best retrospective dp-threshold net +1.56pp vs deployed +1.49; 9/30 languages net-negative; supporter counts do not separate recovered vs destroyed. granite pilot ~7,200/7,500.
 - 2026-12-09 tick10: granite-3.3-2b pilot DONE and analysed: verifier AUROC .52-.55 alone (dp .645), incremental over dp -0.002 to -0.004, no CI above 0; strong position bias (B preferred). FAILS decision rule (as Falcon3). Qwen2.5-1.5B finishing (~7,200/7,500). Two of three small verifiers show no incremental information -> Branch D is likely; stronger verifier needs user decision (bitsandbytes install or API budget).
+- 2026-12-09 tick11: Qwen2.5-1.5B done: V5 .576 alone, incremental +0.006 [-0.008,+0.019]. E39 final: all 3 small verifiers (Falcon3-3B, granite-2b, Qwen-1.5B) fail the frozen rule; Branch D. 22,600/25,000 passes used. DECISION NEEDED FROM USER: stronger verifier (install bitsandbytes for Llama-3.1-8B 4-bit, or approve an API budget) vs staying with diagnosis-led paper.
