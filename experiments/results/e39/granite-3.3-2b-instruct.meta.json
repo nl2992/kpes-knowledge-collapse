@@ -1,0 +1,1 @@
+{"model": "ibm-granite/granite-3.3-2b-instruct", "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0", "n_pairs": 1500, "passes_new": 7500, "passes_total": 7500, "prompt_tokens_new": 1259400, "by_method": {"v5": [1500, 275441], "v2_01": [1500, 251771], "v2_10": [1500, 252160], "v1_a1": [1500, 239076], "v1_a0": [1500, 240952]}}
