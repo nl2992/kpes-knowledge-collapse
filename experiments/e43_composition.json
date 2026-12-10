@@ -1,0 +1,167 @@
+{
+ "n_dev": 1541,
+ "n_test": 2559,
+ "T": [
+  3.25,
+  6.5,
+  8.0,
+  2.75,
+  3.0
+ ],
+ "single_dev_acc": [
+  0.4081765087605451,
+  0.4782608695652174,
+  0.4224529526281635,
+  0.4263465282284231,
+  0.4289422452952628
+ ],
+ "K": 3,
+ "results": {
+  "plurality": {
+   "topk_acc(single)": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5283313794450958,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.21570926143024616,
+    "dev_acc": 0.4853990914990266
+   },
+   "greedy_coverage": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5283313794450958,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.21570926143024616,
+    "dev_acc": 0.4853990914990266
+   },
+   "aggregation_aware_acc": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Qwen3-1.7B",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5357561547479485,
+    "test_cov": 0.7362250879249707,
+    "test_supp": 0.2004689331770222,
+    "dev_acc": 0.4853990914990266
+   },
+   "J_alpha0.5": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5283313794450958,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.21570926143024616,
+    "dev_acc": 0.4853990914990266
+   },
+   "family_balanced": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5283313794450958,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.21570926143024616,
+    "dev_acc": 0.4853990914990266
+   },
+   "retrospective_best_on_test(NOT a method)": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Qwen3-1.7B",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5357561547479485
+   },
+   "mean_over_all_triples": {
+    "test_acc": 0.5177022274325909,
+    "test_acc_range": [
+     0.5029308323563892,
+     0.5357561547479485
+    ]
+   },
+   "best_single_by_dev_test_acc": 0.5150449394294646
+  },
+  "avg": {
+   "topk_acc(single)": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5377100429855413,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.20633059788980068,
+    "dev_acc": 0.4925373134328358
+   },
+   "greedy_coverage": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5377100429855413,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.20633059788980068,
+    "dev_acc": 0.4925373134328358
+   },
+   "aggregation_aware_acc": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5377100429855413,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.20633059788980068,
+    "dev_acc": 0.4925373134328358
+   },
+   "J_alpha0.5": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5377100429855413,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.20633059788980068,
+    "dev_acc": 0.4925373134328358
+   },
+   "family_balanced": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5377100429855413,
+    "test_cov": 0.7440406408753419,
+    "test_supp": 0.20633059788980068,
+    "dev_acc": 0.4925373134328358
+   },
+   "retrospective_best_on_test(NOT a method)": {
+    "members": [
+     "Qwen2.5-3B-Instruct",
+     "Phi-4-mini-instruct",
+     "SmolLM3-3B"
+    ],
+    "test_acc": 0.5377100429855413
+   },
+   "mean_over_all_triples": {
+    "test_acc": 0.522274325908558,
+    "test_acc_range": [
+     0.5103556076592419,
+     0.5377100429855413
+    ]
+   },
+   "best_single_by_dev_test_acc": 0.5150449394294646
+  }
+ }
+}
