@@ -1,0 +1,52 @@
+{
+ "n": 8900,
+ "member_acc_pct": [
+  45.64,
+  42.55,
+  40.78,
+  49.55
+ ],
+ "3_small": {
+  "coverage_pct": 70.40449438202248,
+  "plurality3": {
+   "acc_pct": 46.2247191011236,
+   "suppression_pp": 24.17977528089888,
+   "suppression_share_of_error_pct": 44.964479732553286
+  },
+  "prob_avg3": {
+   "acc_pct": 47.47191011235955,
+   "suppression_pp": 22.932584269662925,
+   "suppression_share_of_error_pct": 43.65775401069519
+  },
+  "R3p_3": {
+   "acc_pct": 47.7191011235955,
+   "suppression_pp": 22.685393258426977,
+   "suppression_share_of_error_pct": 43.39136041263702
+  }
+ },
+ "3_small+llama": {
+  "coverage_pct": 77.23595505617978,
+  "plurality4": {
+   "acc_pct": 49.53932584269663,
+   "suppression_pp": 27.69662921348315,
+   "suppression_share_of_error_pct": 54.88755288354487
+  },
+  "prob_avg4": {
+   "acc_pct": 50.943820224719104,
+   "suppression_pp": 26.29213483146067,
+   "suppression_share_of_error_pct": 53.595968850206134
+  },
+  "R3p_4": {
+   "acc_pct": 51.08988764044944,
+   "suppression_pp": 26.146067415730336,
+   "suppression_share_of_error_pct": 53.4573857110039
+  }
+ },
+ "llama_alone": {
+  "acc_pct": 49.550561797752806
+ },
+ "unavailable_pct_of_items": {
+  "3_small": 29.595505617977523,
+  "3_small+llama": 22.764044943820224
+ }
+}
