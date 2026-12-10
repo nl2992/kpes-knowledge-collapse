@@ -11,7 +11,7 @@
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | IMPLEMENTED (partial) | novelty_audit.md started; cost_matched_results.md has 4 same-cost methods; most baselines missing |
 | 7 | Reliability / free-form | NOT STARTED | |
-| 9 | Power + confirmation protocol | BLOCKED (protocol) | power prelim done; protocol not frozen: no method passes dev criteria |
+| 9 | Power + confirmation protocol | IMPLEMENTED (frozen 2026-12-10) | anchor-cascade frozen (e47_frozen_config.json), protocol committed before scoring; confirmation (E48) not yet scored |
 | 12 | Ablations | NOT STARTED | |
 | 16 | Final review | IMPLEMENTED (interim) | final_review.md: no positive method yet; stays diagnosis-led |
 
@@ -43,3 +43,4 @@
 - 2026-12-10 tick37: E46 regime decomposition (no user decision yet; non-approval work): adding Llama-8B raises coverage 70.4->77.2% but suppression 22.9->26.3pp (prob avg); suppression share of error 43.7->53.6%. KPES-R recovers ~1.5-2pp of ~26pp suppressed in both regimes. Descriptive, single dataset.
 - 2026-12-10 tick38: Audit second pass: filled E01-E30 rows from the claims register/result reports (not independently re-derived); 5 row groups still 'to verify'.
 - 2026-12-10 tick39: USER DIRECTION: strong-member ensembles, no API verifier, downloads pre-approved. E47 (dev, CPU): anchor Llama-8B + 3 small members. Full pool 51.07 vs anchor 49.55 (+1.52 [+0.48,+2.59]); confidence cascade querying small members on 50% of items 50.94 (+1.39 [+0.57,+2.27]) at 0.73x full cost; beats random cascade same rate by +0.87 [+0.19,+1.52]; anchor weight 1 chosen in all folds. Dev-only, optimistic. Next: freeze candidate, paired SD/power, untouched benchmark (Global-MMLU-Lite cached) + scoring.
+- 2026-12-10 tick40: Froze anchor-cascade method (tau=0.444 anchor conf; T=[7,2.75,3,2]) and confirmation protocol: 10,624 never-scored INCLUDE items (5 unseen languages + 8,024 unseen questions), primary = cascade - anchor alone >= +1.0pp with CI lower bound > 0. Power: paired SD .38 -> MDE ~1.1pp at N=10,624; dev effect likely optimistic (disclosed). Next: write confirmation scorer, launch E48 scoring (4 models x 10,624 items, local GPU).

@@ -55,4 +55,5 @@ def c(a, b2, name): d = a - b2; out["contrasts_pp"][name] = {"mean": 100 * float
 c(res["loglin_w"], res["anchor_alone"], "loglin_w - anchor_alone"); c(res["loglin_w"], res["probavg4"], "loglin_w - probavg4"); c(res["probavg4"], res["anchor_alone"], "probavg4 - anchor_alone")
 for b in BUD: c(casc[b], res["anchor_alone"], f"cascade{b} - anchor_alone"); c(casc[b], casc[f"rand{b}"], f"cascade{b} - random_cascade_same_rate")
 c(casc["opt"], res["anchor_alone"], "cascade_opt - anchor_alone"); c(casc["opt"], res["loglin_w"], "cascade_opt - loglin_w")
+np.savez(ROOT / "experiments/e47_items.npz", cluster=cl, language=df.language.values, anchor=res["anchor_alone"], full=res["probavg4"], cascade50=casc[0.5], cascade30=casc[0.3], random50=casc["rand0.5"], q50=casc["q0.5"])
 (ROOT / "experiments/e47_anchor.json").write_text(json.dumps(out, indent=1)); print(json.dumps({k: out[k] for k in ("anchor_weight_chosen_per_fold", "acc_pct", "cascade")}, indent=1)); print(json.dumps(out["contrasts_pp"], indent=0)[:3500])

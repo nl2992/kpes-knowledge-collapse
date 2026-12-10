@@ -23,3 +23,11 @@ With two endpoints (Bonferroni, alpha .025 each), the +2 pp row for sd .374 / de
 - Verification calls make the design cost scale with N: 5,000 items x (3 members + ~5 verifier passes) is feasible locally only with small verifiers.
 - Replace this normal-approximation table by a cluster-level simulation once the confirmation benchmark and its cluster structure are fixed (WP9.1 asks for simulation where clustering is substantial).
 - Not yet done: macro-language (as in E37) vs micro endpoint choice; lower-quartile non-inferiority margin; multiplicity across regimes.
+
+## Addendum (2026-12-10): anchor-cascade contrasts (E47 dev items; experiments/e47_items.npz)
+| Contrast | Dev mean | Paired SD | Design effect | N for 80% at dev mean | N at 70% of dev mean | N at +1.0 pp |
+|---|---|---|---|---|---|---|
+| cascade50 - anchor | +1.39 pp | .38 | 1.11 | 7,023 | 14,333 | 13,633 |
+| full pool - anchor | +1.52 pp | .45 | 1.25 | 8,612 | 17,576 | 19,816 |
+| cascade50 - random cascade | +0.87 pp | .31 | 1.09 | 11,768 | 24,016 | 8,808 |
+(formula as above, minimum design effect 1.2 applied.) The planned confirmation set (10,624 items) is adequate if the true effect is >= ~1.1 pp, underpowered below it. Secondary contrast S1 is underpowered at the dev effect (needs ~11,800).
