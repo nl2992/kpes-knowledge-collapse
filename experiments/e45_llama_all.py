@@ -8,11 +8,14 @@ MID = "unsloth/Llama-3.1-8B-Instruct-bnb-4bit"; OUT = ROOT / "experiments/result
 
 
 def main():
-    import torch, e31_diagnose as e31
+    import pyarrow.parquet  # noqa: F401  (must load before torch on this machine: access violation otherwise)
+    import e31_diagnose as e31
+    df, _ = e31.load_all()
+    import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from e24_score import prompt
     from e12_blend_score import cached_revision
-    df, _ = e31.load_all(); assert len(df) <= CAP and df.item_id.is_unique
+    assert len(df) <= CAP and df.item_id.is_unique
     OUT.mkdir(parents=True, exist_ok=True); f = OUT / "llama.json"; res = json.loads(f.read_text()) if f.exists() else {}
     rev = cached_revision(MID); tok = AutoTokenizer.from_pretrained(MID, revision=rev); tok.padding_side = "left"; tok.pad_token = tok.pad_token or tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(MID, revision=rev, dtype=torch.bfloat16, device_map="cuda", use_kernels=False).eval()
