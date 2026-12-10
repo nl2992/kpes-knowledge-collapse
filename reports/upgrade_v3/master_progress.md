@@ -7,7 +7,7 @@
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | NOT STARTED | |
 | 3 | KPES-V code + pilot (E39) | FAILED (small verifiers) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
-| 4 | Composition selection | NOT STARTED | |
+| 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | NOT STARTED | |
 | 7 | Reliability / free-form | NOT STARTED | |
@@ -28,3 +28,4 @@
 - 2026-12-09 tick10: granite-3.3-2b pilot DONE and analysed: verifier AUROC .52-.55 alone (dp .645), incremental over dp -0.002 to -0.004, no CI above 0; strong position bias (B preferred). FAILS decision rule (as Falcon3). Qwen2.5-1.5B finishing (~7,200/7,500). Two of three small verifiers show no incremental information -> Branch D is likely; stronger verifier needs user decision (bitsandbytes install or API budget).
 - 2026-12-09 tick11: Qwen2.5-1.5B done: V5 .576 alone, incremental +0.006 [-0.008,+0.019]. E39 final: all 3 small verifiers (Falcon3-3B, granite-2b, Qwen-1.5B) fail the frozen rule; Branch D. 22,600/25,000 passes used. DECISION NEEDED FROM USER: stronger verifier (install bitsandbytes for Llama-3.1-8B 4-bit, or approve an API budget) vs staying with diagnosis-led paper.
 - 2026-12-09 tick12: No user answer yet on stronger verifier; continued non-verifier work. E40 feature expansion (CPU): competence gap, minority/plurality confidence, entropy, support add -0.001..0.000 AUROC over dp (CIs ~+/-0.003); all features -0.002 [-0.004,+0.001]. Cached-probability features are exhausted by dp.
+- 2026-12-09 tick13: E43 composition (5-model INCLUDE pool, k=3, dev-fit, test eval): 4/5 selectors pick the same triple (test acc .528 plurality / .538 prob avg vs best single .515); aggregation-aware pick under plurality .536; all-10-triple range .503-.536. No selection headroom on this pool; no clustered CIs; larger pool (LLMRouterBench) needed.
