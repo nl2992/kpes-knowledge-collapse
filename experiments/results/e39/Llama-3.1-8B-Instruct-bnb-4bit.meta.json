@@ -1,0 +1,1 @@
+{"model": "unsloth/Llama-3.1-8B-Instruct-bnb-4bit", "revision": "26672447463f314a180021ded1522a55ce5b1090", "n_pairs": 1500, "passes_new": 292, "passes_total": 7500, "prompt_tokens_new": 175984, "by_method": {"v1_a1": [47, 30373], "v2_01": [55, 32986], "v2_10": [55, 33772], "v1_a0": [48, 31301], "v5": [87, 47552]}}

@@ -6,7 +6,7 @@
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | IMPLEMENTED (notes + tests) | theory.md: identity, Bayes rule, V>=0, certificate caveats; multi-candidate/budget rules open |
-| 3 | KPES-V code + pilot (E39) | FAILED (small verifiers) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
+| 3 | KPES-V code + pilot (E39) | PASSED rule w/ Llama-8B, CONFOUNDED (stronger-model baseline pending) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | IMPLEMENTED (partial) | novelty_audit.md started; cost_matched_results.md has 4 same-cost methods; most baselines missing |
@@ -35,3 +35,4 @@
 - 2026-12-09 tick17: User approved stronger verifier. Installed bitsandbytes 0.50.2; Llama-3.1-8B 4-bit smoke (20 pairs, 100 passes) OK, finite, varied outputs. Full 1,500-pair pilot launched in background (e39_llama.log). Protocol Amendment 1 recorded (same rule, cap +7,600).
 - 2026-12-09 tick18: Llama-8B pilot RUNNING, ~3,200/7,500 new passes, GPU 100%. Full test suite re-run (see commit).
 - 2026-12-09 tick24: Llama pilot stalled at ~7,200/7,500 for ~40 min (GPU memory 7.9/8.2 GB). Killed; 7,205 responses were cached; resumed remaining 295 passes with batch 2 (disclosed in protocol run note).
+- 2026-12-09 tick25: Llama-3.1-8B (4-bit) pilot DONE. AUROC alone V3 .703 / V5 .705 (dp .645); incremental over dp dp+all +0.083 [+0.053,+0.113], net gain per pair .059 vs .023: PASSES frozen rule (first verifier to). BUT on these 1,500 disagreement pairs Llama alone gets .427 vs combined policy ~.431 vs plurality .372 -> gain may just be a stronger model. Cost-matched confound check (E45: Llama on all 8,900 items) queued next; no method claim yet.
