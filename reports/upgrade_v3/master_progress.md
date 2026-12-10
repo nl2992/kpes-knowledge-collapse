@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1.1 | Current-state audit | IMPLEMENTED (partial) | table rows E01-E28 still to verify |
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
-| 2.1 | Identification diagnostics (E38) | RUNNING | 691/558/20.3pp reproduced from e31_pairs.npz |
+| 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | NOT STARTED | |
 | 3 | KPES-V code + pilot (E39) | IMPLEMENTED (scaffold) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; pilot RUNNING (tick 4) |
 | 4 | Composition selection | NOT STARTED | |
@@ -24,3 +24,4 @@
 - 2026-12-09 tick6: E39 Falcon3 ~6,800/7,500 new passes (slow on longer prompts; ~1,200 passes/10 min; expect >1 h for other two models). Wrote preliminary power analysis from dev data: paired sd .374, deff 1.07 (item clusters) / 1.21 (languages); N for 80% power: +2pp ~3,300, +1pp ~13,200 items -> the +1pp cost-matched contrast is the binding constraint.
 - 2026-12-09 tick7: E39 Falcon3 at ~7,200/7,500 (final longest-prompt batches); not yet finished, analysis not run. Started novelty_audit.md (DFPE found: Findings of EACL 2026; LLMRouterBench paper not found by search; verification-gated-override novelty NOT established).
 - 2026-12-09 tick8: Falcon3-3B pilot DONE; analysis ran. All verifier scores at chance (AUROC V1 .516, V2 .486, V3 .499, V5 .489 vs dp .645 on 985 single-correct pairs); incremental AUROC over dp +0.000 to -0.008 (no CI above 0). FAILS decision rule (interim: granite, Qwen2.5-1.5B pending). Wrote verification_pilot.md (interim).
+- 2026-12-09 tick9: E38 diagnostics: partition only-plurality 2,520 / only-challenger 1,807 / neither 2,219 (both=0 by construction); deployed headroom captured 7.4% (target 15%); best retrospective dp-threshold net +1.56pp vs deployed +1.49; 9/30 languages net-negative; supporter counts do not separate recovered vs destroyed. granite pilot ~7,200/7,500.

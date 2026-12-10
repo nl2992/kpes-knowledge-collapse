@@ -1,0 +1,450 @@
+{
+ "N_items": 8900,
+ "items_with_challenger": 6546,
+ "items_no_challenger": 2354,
+ "partition_pairs": {
+  "only_plurality": 2520,
+  "only_challenger": 1807,
+  "both": 0,
+  "neither": 2219
+ },
+ "deployed": {
+  "overrides": 1925,
+  "R": 691,
+  "D": 558,
+  "override_when_both_right": 0,
+  "override_when_neither": 676
+ },
+ "non_override_missed_recoveries": 1116,
+ "non_override_protected_correct": 1962,
+ "frontier": [
+  {
+   "override_frac_of_pairs": 0.0,
+   "R": 0,
+   "D": 0,
+   "net_pp_of_items": 0.0
+  },
+  {
+   "override_frac_of_pairs": 0.050106935533150015,
+   "R": 150,
+   "D": 85,
+   "net_pp_of_items": 0.7303370786516854
+  },
+  {
+   "override_frac_of_pairs": 0.10006110601894287,
+   "R": 276,
+   "D": 173,
+   "net_pp_of_items": 1.1573033707865168
+  },
+  {
+   "override_frac_of_pairs": 0.15001527650473573,
+   "R": 387,
+   "D": 268,
+   "net_pp_of_items": 1.3370786516853932
+  },
+  {
+   "override_frac_of_pairs": 0.19996944699052857,
+   "R": 497,
+   "D": 358,
+   "net_pp_of_items": 1.5617977528089888
+  },
+  {
+   "override_frac_of_pairs": 0.2500763825236786,
+   "R": 596,
+   "D": 470,
+   "net_pp_of_items": 1.4157303370786516
+  },
+  {
+   "override_frac_of_pairs": 0.30003055300947146,
+   "R": 700,
+   "D": 573,
+   "net_pp_of_items": 1.4269662921348314
+  },
+  {
+   "override_frac_of_pairs": 0.34998472349526427,
+   "R": 802,
+   "D": 663,
+   "net_pp_of_items": 1.5617977528089888
+  },
+  {
+   "override_frac_of_pairs": 0.39993889398105714,
+   "R": 886,
+   "D": 764,
+   "net_pp_of_items": 1.3707865168539326
+  },
+  {
+   "override_frac_of_pairs": 0.45004582951420713,
+   "R": 972,
+   "D": 872,
+   "net_pp_of_items": 1.1235955056179776
+  },
+  {
+   "override_frac_of_pairs": 0.5,
+   "R": 1054,
+   "D": 971,
+   "net_pp_of_items": 0.9325842696629213
+  },
+  {
+   "override_frac_of_pairs": 0.5499541704857929,
+   "R": 1136,
+   "D": 1080,
+   "net_pp_of_items": 0.6292134831460674
+  },
+  {
+   "override_frac_of_pairs": 0.5999083409715857,
+   "R": 1234,
+   "D": 1172,
+   "net_pp_of_items": 0.6966292134831461
+  },
+  {
+   "override_frac_of_pairs": 0.6500152765047357,
+   "R": 1315,
+   "D": 1318,
+   "net_pp_of_items": -0.033707865168539325
+  },
+  {
+   "override_frac_of_pairs": 0.6999694469905285,
+   "R": 1413,
+   "D": 1451,
+   "net_pp_of_items": -0.42696629213483145
+  },
+  {
+   "override_frac_of_pairs": 0.7499236174763214,
+   "R": 1503,
+   "D": 1577,
+   "net_pp_of_items": -0.8314606741573034
+  },
+  {
+   "override_frac_of_pairs": 0.8000305530094715,
+   "R": 1572,
+   "D": 1730,
+   "net_pp_of_items": -1.7752808988764044
+  },
+  {
+   "override_frac_of_pairs": 0.8499847234952643,
+   "R": 1652,
+   "D": 1880,
+   "net_pp_of_items": -2.561797752808989
+  },
+  {
+   "override_frac_of_pairs": 0.8999388939810571,
+   "R": 1727,
+   "D": 2055,
+   "net_pp_of_items": -3.6853932584269664
+  },
+  {
+   "override_frac_of_pairs": 0.94989306446685,
+   "R": 1774,
+   "D": 2270,
+   "net_pp_of_items": -5.573033707865169
+  },
+  {
+   "override_frac_of_pairs": 0.9998472349526428,
+   "R": 1807,
+   "D": 2519,
+   "net_pp_of_items": -8.0
+  }
+ ],
+ "frontier_best_net_pp(retrospective)": {
+  "override_frac_of_pairs": 0.19996944699052857,
+  "R": 497,
+  "D": 358,
+  "net_pp_of_items": 1.5617977528089888
+ },
+ "headroom_captured_fraction": 0.07360265633646929,
+ "by_language": [
+  {
+   "language": "Portuguese",
+   "items": 250,
+   "R": 14,
+   "D": 24,
+   "net_pp": -4.0,
+   "headroom_pp": 16.8,
+   "auc": 0.5614177489177489
+  },
+  {
+   "language": "Armenian",
+   "items": 400,
+   "R": 34,
+   "D": 42,
+   "net_pp": -2.0,
+   "headroom_pp": 22.0,
+   "auc": 0.58495670995671
+  },
+  {
+   "language": "Korean",
+   "items": 200,
+   "R": 8,
+   "D": 11,
+   "net_pp": -1.5,
+   "headroom_pp": 17.5,
+   "auc": 0.6861826697892272
+  },
+  {
+   "language": "Turkish",
+   "items": 200,
+   "R": 10,
+   "D": 12,
+   "net_pp": -1.0,
+   "headroom_pp": 21.0,
+   "auc": 0.6357560568086884
+  },
+  {
+   "language": "Finnish",
+   "items": 400,
+   "R": 29,
+   "D": 32,
+   "net_pp": -0.75,
+   "headroom_pp": 21.25,
+   "auc": 0.5625472207231517
+  },
+  {
+   "language": "Malayalam",
+   "items": 400,
+   "R": 41,
+   "D": 43,
+   "net_pp": -0.5,
+   "headroom_pp": 23.75,
+   "auc": 0.5228392081120232
+  },
+  {
+   "language": "Dutch",
+   "items": 250,
+   "R": 15,
+   "D": 16,
+   "net_pp": -0.4,
+   "headroom_pp": 13.2,
+   "auc": 0.6701800614844093
+  },
+  {
+   "language": "Ukrainian",
+   "items": 250,
+   "R": 11,
+   "D": 12,
+   "net_pp": -0.4,
+   "headroom_pp": 22.8,
+   "auc": 0.5917678812415654
+  },
+  {
+   "language": "Azerbaijani",
+   "items": 400,
+   "R": 37,
+   "D": 38,
+   "net_pp": -0.25,
+   "headroom_pp": 21.75,
+   "auc": 0.6198347107438017
+  },
+  {
+   "language": "Serbian",
+   "items": 400,
+   "R": 27,
+   "D": 27,
+   "net_pp": 0.0,
+   "headroom_pp": 18.75,
+   "auc": 0.6765128205128205
+  },
+  {
+   "language": "Polish",
+   "items": 250,
+   "R": 17,
+   "D": 16,
+   "net_pp": 0.4,
+   "headroom_pp": 18.4,
+   "auc": 0.6481294236602629
+  },
+  {
+   "language": "Telugu",
+   "items": 250,
+   "R": 19,
+   "D": 18,
+   "net_pp": 0.4,
+   "headroom_pp": 22.8,
+   "auc": 0.544722461892436
+  },
+  {
+   "language": "Tagalog",
+   "items": 400,
+   "R": 24,
+   "D": 22,
+   "net_pp": 0.5,
+   "headroom_pp": 18.0,
+   "auc": 0.6740451388888888
+  },
+  {
+   "language": "Persian",
+   "items": 250,
+   "R": 21,
+   "D": 19,
+   "net_pp": 0.8,
+   "headroom_pp": 23.2,
+   "auc": 0.6008141762452107
+  },
+  {
+   "language": "Arabic",
+   "items": 200,
+   "R": 11,
+   "D": 9,
+   "net_pp": 1.0,
+   "headroom_pp": 21.5,
+   "auc": 0.6872923588039866
+  },
+  {
+   "language": "Hindi",
+   "items": 200,
+   "R": 14,
+   "D": 12,
+   "net_pp": 1.0,
+   "headroom_pp": 20.5,
+   "auc": 0.5814459930313589
+  },
+  {
+   "language": "Russian",
+   "items": 200,
+   "R": 15,
+   "D": 12,
+   "net_pp": 1.5,
+   "headroom_pp": 17.5,
+   "auc": 0.6190476190476191
+  },
+  {
+   "language": "Italian",
+   "items": 250,
+   "R": 11,
+   "D": 5,
+   "net_pp": 2.4,
+   "headroom_pp": 13.6,
+   "auc": 0.6866125760649088
+  },
+  {
+   "language": "Albanian",
+   "items": 400,
+   "R": 38,
+   "D": 26,
+   "net_pp": 3.0,
+   "headroom_pp": 22.75,
+   "auc": 0.6585892739738894
+  },
+  {
+   "language": "Uzbek",
+   "items": 400,
+   "R": 35,
+   "D": 23,
+   "net_pp": 3.0,
+   "headroom_pp": 23.25,
+   "auc": 0.5717679419854964
+  },
+  {
+   "language": "Indonesian",
+   "items": 250,
+   "R": 21,
+   "D": 13,
+   "net_pp": 3.2,
+   "headroom_pp": 19.2,
+   "auc": 0.7123579545454546
+  },
+  {
+   "language": "Bulgarian",
+   "items": 400,
+   "R": 23,
+   "D": 10,
+   "net_pp": 3.25,
+   "headroom_pp": 16.25,
+   "auc": 0.7260935143288085
+  },
+  {
+   "language": "Chinese",
+   "items": 200,
+   "R": 16,
+   "D": 9,
+   "net_pp": 3.5,
+   "headroom_pp": 18.5,
+   "auc": 0.8165007112375534
+  },
+  {
+   "language": "Spanish",
+   "items": 200,
+   "R": 12,
+   "D": 5,
+   "net_pp": 3.5,
+   "headroom_pp": 12.0,
+   "auc": 0.8136792452830188
+  },
+  {
+   "language": "Croatian",
+   "items": 400,
+   "R": 33,
+   "D": 17,
+   "net_pp": 4.0,
+   "headroom_pp": 20.25,
+   "auc": 0.6956842882768809
+  },
+  {
+   "language": "Hungarian",
+   "items": 400,
+   "R": 38,
+   "D": 22,
+   "net_pp": 4.0,
+   "headroom_pp": 22.75,
+   "auc": 0.6461089930477685
+  },
+  {
+   "language": "Malay",
+   "items": 400,
+   "R": 38,
+   "D": 21,
+   "net_pp": 4.25,
+   "headroom_pp": 21.5,
+   "auc": 0.6897071490094746
+  },
+  {
+   "language": "Bengali",
+   "items": 250,
+   "R": 28,
+   "D": 17,
+   "net_pp": 4.4,
+   "headroom_pp": 24.8,
+   "auc": 0.6219619973486522
+  },
+  {
+   "language": "Vietnamese",
+   "items": 200,
+   "R": 20,
+   "D": 10,
+   "net_pp": 5.0,
+   "headroom_pp": 22.0,
+   "auc": 0.6721470019342359
+  },
+  {
+   "language": "Greek",
+   "items": 250,
+   "R": 31,
+   "D": 15,
+   "net_pp": 6.4,
+   "headroom_pp": 24.0,
+   "auc": 0.6785024154589372
+  }
+ ],
+ "language_net_pp": {
+  "min": -4.0,
+  "q25": -0.36250000000000004,
+  "median": 1.0,
+  "max": 6.4,
+  "n_negative": 9,
+  "n": 30
+ },
+ "mean_member_group_acc": [
+  0.45738852104254274,
+  0.426900453196331,
+  0.409279260926093
+ ],
+ "sup_recovered": {
+  "mean_sup0": 1.6136034732272069,
+  "mean_sup1": 1.0,
+  "mean_dp": 0.09771808395993485
+ },
+ "sup_destroyed": {
+  "mean_sup0": 1.603942652329749,
+  "mean_sup1": 1.0,
+  "mean_dp": 0.08221613856943276
+ }
+}
