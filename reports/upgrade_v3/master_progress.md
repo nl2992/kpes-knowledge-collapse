@@ -34,3 +34,4 @@
 - 2026-12-09 tick16: Wrote theory.md (accounting identity, Bayes override rule, value-of-evidence V>=0 by Jensen, finite-sample caveats). tests/test_theory_identity.py (2 tests) pass: identity R-D=691-558 on the E31 table, Jensen check. Still waiting on user for stronger-verifier approval.
 - 2026-12-09 tick17: User approved stronger verifier. Installed bitsandbytes 0.50.2; Llama-3.1-8B 4-bit smoke (20 pairs, 100 passes) OK, finite, varied outputs. Full 1,500-pair pilot launched in background (e39_llama.log). Protocol Amendment 1 recorded (same rule, cap +7,600).
 - 2026-12-09 tick18: Llama-8B pilot RUNNING, ~3,200/7,500 new passes, GPU 100%. Full test suite re-run (see commit).
+- 2026-12-09 tick24: Llama pilot stalled at ~7,200/7,500 for ~40 min (GPU memory 7.9/8.2 GB). Killed; 7,205 responses were cached; resumed remaining 295 passes with batch 2 (disclosed in protocol run note).
