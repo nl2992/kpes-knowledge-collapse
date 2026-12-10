@@ -5,7 +5,7 @@
 | 1.1 | Current-state audit | IMPLEMENTED (partial) | table rows E01-E28 still to verify |
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
-| 2.2 | Theory | NOT STARTED | |
+| 2.2 | Theory | IMPLEMENTED (notes + tests) | theory.md: identity, Bayes rule, V>=0, certificate caveats; multi-candidate/budget rules open |
 | 3 | KPES-V code + pilot (E39) | FAILED (small verifiers) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
 | 5 | Override policy/calibration | NOT STARTED | |
@@ -31,3 +31,4 @@
 - 2026-12-09 tick13: E43 composition (5-model INCLUDE pool, k=3, dev-fit, test eval): 4/5 selectors pick the same triple (test acc .528 plurality / .538 prob avg vs best single .515); aggregation-aware pick under plurality .536; all-10-triple range .503-.536. No selection headroom on this pool; no clustered CIs; larger pool (LLMRouterBench) needed.
 - 2026-12-09 tick14: E44 same-cost comparison (8,900 items, paired cluster bootstrap): acc plurality 46.22, best single 45.64, prob avg 47.47, R3p 47.72. R3p-plurality +1.49 [+0.70,+2.31] (reproduces); R3p-prob_avg +0.25 [-0.20,+0.70] -> the +1pp cost-matched minimum NOT met on dev; most of the gain comes from calibrated prob averaging.
 - 2026-12-09 tick15: Wrote interim final_review.md (3 personas; verdict: solid diagnosis paper, not a methods paper), confirmation_protocol.md (BLOCKED: no method to freeze), confirmation_results.md (none). Remaining open levers all need user approval: bitsandbytes/Llama-8B, API budget, untouched-benchmark downloads.
+- 2026-12-09 tick16: Wrote theory.md (accounting identity, Bayes override rule, value-of-evidence V>=0 by Jensen, finite-sample caveats). tests/test_theory_identity.py (2 tests) pass: identity R-D=691-558 on the E31 table, Jensen check. Still waiting on user for stronger-verifier approval.
