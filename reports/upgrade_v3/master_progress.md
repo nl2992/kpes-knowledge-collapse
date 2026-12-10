@@ -6,7 +6,7 @@
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | IMPLEMENTED (notes + tests) | theory.md: identity, Bayes rule, V>=0, certificate caveats; multi-candidate/budget rules open |
-| 3 | KPES-V code + pilot (E39) | PASSED rule w/ Llama-8B, CONFOUNDED (stronger-model baseline pending) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
+| 3 | KPES-V code + pilot (E39) | PASSED rule w/ Llama-8B but EXPLAINED BY STRONGER MODEL (E45): no KPES-V claim | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
 | 5 | Override policy/calibration | NOT STARTED | |
 | 6 | Novelty audit + baselines | IMPLEMENTED (partial) | novelty_audit.md started; cost_matched_results.md has 4 same-cost methods; most baselines missing |
@@ -39,3 +39,4 @@
 - 2026-12-09 tick26: Wrote and launched E45 (Llama-3.1-8B 4-bit on all 8,900 INCLUDE items as an ordinary member, resumable, cap 9,000 passes, log e45_llama.log). Purpose: full-population single-model and 4th-member baselines to test whether the E39 Llama gain is just a stronger model.
 - 2026-12-10 tick33: E45 stalled ~25 min on last ~500 longest prompts (GPU mem 7.9/8.2 GB). Killed with 8,400+ cached; resumed with batch 1 for prompts >=3000 chars (batch 2 for 1500-3000). Last items scored at different batch size than the rest (padding can shift logits slightly; disclosed).
 - 2026-12-10 tick35: E45 stalled again: root cause was char-length batching (remaining 500 items are short in chars but token-heavy, median 371, max 2,512 tokens; batches of 8 padded to 2,048 tokens spill 8GB GPU). Killed, switched to token-budget batching (<=3,000 padded tokens/batch, max 8, saves every 25 batches), resumed from 8,400 cached. Same prompts; only batch composition differs (disclosed).
+- 2026-12-10 tick36: E45 done (Llama-8B on all 8,900 items). Full-pop acc: plurality3 46.22, probavg3 47.47, R3p3 47.72, Llama alone 49.55, 4-member probavg 50.94, 4-member R3p 51.09. Llama alone beats 3-member KPES-R by +1.83 [+0.35,+3.31] (stronger single model at ~equal cost wins); 4-member KPES-R vs probavg +0.15 [-0.55,+0.84]. E39 verifier gain is a stronger-model effect, not verification. No positive KPES-V method; paper stays diagnosis-led (see final_review update).

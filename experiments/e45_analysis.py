@@ -11,6 +11,7 @@ from kpes.retention import ProbAverage, ProbStacker  # noqa: E402
 ROOT = E31.ROOT; sub = E31.sub
 df, L3 = E31.load_all(); R = json.load(open(ROOT / "experiments/results/e45/llama.json")); assert all(i in R for i in df.item_id)
 L4 = np.concatenate([L3, np.array([R[i] for i in df.item_id])[:, None, :]], 1)
+e23.POOL = E31.M3 + ["Llama-3.1-8B-Instruct"]
 b = e23.make(df, L4, "language", "gold", "cluster"); S3, S4 = [0, 1, 2], [0, 1, 2, 3]
 langs = np.array(sorted(df.language.unique())); mp = dict(zip(langs[np.random.default_rng(31).permutation(len(langs))], range(len(langs)))); of = np.array([mp[l] % 5 for l in df.language])
 names = ["plurality3", "prob_avg3", "R3p_3", "llama_alone", "plurality4", "prob_avg4", "R3p_4"]; ok = {k: np.zeros(b.n) for k in names}
@@ -24,6 +25,6 @@ cl = df.cluster.values; u = np.unique(cl); ix = {g: np.flatnonzero(cl == g) for 
 def ci(x):
     r = [x[np.concatenate([ix[g] for g in rng.choice(u, len(u))])].mean() for _ in range(2000)]; return [100 * float(np.percentile(r, 2.5)), 100 * float(np.percentile(r, 97.5))]
 out = {"n": int(b.n), "acc_pct": {k: 100 * float(v.mean()) for k, v in ok.items()}, "contrasts_pp": {}}
-for a, c2 in (("llama_alone", "plurality3"), ("llama_alone", "prob_avg3"), ("prob_avg4", "plurality3"), ("prob_avg4", "prob_avg3"), ("prob_avg4", "llama_alone"), ("R3p_4", "prob_avg4"), ("R3p_4", "llama_alone"), ("R3p_4", "R3p_3"), ("R3p_3", "plurality3")):
+for a, c2 in (("llama_alone", "R3p_3"), ("llama_alone", "plurality3"), ("llama_alone", "prob_avg3"), ("prob_avg4", "plurality3"), ("prob_avg4", "prob_avg3"), ("prob_avg4", "llama_alone"), ("R3p_4", "prob_avg4"), ("R3p_4", "llama_alone"), ("R3p_4", "R3p_3"), ("R3p_3", "plurality3")):
     d = ok[a] - ok[c2]; out["contrasts_pp"][f"{a} - {c2}"] = {"mean": 100 * float(d.mean()), "ci95": ci(d)}
 (ROOT / "experiments/e45_analysis.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
