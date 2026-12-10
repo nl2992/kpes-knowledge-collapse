@@ -37,3 +37,9 @@ INCLUDE E24+E29+E30 test sets (all inspected); E37's 9 INCLUDE languages (opened
 1. Baseline manifest (SHA, data hashes, model revisions, env) — `reports/upgrade_v3/baseline_manifest.json`.
 2. Finish audit table for E01–E28; ID/label alignment checks; HF cache + GPU inventory.
 3. Scope the E39 verification pilot: which cached items, which verifier models are local, compute budget (no API spend without approval).
+
+## Baseline manifest + integrity (tick 2)
+- `scripts/build_baseline_manifest.py` writes `reports/upgrade_v3/baseline_manifest.json` (refuses to overwrite). Contents: git HEAD, python/package versions (numpy 2.4.2, scikit-learn 1.6.1, torch 2.6.0+cu124, transformers 4.57.1 in this interpreter), GPU (RTX 4060 Laptop, 8 GB), HF snapshot revisions for 10 cached repos, SHA-256 of 84 tracked processed data/experiment summary files. `data/raw` (8.3 GB) is NOT hashed; hash per benchmark before confirmation. HEAD recorded is the audit commit 8a369c7 (parent of the manifest commit).
+- Compute: single 8 GB GPU, 56 GB free disk. Cached local models: Qwen2.5-1.5B/3B, Qwen3-1.7B, Phi-4-mini, SmolLM2-1.7B, SmolLM3-3B, granite-3.3-2b, Falcon3-3B, Llama-3.1-8B (4-bit). Cached datasets: INCLUDE-base-44, Global-MMLU-Lite, CulturalBench, LLMRouterBench, PPE-GPQA / PPE-MMLU-Pro best-of-K, MMLU-Redux 2.0. No MuSiQue / BLEnD in HF cache.
+- Re-ran `scripts/data_integrity_audit.py`: output matches tracked `reports/data_integrity_audit.json` (700 pairs; 0 duplicate ids). Flags: simpleqa/test ground-truth disagreement on all 4,326 items (already excluded; legacy_with_simpleqa), mbpp/test 1 ground-truth disagreement, arenahard and hle/test 1 query-text disagreement each. 4,327 missing and 6,910 non-binary scores across pairs: not yet characterised; check they are outside the E31-E37 subsets.
+- The earlier single test failure was a missing `transformers` in a different interpreter; in this one it is installed.
