@@ -1,0 +1,27 @@
+{
+ "anchor": "unsloth/Llama-3.1-8B-Instruct-bnb-4bit",
+ "members": [
+  "Qwen/Qwen2.5-3B-Instruct",
+  "microsoft/Phi-4-mini-instruct",
+  "HuggingFaceTB/SmolLM3-3B"
+ ],
+ "model_order": [
+  "Qwen2.5-3B",
+  "Phi-4-mini",
+  "SmolLM3-3B",
+  "Llama-3.1-8B"
+ ],
+ "temperatures_dev_fit": [
+  7.0,
+  2.75,
+  3.0,
+  2.0
+ ],
+ "tau_conf_quantile_0.5_of_dev": 0.4440207104320156,
+ "dev_n": 8900,
+ "dev_pooled_acc_of_frozen_cascade_in_sample_pct": 51.056179775280896,
+ "dev_query_rate_at_tau": 0.5,
+ "confirmation_item_ids_n": 10624,
+ "confirmation_item_ids_sha256": "ec0903d18da1d032b38adf227355ebfc9faf008a5de1518627fec65904f48956",
+ "rule": "query small members iff anchor calibrated max-prob < tau; else anchor argmax; if queried, argmax of sum over 4 models of log_softmax(logits/T_m)"
+}
