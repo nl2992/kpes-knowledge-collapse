@@ -26,3 +26,6 @@ Memory rules apply: budget caps, Codex/ARIS reviewers at "high" max (never ultra
 
 ## Deliverables (reports/upgrade_v3/)
 current_state_audit.md, master_progress.md (live table: NOT STARTED/IMPLEMENTED/RUNNING/PASSED/FAILED/BLOCKED/CONFIRMED), novelty_audit.md, verification_pilot.md, cost_matched_results.md, power_analysis.md, confirmation_protocol.md, confirmation_results.md, final_review.md; tested code; experiment summaries/figures; manuscript only as evidence justifies. Record blockers honestly; never imply unexecuted work done.
+
+## DIRECTION UPDATE (user, 2026-12-10)
+Pursue ensembles built around a strong member (anchor + selective small members; cost-aware cascade) as the positive-method candidate. No API verifier budget. Downloads of datasets/models are pre-approved ("all perms given"): still keep a ledger, prefer small downloads, stay local-GPU (8 GB). Dev-fit on INCLUDE dev data; freeze method + protocol; confirm on genuinely untouched data (candidate: Global-MMLU-Lite, already in HF cache, check it is unused; plus new downloads). Compare against: anchor alone, equal-weight 4-member prob average, 3-small KPES-R, random cascade at the same query rate. Success criteria unchanged.
