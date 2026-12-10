@@ -9,7 +9,7 @@
 | 3 | KPES-V code + pilot (E39) | FAILED (small verifiers) | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
 | 5 | Override policy/calibration | NOT STARTED | |
-| 6 | Novelty audit + baselines | NOT STARTED | |
+| 6 | Novelty audit + baselines | IMPLEMENTED (partial) | novelty_audit.md started; cost_matched_results.md has 4 same-cost methods; most baselines missing |
 | 7 | Reliability / free-form | NOT STARTED | |
 | 9 | Power + confirmation protocol | IMPLEMENTED (power prelim) | power_analysis.md written; protocol not started |
 | 12 | Ablations | NOT STARTED | |
@@ -29,3 +29,4 @@
 - 2026-12-09 tick11: Qwen2.5-1.5B done: V5 .576 alone, incremental +0.006 [-0.008,+0.019]. E39 final: all 3 small verifiers (Falcon3-3B, granite-2b, Qwen-1.5B) fail the frozen rule; Branch D. 22,600/25,000 passes used. DECISION NEEDED FROM USER: stronger verifier (install bitsandbytes for Llama-3.1-8B 4-bit, or approve an API budget) vs staying with diagnosis-led paper.
 - 2026-12-09 tick12: No user answer yet on stronger verifier; continued non-verifier work. E40 feature expansion (CPU): competence gap, minority/plurality confidence, entropy, support add -0.001..0.000 AUROC over dp (CIs ~+/-0.003); all features -0.002 [-0.004,+0.001]. Cached-probability features are exhausted by dp.
 - 2026-12-09 tick13: E43 composition (5-model INCLUDE pool, k=3, dev-fit, test eval): 4/5 selectors pick the same triple (test acc .528 plurality / .538 prob avg vs best single .515); aggregation-aware pick under plurality .536; all-10-triple range .503-.536. No selection headroom on this pool; no clustered CIs; larger pool (LLMRouterBench) needed.
+- 2026-12-09 tick14: E44 same-cost comparison (8,900 items, paired cluster bootstrap): acc plurality 46.22, best single 45.64, prob avg 47.47, R3p 47.72. R3p-plurality +1.49 [+0.70,+2.31] (reproduces); R3p-prob_avg +0.25 [-0.20,+0.70] -> the +1pp cost-matched minimum NOT met on dev; most of the gain comes from calibrated prob averaging.
