@@ -81,3 +81,4 @@
 - 2026-12-11 tick(novelty PDFs): downloaded the 3 closest cascade PDFs (3.2 MB, arXiv), searched full text: all ascending order; 0 hits for outvot/suppress/minority/present-but/oracle; no random-gating baseline. novelty_audit.md updated. Paper makes no 'first' claim.
 - 2026-12-11 tick(idle): tests 44 passed. No user reply on stop/budget; remaining items (WP7.1 reliability, human-validated free-form matching, WP5 policy) blocked on a user decision. No new work.
 - 2026-12-11 tick(E55 setup): user said 'go with 7.1'; hard cap 20,000 passes. Wrote protocol (e55_reliability_protocol.md, frozen before scoring), sample (1,296 new BLEnD test items, 196 templates, seed 20261211). Two-stage design, 3 top-k members, natural scoring. Scorer/analysis next.
+- 2026-12-11 tick(E55 scorer): wrote e55_score.py; stage 1 launched (15,552 passes, log e55_stage1.log).
