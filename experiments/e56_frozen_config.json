@@ -1,0 +1,28 @@
+{
+ "anchor": "unsloth/mistral-7b-instruct-v0.3-bnb-4bit",
+ "members": [
+  "Qwen/Qwen2.5-3B-Instruct",
+  "microsoft/Phi-4-mini-instruct",
+  "HuggingFaceTB/SmolLM3-3B"
+ ],
+ "model_order": [
+  "Qwen2.5-3B",
+  "Phi-4-mini",
+  "SmolLM3-3B",
+  "Mistral-7B"
+ ],
+ "temperatures_dev_fit": [
+  7.0,
+  2.75,
+  3.0,
+  6.75
+ ],
+ "tau_conf_quantile_0.5_of_dev": 0.37180463146927917,
+ "dev_n": 8900,
+ "dev_anchor_acc_pct": 40.359550561797754,
+ "dev_full_pool_acc_pct": 48.48314606741573,
+ "dev_pooled_acc_of_frozen_cascade_in_sample_pct": 44.97752808988764,
+ "dev_query_rate_at_tau": 0.5,
+ "dev_scores_sha256": "041b39180c0ca38f8933ad542d61230d296b72a7a2f117eed2d8b12fbf78fbdc",
+ "rule": "query small members iff anchor calibrated max-prob < tau; else anchor argmax; if queried, argmax of sum over 4 models of log_softmax(logits/T_m)"
+}
