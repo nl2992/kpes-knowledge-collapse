@@ -172,6 +172,30 @@
    },
    "status": "SUPPORTED (pre-set rule met: n=49>=20, lower bound>.50)",
    "caveat": "new items but shared templates; three frozen members; BLEnD MCQ; E14-S alone was not supported (.489)"
+  },
+  {
+   "id": "C12",
+   "claim": "Cascade does not beat a stronger Gemma-2-9B anchor",
+   "source": "experiments/e57_analysis.json",
+   "key": "P1_e48_items.P_cascade_minus_anchor; P2_e49_items.P_cascade_minus_anchor",
+   "value": {
+    "P1": {
+     "mean_pp": 0.11295180722891565,
+     "ci": [
+      -0.45997392119836966,
+      0.6968318684762169
+     ]
+    },
+    "P2": {
+     "mean_pp": -0.26422764227642276,
+     "ci": [
+      -1.3216463414634145,
+      0.8130081300813009
+     ]
+    }
+   },
+   "status": "NOT SUPPORTED (P1 rule not met, as expected from dev); transfer failed",
+   "caveat": "item sets reused from the Llama-anchor claim; anchor already above full pool on both sets; Mistral dropped on dev (too weak)"
   }
  ]
 }
