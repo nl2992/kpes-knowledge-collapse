@@ -16,7 +16,7 @@
     "level": 95
    },
    "status": "confirmed (pre-registered rule met)",
-   "caveat": "same benchmark family; one anchor; MCQ"
+   "caveat": "same benchmark family; one anchor; MCQ; did not transfer to Qwen2.5-7B anchor (C9)"
   },
   {
    "id": "C2",
@@ -32,7 +32,7 @@
     "level": 95
    },
    "status": "confirmed (rule met); underpowered by design (615 clusters)",
-   "caveat": "translations of same 615 questions"
+   "caveat": "translations of same 615 questions; did not transfer to Qwen2.5-7B anchor (C9)"
   },
   {
    "id": "C3",
@@ -128,6 +128,21 @@
    "value": null,
    "status": "NOT SUPPORTED (+0.25 pp)",
    "caveat": "development data"
+  },
+  {
+   "id": "C9",
+   "claim": "Anchor-cascade gain transfers to a stronger anchor (Qwen2.5-7B)",
+   "source": "experiments/e53_analysis.json",
+   "key": "P1_e48_items.P_cascade_minus_anchor",
+   "value": {
+    "mean_pp": 0.48945783132530124,
+    "ci": [
+     -0.38984358971070987,
+     1.327907214555486
+    ]
+   },
+   "status": "NOT SUPPORTED (pre-set rule not met; E49 items +0.75 [-0.39,1.89])",
+   "caveat": "items reused from the Llama claim; same-family member; one extra anchor"
   }
  ]
 }
