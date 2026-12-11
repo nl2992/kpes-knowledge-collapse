@@ -87,3 +87,4 @@
 - 2026-12-11 tick: checked page count: committed PDFs before and after the E55 edit are both 16 pages (earlier '17' note was wrong). All unblocked deliverables done; remaining: free-form human annotation, WP5 (no method), stop loop.
 - 2026-12-11 tick(E56 setup): user said 'try it' for a different-family second anchor. Chose Mistral-7B-Instruct-v0.3 (unsloth bnb-4bit, 4.1 GB, approved download, ~7.25B params) before any scoring: different family, expected weaker than Llama-8B so not equal to pool. Download in progress (resuming after one dropped connection). Wrote e56_score/freeze/analysis (adapted from E53). Next: dev score, freeze, protocol commit, then e48/e49.
 - 2026-12-11 tick(E56): Mistral download complete (4.14 GB, rev d5f62388...). Dev scoring started (e56_dev.log).
+- 2026-12-11 tick(E56): first dev launch failed (tokenizer needed protobuf); pip-installed protobuf+sentencepiece, relaunched; dev scoring running, todo 8900.
