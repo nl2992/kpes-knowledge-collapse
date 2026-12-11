@@ -1,0 +1,8 @@
+{
+ "model": "HuggingFaceTB/SmolLM3-3B",
+ "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+ "n": 5184,
+ "token_check_mismatch": 0,
+ "checked": 20736,
+ "keys_sha256": "264878705c98c19694bdbba20ba6bda62ecb042935c03d1722283a4558f2ca1b"
+}

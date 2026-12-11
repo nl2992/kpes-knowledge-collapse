@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "n": 5184,
+ "token_check_mismatch": 0,
+ "checked": 20736,
+ "keys_sha256": "264878705c98c19694bdbba20ba6bda62ecb042935c03d1722283a4558f2ca1b"
+}
