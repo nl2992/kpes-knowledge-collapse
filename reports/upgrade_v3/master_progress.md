@@ -64,3 +64,4 @@
 - 2026-12-11 tick(e20): e20_culturalbench.json and e20_helm_mmlu.json reproduce exactly with --seeds 2 (committed files were 2-seed smoke runs; default is 5 seeds, which differs, max abs diff 14.7 in recovered/destroyed counts). Not cited by the paper; historical files unchanged.
 - 2026-12-11 tick(e20 correction): earlier line overstated: HELM does NOT reproduce at --seeds 2; it reproduces at --seeds 3 (CulturalBench at 2). Seed counts found by trial. Audit text corrected.
 - 2026-12-11 tick(status): refreshed status table (rows 1.1, 6, 12, 7) to match the log.
+- 2026-12-11 tick(E52): learned anchor-only gate (logistic, GB wrong, GB gain) trained on dev, applied to E48/E49: no consistent gain over max-prob gate (diffs within +-0.4pp, CIs mostly include 0; one cell excludes 0 among ~24). Oracle gap not closable with anchor-only features. e52_learned_gate.md
