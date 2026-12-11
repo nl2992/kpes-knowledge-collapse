@@ -1,0 +1,142 @@
+{
+ "n": 200,
+ "per_model_strict_match_pct": {
+  "Qwen2.5-7B-Instruct-bnb-4bit": 20.0,
+  "Llama-3.1-8B-Instruct-bnb-4bit": 26.5,
+  "Qwen2.5-3B-Instruct": 18.5,
+  "Phi-4-mini-instruct": 9.0,
+  "SmolLM3-3B": 20.5
+ },
+ "per_model_contain_secondary_pct": {
+  "Qwen2.5-7B-Instruct-bnb-4bit": 20.0,
+  "Llama-3.1-8B-Instruct-bnb-4bit": 27.0,
+  "Qwen2.5-3B-Instruct": 15.0,
+  "Phi-4-mini-instruct": 18.0,
+  "SmolLM3-3B": 17.0
+ },
+ "per_model_truncated_pct": {
+  "Qwen2.5-7B-Instruct-bnb-4bit": 1.0,
+  "Llama-3.1-8B-Instruct-bnb-4bit": 2.5,
+  "Qwen2.5-3B-Instruct": 0.5,
+  "Phi-4-mini-instruct": 42.0,
+  "SmolLM3-3B": 1.0
+ },
+ "per_model_empty_pct": {
+  "Qwen2.5-7B-Instruct-bnb-4bit": 0.0,
+  "Llama-3.1-8B-Instruct-bnb-4bit": 0.0,
+  "Qwen2.5-3B-Instruct": 0.0,
+  "Phi-4-mini-instruct": 0.0,
+  "SmolLM3-3B": 0.0
+ },
+ "per_country_strict_any_model_pct": {
+  "Algeria": 46.15384615384615,
+  "Assam": 7.6923076923076925,
+  "Azerbaijan": 38.46153846153847,
+  "China": 69.23076923076923,
+  "Ethiopia": 0.0,
+  "Greece": 15.384615384615385,
+  "Indonesia": 53.84615384615385,
+  "Iran": 15.384615384615385,
+  "Mexico": 50.0,
+  "North_Korea": 41.66666666666667,
+  "Northern_Nigeria": 8.333333333333332,
+  "South_Korea": 50.0,
+  "Spain": 41.66666666666667,
+  "UK": 75.0,
+  "US": 83.33333333333334,
+  "West_Java": 33.33333333333333
+ },
+ "per_country_pooled_plurality_pct": {
+  "Algeria": 38.46153846153847,
+  "Assam": 0.0,
+  "Azerbaijan": 15.384615384615385,
+  "China": 61.53846153846154,
+  "Ethiopia": 0.0,
+  "Greece": 15.384615384615385,
+  "Indonesia": 30.76923076923077,
+  "Iran": 15.384615384615385,
+  "Mexico": 25.0,
+  "North_Korea": 8.333333333333332,
+  "Northern_Nigeria": 0.0,
+  "South_Korea": 16.666666666666664,
+  "Spain": 25.0,
+  "UK": 75.0,
+  "US": 66.66666666666666,
+  "West_Java": 33.33333333333333
+ },
+ "pool_all5": {
+  "members": [
+   "Qwen2.5-7B-Instruct-bnb-4bit",
+   "Llama-3.1-8B-Instruct-bnb-4bit",
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "coverage": 39.0,
+  "coverage_ci": [
+   32.1608040201005,
+   45.59606843933269
+  ],
+  "plurality_acc": 26.5,
+  "plurality_ci": [
+   20.288073176526492,
+   33.14938935737133
+  ],
+  "best_single": 26.5,
+  "suppression_share_of_plurality_error": 17.006802721088434,
+  "unavailability_share_of_plurality_error": 82.99319727891157,
+  "n_wrong": 147,
+  "n_suppressed": 25,
+  "n_unavailable": 122
+ },
+ "pool_small3": {
+  "members": [
+   "Qwen2.5-3B-Instruct",
+   "Phi-4-mini-instruct",
+   "SmolLM3-3B"
+  ],
+  "coverage": 28.999999999999996,
+  "coverage_ci": [
+   22.831050228310502,
+   35.20480860738077
+  ],
+  "plurality_acc": 18.0,
+  "plurality_ci": [
+   13.270021278653644,
+   22.95918367346939
+  ],
+  "best_single": 20.5,
+  "suppression_share_of_plurality_error": 13.414634146341465,
+  "unavailability_share_of_plurality_error": 86.58536585365853,
+  "n_wrong": 164,
+  "n_suppressed": 22,
+  "n_unavailable": 142
+ },
+ "pool_strong2": {
+  "members": [
+   "Qwen2.5-7B-Instruct-bnb-4bit",
+   "Llama-3.1-8B-Instruct-bnb-4bit"
+  ],
+  "coverage": 32.5,
+  "coverage_ci": [
+   26.200613433146184,
+   38.91950363825364
+  ],
+  "plurality_acc": 20.0,
+  "plurality_ci": [
+   14.285714285714285,
+   25.669261332400417
+  ],
+  "best_single": 26.5,
+  "suppression_share_of_plurality_error": 15.625,
+  "unavailability_share_of_plurality_error": 84.375,
+  "n_wrong": 160,
+  "n_suppressed": 25,
+  "n_unavailable": 135
+ },
+ "validity_gate": {
+  "models_ge_10pct": 4,
+  "countries_at_zero_pooled": 3,
+  "passed": false
+ }
+}
