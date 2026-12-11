@@ -8,10 +8,13 @@ from e16_pilot import norm  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]; OUT = ROOT / "data/raw/blend/e54"; SRC = ROOT / "data/raw/blend/e16_pilot/sample.json"; EX = ROOT / "data/raw/blend/e16_pilot_v2/examples.json"
 MODELS = ["unsloth/Qwen2.5-7B-Instruct-bnb-4bit", "unsloth/Llama-3.1-8B-Instruct-bnb-4bit", "Qwen/Qwen2.5-3B-Instruct", "microsoft/Phi-4-mini-instruct", "HuggingFaceTB/SmolLM3-3B"]
 
+class NL:  # implementation note: replaces generate(stop_strings) (slow vocab-table build per call); stops once the generated text contains a newline; greedy outputs unchanged
+    def __init__(self, tok, start): self.tok, self.start = tok, start
+    def __call__(self, input_ids, scores, **kw): return chr(10) in self.tok.decode(input_ids[0, self.start:], skip_special_tokens=True)
 def main():
     import pyarrow.parquet  # noqa: F401
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteriaList
     from e12_blend_score import cached_revision
     ap = argparse.ArgumentParser(); ap.add_argument("--models", nargs="+", default=MODELS); a = ap.parse_args(); OUT.mkdir(parents=True, exist_ok=True)
     df = pd.read_json(SRC); ex = json.load(open(EX, encoding="utf-8"))
