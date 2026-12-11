@@ -91,3 +91,4 @@
 - 2026-12-11 tick(E56): Mistral dev scored: 40.36% < all members (45.64/42.55/40.78) and pool 48.48; cascade 44.98 in-sample. Precondition (strong anchor) FAILED; not scored on e48/e49 (would be an uninformative win). Report e56_mistral_precondition_failed.md. Next: Gemma-2-9B-it 4-bit (6.1 GB, approved), dev strength check first.
 - 2026-12-11 tick(E57): Gemma download stalled at 0 B with hf_xet; killed, restarted with HF_HUB_DISABLE_XET=1.
 - 2026-12-11 tick(E57): Gemma download hung at 1.15 GB for 20 min; killed and restarted (resumes). Slow link (~10-20 MB/min).
+- 2026-12-11 tick(E57): Gemma-2-9B download complete (6.13 GB, rev 27b027bc). Dev scoring started (e57_dev.log).
