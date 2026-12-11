@@ -15,7 +15,7 @@ M = np.zeros((n, 5), bool); C = np.zeros((n, 5), bool); K = [[None] * 5 for _ in
 for i, r in enumerate(df.itertuples()):
     gold = set(r.gold)
     for j, m in enumerate(ORDER):
-        g = G[m][r.id]["gen"]; k = cls(g); K[i][j] = k; M[i, j] = bool(k) and k in gold; C[i, j] = contained(g, gold)
+        g = G[m][f"{r.country}|{r.id}"]["gen"]; k = cls(g); K[i][j] = k; M[i, j] = bool(k) and k in gold; C[i, j] = contained(g, gold)
 def plural(idx):
     ok = np.zeros(n, bool)
     for i in range(n):
@@ -24,14 +24,14 @@ def plural(idx):
         top = max(cnt.values()); win = next(K[i][j] for j in idx if K[i][j] and cnt[K[i][j]] == top)  # tie: first member in ORDER
         ok[i] = bool(M[i, [j for j in idx if K[i][j] == win][0]])
     return ok
-tid = np.array([int(str(x).rsplit("-", 1)[-1]) for x in df.id]); u, inv = np.unique(tid, return_inverse=True); k = len(u); W = np.random.default_rng(54).multinomial(k, np.ones(k) / k, size=2000).astype(float); cnt_ = np.bincount(inv, minlength=k).astype(float)
+tid = np.array([int(str(x).rsplit("-", 1)[-1]) for x in df.id])  # clusters by numeric template id (ids repeat across countries; results keyed country|id); u, inv = np.unique(tid, return_inverse=True); k = len(u); W = np.random.default_rng(54).multinomial(k, np.ones(k) / k, size=2000).astype(float); cnt_ = np.bincount(inv, minlength=k).astype(float)
 def ci(v): r = (W @ np.bincount(inv, weights=v.astype(float), minlength=k)) / (W @ cnt_); return [100 * float(np.percentile(r, 2.5)), 100 * float(np.percentile(r, 97.5))]
 def pool(idx, nm):
     cov = M[:, idx].any(1); pl = plural(idx); wrong = ~pl; sup = cov & wrong; un = ~cov
     return {"members": [ORDER[j] for j in idx], "coverage": 100 * float(cov.mean()), "coverage_ci": ci(cov), "plurality_acc": 100 * float(pl.mean()), "plurality_ci": ci(pl), "best_single": 100 * float(M[:, idx].mean(0).max()),
             "suppression_share_of_plurality_error": 100 * float(sup.sum() / max(wrong.sum(), 1)), "unavailability_share_of_plurality_error": 100 * float(un.sum() / max(wrong.sum(), 1)), "n_wrong": int(wrong.sum()), "n_suppressed": int(sup.sum()), "n_unavailable": int(un.sum())}
 out = {"n": n, "per_model_strict_match_pct": {m: 100 * float(M[:, j].mean()) for j, m in enumerate(ORDER)}, "per_model_contain_secondary_pct": {m: 100 * float(C[:, j].mean()) for j, m in enumerate(ORDER)},
-       "per_model_truncated_pct": {m: 100 * float(np.mean([G[m][i]["truncated"] for i in df.id])) for m in ORDER}, "per_model_empty_pct": {m: 100 * float(np.mean([not first(G[m][i]["gen"]) for i in df.id])) for m in ORDER},
+       "per_model_truncated_pct": {m: 100 * float(np.mean([G[m][f"{c}|{i}"]["truncated"] for c, i in zip(df.country, df.id)])) for m in ORDER}, "per_model_empty_pct": {m: 100 * float(np.mean([not first(G[m][f"{c}|{i}"]["gen"]) for c, i in zip(df.country, df.id)])) for m in ORDER},
        "per_country_strict_any_model_pct": {c: 100 * float(M[(df.country == c).values].any(1).mean()) for c in sorted(df.country.unique())},
        "per_country_pooled_plurality_pct": {c: 100 * float(plural(list(range(5)))[(df.country == c).values].mean()) for c in sorted(df.country.unique())},
        "pool_all5": pool(list(range(5)), "all5"), "pool_small3": pool([2, 3, 4], "small3"), "pool_strong2": pool([0, 1], "strong2")}
