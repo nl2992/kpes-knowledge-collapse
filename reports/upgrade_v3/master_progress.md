@@ -8,10 +8,10 @@
 | 2.2 | Theory | IMPLEMENTED (notes + tests) | theory.md: identity, Bayes rule, V>=0, certificate caveats; multi-candidate/budget rules open |
 | 3 | KPES-V code + pilot (E39) | PASSED rule w/ Llama-8B but EXPLAINED BY STRONGER MODEL (E45): no KPES-V claim | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
-| 5 | Override policy/calibration | NOT STARTED | |
+| 5 | Override policy/calibration | NOT STARTED (low value) | the only deployed policies are the frozen cascade (E47/E48/E49/E53) and the earlier stacker override; a calibrated-abstention policy would need a method with a positive result to calibrate |
 | 6 | Novelty audit + baselines | IMPLEMENTED (screening) | novelty_audit.md: cascades are prior art; closest 3 papers screened (HTML, truncated); full PDF read pending; e51 small-first baseline done; self-consistency, direct judge, random verification not run |
-| 7 | Reliability / free-form | NOT STARTED | needs new generation; awaiting compute decision |
-| 9 | Power + confirmation protocol | CONFIRMED (P1 only; S4 failed, S1 not shown) | anchor-cascade frozen (e47_frozen_config.json), protocol committed before scoring; confirmation (E48) not yet scored |
+| 7 | Reliability / free-form | PARTIAL (free-form feasibility only) | E54 free-form arm run; validity gate FAILED (3 countries at zero, no human annotation) -> feasibility only. WP7.1 reliability replication (sampled generations, rotation/paraphrase) NOT STARTED: needs a decision on generation volume; human-validated matching unavailable |
+| 9 | Power + confirmation protocol | CONFIRMED (E48 P1, E49 transfer); E53 second anchor FAILED | E48 +1.39 [+0.55,+2.28]; E49 +1.95 [+0.47,+3.35]; E53 Qwen2.5-7B +0.49 [-0.39,+1.33] rule not met; S4 failed; gate not shown |
 | 12 | Ablations | IMPLEMENTED (exploratory) | e50 (gate signal x rate, members, combiner), e51 (small-first); descriptive, no tuning |
 | 16 | Final review | IMPLEMENTED (interim) | final_review.md: no positive method yet; stays diagnosis-led |
 
@@ -77,3 +77,4 @@
 - 2026-12-11 tick(E54 speed): Llama generation was ~15 s/item (stop_strings overhead). Replaced by a newline stopping criterion (outputs unchanged by construction; note in protocol), relaunched, resumes from the saved items.
 - 2026-12-11 tick(E54 bug): sample item IDs repeat across countries (166 unique of 200); results were keyed by ID only. Discarded all prior generations unread (moved to e54_invalid_idkey), fixed keys to country|id in generator+analysis, relaunched from scratch (e54_gen4.log). Protocol note 2.
 - 2026-12-11 tick(E54 result): free-form arm analysed once: validity gate FAILED (3 countries at zero pooled; Phi-4-mini 9.0% strict, 42% truncated). Strict match 9-26.5%; five-model coverage 39.0%, plurality 26.5% = best single (Llama); 83% of plurality error unavailable, 17% suppressed under strict matching. Feasibility only; no suppression claim. e54_free_form_results.md; appendix paragraph added; claims registry C10. Fixed an analysis-script comment bug before any result existed.
+- 2026-12-11 tick(status): table rows 5, 7, 9 refreshed. Open items: WP7.1 reliability replication, human-validated free-form matching, full-PDF novelty read, WP5 policy. Remaining items need a compute/annotation decision from the user or have no method to build on.
