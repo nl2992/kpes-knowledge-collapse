@@ -75,3 +75,4 @@
 - 2026-12-11 tick(E54): free-form arm: protocol frozen (e54_free_form_protocol.md; user asked for the arm = new budget decision; scope 5 models x 200 E16 items, greedy), generation launched (experiments/e54_freeform.py, log e54_gen.log). No outputs inspected yet. Human annotation still unavailable (limit stated).
 - 2026-12-11 tick(E54 analysis script): written, not run; generation: Qwen2.5-7B done (~6 min/model), Llama next.
 - 2026-12-11 tick(E54 speed): Llama generation was ~15 s/item (stop_strings overhead). Replaced by a newline stopping criterion (outputs unchanged by construction; note in protocol), relaunched, resumes from the saved items.
+- 2026-12-11 tick(E54 bug): sample item IDs repeat across countries (166 unique of 200); results were keyed by ID only. Discarded all prior generations unread (moved to e54_invalid_idkey), fixed keys to country|id in generator+analysis, relaunched from scratch (e54_gen4.log). Protocol note 2.
