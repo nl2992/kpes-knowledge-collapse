@@ -19,3 +19,6 @@ Decision context: the 2026-12-05 rule said E16 would be dropped if pilot v2 fail
 - **No independent human annotation is available.** Matching error is language-dependent (strict equality misses valid paraphrases, transliterations and count-one answers); results are therefore lower bounds on correctness and cross-language rate comparisons are not valid. This is the main unmet requirement of WP7.2 and remains unmet.
 - n = 200 items (12-13 per country): country-level numbers are descriptive only; greedy single generations, so no reliability (WP7.1) claim is possible from this arm.
 - Contamination of BLEnD is unknown.
+
+## Implementation note 1 (2026-12-11, after Qwen2.5-7B finished and Llama-8B had 50 of 200 items; no outcomes inspected)
+Llama-8B generation ran about 15 s per item (GPU draw ~25 W, overhead-bound), apparently from `generate(stop_strings=["\n"])` rebuilding a vocabulary table each call. Replaced by a custom stopping criterion that stops once the decoded continuation contains a newline. Greedy decoding is unchanged and only the first line is ever used, so outputs are the same by construction; the Qwen2.5-7B file (stop_strings) and Llama's first 50 items are kept. If the first lines differ on a spot check of 10 re-generated items, I will say so here.
