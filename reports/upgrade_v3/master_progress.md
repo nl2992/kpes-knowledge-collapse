@@ -92,3 +92,4 @@
 - 2026-12-11 tick(E57): Gemma download stalled at 0 B with hf_xet; killed, restarted with HF_HUB_DISABLE_XET=1.
 - 2026-12-11 tick(E57): Gemma download hung at 1.15 GB for 20 min; killed and restarted (resumes). Slow link (~10-20 MB/min).
 - 2026-12-11 tick(E57): Gemma-2-9B download complete (6.13 GB, rev 27b027bc). Dev scoring started (e57_dev.log).
+- 2026-12-11 tick(E57): Gemma dev scored: anchor 58.84% > all members (45.64/42.55/40.78), > pool 57.09; cascade 58.56 in-sample (-0.28). Frozen T=[7,2.75,3,3] tau .6157. Protocol confirmation_protocol_e57.md committed BEFORE e48/e49 scoring; expect P1 to fail.

@@ -1,0 +1,28 @@
+{
+ "anchor": "unsloth/gemma-2-9b-it-bnb-4bit",
+ "members": [
+  "Qwen/Qwen2.5-3B-Instruct",
+  "microsoft/Phi-4-mini-instruct",
+  "HuggingFaceTB/SmolLM3-3B"
+ ],
+ "model_order": [
+  "Qwen2.5-3B",
+  "Phi-4-mini",
+  "SmolLM3-3B",
+  "Gemma-2-9B"
+ ],
+ "temperatures_dev_fit": [
+  7.0,
+  2.75,
+  3.0,
+  3.0
+ ],
+ "tau_conf_quantile_0.5_of_dev": 0.6157094754567576,
+ "dev_n": 8900,
+ "dev_anchor_acc_pct": 58.842696629213485,
+ "dev_full_pool_acc_pct": 57.08988764044945,
+ "dev_pooled_acc_of_frozen_cascade_in_sample_pct": 58.561797752808985,
+ "dev_query_rate_at_tau": 0.5,
+ "dev_scores_sha256": "3cd25c03bf6564601cc24ed518e33d4062149347da4a2bd2d8984561b0278d4f",
+ "rule": "query small members iff anchor calibrated max-prob < tau; else anchor argmax; if queried, argmax of sum over 4 models of log_softmax(logits/T_m)"
+}
