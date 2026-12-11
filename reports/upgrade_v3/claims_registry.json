@@ -159,6 +159,19 @@
    },
    "status": "NOT CLAIMED (pre-set validity gate failed; feasibility only)",
    "caveat": "no human annotation; strict matching; n=200; one greedy generation"
+  },
+  {
+   "id": "C11",
+   "claim": "Reliable-singleton suppression (H1) replicates on new BLEnD items under natural scoring",
+   "source": "experiments/e55_analysis.json",
+   "key": "E55.Q_rel_97.5",
+   "value": {
+    "est": 0.6904761904761904,
+    "lo": 0.6169554093567251,
+    "hi": 0.7625
+   },
+   "status": "SUPPORTED (pre-set rule met: n=49>=20, lower bound>.50)",
+   "caveat": "new items but shared templates; three frozen members; BLEnD MCQ; E14-S alone was not supported (.489)"
   }
  ]
 }
