@@ -24,7 +24,7 @@ def plural(idx):
         top = max(cnt.values()); win = next(K[i][j] for j in idx if K[i][j] and cnt[K[i][j]] == top)  # tie: first member in ORDER
         ok[i] = bool(M[i, [j for j in idx if K[i][j] == win][0]])
     return ok
-tid = np.array([int(str(x).rsplit("-", 1)[-1]) for x in df.id])  # clusters by numeric template id (ids repeat across countries; results keyed country|id); u, inv = np.unique(tid, return_inverse=True); k = len(u); W = np.random.default_rng(54).multinomial(k, np.ones(k) / k, size=2000).astype(float); cnt_ = np.bincount(inv, minlength=k).astype(float)
+tid = np.array([int(str(x).rsplit("-", 1)[-1]) for x in df.id]); u, inv = np.unique(tid, return_inverse=True); k = len(u); W = np.random.default_rng(54).multinomial(k, np.ones(k) / k, size=2000).astype(float); cnt_ = np.bincount(inv, minlength=k).astype(float)  # clusters by numeric template id (ids repeat across countries; results keyed country|id)
 def ci(v): r = (W @ np.bincount(inv, weights=v.astype(float), minlength=k)) / (W @ cnt_); return [100 * float(np.percentile(r, 2.5)), 100 * float(np.percentile(r, 97.5))]
 def pool(idx, nm):
     cov = M[:, idx].any(1); pl = plural(idx); wrong = ~pl; sup = cov & wrong; un = ~cov

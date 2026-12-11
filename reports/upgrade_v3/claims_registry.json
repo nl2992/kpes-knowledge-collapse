@@ -143,6 +143,22 @@
    },
    "status": "NOT SUPPORTED (pre-set rule not met; E49 items +0.75 [-0.39,1.89])",
    "caveat": "items reused from the Llama claim; same-family member; one extra anchor"
+  },
+  {
+   "id": "C10",
+   "claim": "Suppression share of ensemble error in free-form multilingual answers",
+   "source": "experiments/e54_analysis.json",
+   "key": "validity_gate; pool_all5",
+   "value": {
+    "gate": {
+     "models_ge_10pct": 4,
+     "countries_at_zero_pooled": 3,
+     "passed": false
+    },
+    "suppression_share": 17.006802721088434
+   },
+   "status": "NOT CLAIMED (pre-set validity gate failed; feasibility only)",
+   "caveat": "no human annotation; strict matching; n=200; one greedy generation"
   }
  ]
 }
