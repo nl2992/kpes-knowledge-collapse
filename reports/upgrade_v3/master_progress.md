@@ -69,3 +69,4 @@
 - 2026-12-11 tick(E53): download finished (model.safetensors 5.55 GB; Windows symlink error left config.json unlinked, copied manually from blob). Launched dev scoring: e53_score.py --split dev (log e53_dev.log).
 - 2026-12-11 tick(E53 dup): found two concurrent e53 dev scorers (my double launch); killed the later one (pid 14984), kept pid 19928. No results file existed yet, so no race damage.
 - 2026-12-11 tick(E53 freeze): dev scoring done (8,900, 0 token mismatches). Frozen second-anchor config: T_anchor 6.0, tau 0.5278; dev anchor 52.76, full pool 52.64 (below anchor), cascade in-sample 53.18 (+0.42). Protocol committed (confirmation_protocol_e53.md) with the expectation that P1 will likely fail, BEFORE scoring e48/e49 with this anchor.
+- 2026-12-11 tick(E53 analysis script): wrote experiments/e53_analysis.py (not run); Amendment 1 corrects anchor params to 7.6B (cost accounting only). e48 scoring by anchor 2 at ~6,800/10,624.

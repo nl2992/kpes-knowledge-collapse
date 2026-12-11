@@ -16,3 +16,6 @@ E48's 10,624 items and E49's 4,920 items were already consumed for the Llama-anc
 
 ## Failure handling
 Non-finite logits abort. A failed P1 is reported as failed and not rerun. If both P1 and P2 fail, the paper's statement becomes "the anchor-cascade gain was shown for one anchor (Llama-3.1-8B) and did not transfer to Qwen2.5-7B, whose own accuracy already matches the full pool".
+
+## Amendment 1 (2026-12-11, cost accounting only; written before any E53 confirmation score exists, scoring in progress for e48 items only 6,800 of 10,624 with no outcome inspected)
+The protocol text above says to "use 7.0" for the anchor's parameters; that was a slip. Qwen2.5-7B has about 7.6B parameters, so the cost units are: anchor 7.6B, members 9.8B total, full pool 17.4B. `experiments/e53_analysis.py` uses 7.6. No hypothesis, threshold or success rule changes.
