@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+ "n": 5184,
+ "token_check_mismatch": 0,
+ "checked": 20736,
+ "keys_sha256": "264878705c98c19694bdbba20ba6bda62ecb042935c03d1722283a4558f2ca1b"
+}
