@@ -2,17 +2,17 @@
 
 | WP | Item | Status | Notes |
 |---|---|---|---|
-| 1.1 | Current-state audit | IMPLEMENTED (partial) | E01-E30 rows filled from registers; E17/E18/E20/E23/E25-E28 still 'to verify'; numbers not re-derived |
+| 1.1 | Current-state audit | VERIFIED (reproducibility) | E01-E30 rows filled; E17/E18/E20/E23/E25-E28 re-run, outputs identical (E20 CulturalBench/HELM at seeds 2/3); missing/non-binary scores characterised, outside data used |
 | 1.2 | Baseline repro + manifest | IMPLEMENTED (partial) | manifest written; label/ID alignment and split audit pending |
 | 2.1 | Identification diagnostics (E38) | PASSED (partial) | e38_diagnostics.py + report; capability/family/info-set splits pending |
 | 2.2 | Theory | IMPLEMENTED (notes + tests) | theory.md: identity, Bayes rule, V>=0, certificate caveats; multi-candidate/budget rules open |
 | 3 | KPES-V code + pilot (E39) | PASSED rule w/ Llama-8B but EXPLAINED BY STRONGER MODEL (E45): no KPES-V claim | src/kpes/verification: candidates, prompts (V1/V2/V3/V5), cache, cost, policy; E39 pilot FAILED decision rule for 3 small verifiers (see verification_pilot.md) |
 | 4 | Composition selection | IMPLEMENTED (small pool) | e43_composition.py: no headroom on 5-model INCLUDE pool; needs larger pool |
 | 5 | Override policy/calibration | NOT STARTED | |
-| 6 | Novelty audit + baselines | IMPLEMENTED (partial) | novelty_audit.md started; cost_matched_results.md has 4 same-cost methods; most baselines missing |
-| 7 | Reliability / free-form | NOT STARTED | |
+| 6 | Novelty audit + baselines | IMPLEMENTED (screening) | novelty_audit.md: cascades are prior art; closest 3 papers screened (HTML, truncated); full PDF read pending; e51 small-first baseline done; self-consistency, direct judge, random verification not run |
+| 7 | Reliability / free-form | NOT STARTED | needs new generation; awaiting compute decision |
 | 9 | Power + confirmation protocol | CONFIRMED (P1 only; S4 failed, S1 not shown) | anchor-cascade frozen (e47_frozen_config.json), protocol committed before scoring; confirmation (E48) not yet scored |
-| 12 | Ablations | NOT STARTED | |
+| 12 | Ablations | IMPLEMENTED (exploratory) | e50 (gate signal x rate, members, combiner), e51 (small-first); descriptive, no tuning |
 | 16 | Final review | IMPLEMENTED (interim) | final_review.md: no positive method yet; stays diagnosis-led |
 
 ## Log
@@ -63,3 +63,4 @@
 - 2026-12-11 tick(scores): characterised 4,327 missing (4,326 simpleqa, excluded/not loaded; 1 mbpp cell counted wrong) and 6,910 non-binary (all arenahard*, loader skips them) scores; loaded pools have 1 and 0 missing, 0 non-binary. Outside the data used by the paper.
 - 2026-12-11 tick(e20): e20_culturalbench.json and e20_helm_mmlu.json reproduce exactly with --seeds 2 (committed files were 2-seed smoke runs; default is 5 seeds, which differs, max abs diff 14.7 in recovered/destroyed counts). Not cited by the paper; historical files unchanged.
 - 2026-12-11 tick(e20 correction): earlier line overstated: HELM does NOT reproduce at --seeds 2; it reproduces at --seeds 3 (CulturalBench at 2). Seed counts found by trial. Audit text corrected.
+- 2026-12-11 tick(status): refreshed status table (rows 1.1, 6, 12, 7) to match the log.
