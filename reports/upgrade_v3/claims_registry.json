@@ -196,6 +196,26 @@
    },
    "status": "NOT SUPPORTED (P1 rule not met, as expected from dev); transfer failed",
    "caveat": "item sets reused from the Llama-anchor claim; anchor already above full pool on both sets; Mistral dropped on dev (too weak)"
+  },
+  {
+   "id": "C13",
+   "claim": "Reliable singleton members are outvoted on MMLU-Redux too (E58)",
+   "source": "experiments/e58_analysis.json",
+   "key": "Q_rel_97.5; verdict",
+   "value": {
+    "n_singletons": 48,
+    "subjects": 32,
+    "Q_rel": [
+     0.651,
+     0.576,
+     0.725
+    ],
+    "secondary_plurality_acc": 0.649,
+    "secondary_best_single_acc": 0.654,
+    "secondary_unavailable_share_of_errors": 0.512
+   },
+   "status": "SUPPORTED (pre-set rule met: >=20 singletons, lower bound > .50)",
+   "caveat": "same three small members and presentation design; screen-passing items only; 57 subject clusters; about half of all plurality errors on this benchmark are unavailability, so the suppression result is about the singleton subset"
   }
  ]
 }
