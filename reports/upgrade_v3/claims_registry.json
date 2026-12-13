@@ -216,6 +216,34 @@
    },
    "status": "SUPPORTED (pre-set rule met: >=20 singletons, lower bound > .50)",
    "caveat": "same three small members and presentation design; screen-passing items only; 57 subject clusters; about half of all plurality errors on this benchmark are unavailability, so the suppression result is about the singleton subset"
+  },
+  {
+   "id": "C14",
+   "claim": "Suppression share does not shrink under all 24 option orderings, but robustness to +/-5 pp is not established (E59)",
+   "source": "experiments/e59_analysis.json",
+   "key": "suppression_accounting",
+   "value": {
+    "pool_logprob_sum_4models": {
+     "identity": 0.5247524752475248,
+     "perm_mean": 0.5579208396775065,
+     "D_pp": 3.3168364429981723,
+     "ci": [
+      -5.011538017075677,
+      11.248500022828472
+     ]
+    },
+    "plurality_3_small": {
+     "identity": 0.38461538461538464,
+     "perm_mean": 0.45403775682606057,
+     "D_pp": 6.942237221067593,
+     "ci": [
+      -1.7579103586951628,
+      15.191003884160164
+     ]
+    }
+   },
+   "status": "NOT MET (pre-set rule: whole 95% interval within +/-5 pp); direction: share is not smaller under permutation",
+   "caveat": "200 items; imprecise; INCLUDE items only; secondary 3-model plurality D=+6.9pp [-1.8,+15.2]"
   }
  ]
 }
