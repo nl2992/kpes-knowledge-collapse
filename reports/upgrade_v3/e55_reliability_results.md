@@ -22,3 +22,5 @@ By rotation (E55, 95%-style bootstrap quantiles at the 97.5% endpoints): .694, .
 
 ## Limits
 New items but not new templates: the E55 items span 196 of the 198 test templates, and E14 used 190 of them, so the samples are not independent and clusters are shared. Only the three top-k members and BLEnD MCQ with small local models; selection of the ensemble used older calibration; BLEnD contamination unknown; the singleton definition (10/4 of 12) and the screen are design choices fixed beforehand. No generation, API or download was used.
+
+**Addendum 2026-12-15.** The estimate above selects singletons and measures plurality error on the same presentations. The held-out re-analysis (`e62_heldout_reliability.md`) does not establish a majority plurality failure; read this result with that one.

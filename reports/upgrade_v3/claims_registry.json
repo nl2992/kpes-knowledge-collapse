@@ -170,8 +170,19 @@
     "lo": 0.6169554093567251,
     "hi": 0.7625
    },
-   "status": "SUPPORTED (pre-set rule met: n=49>=20, lower bound>.50)",
-   "caveat": "new items but shared templates; three frozen members; BLEnD MCQ; E14-S alone was not supported (.489)"
+   "status": "NOT SUPPORTED on held-out presentations (E62); the same-sample pre-set rule was met but selects and measures on the same data",
+   "caveat": "new items but shared templates; three frozen members; BLEnD MCQ; E14-S alone was not supported (.489); 'value' is the same-sample estimate, kept for the record",
+   "heldout": {
+    "source": "experiments/e62_heldout_reliability.json",
+    "key": "E55_BLEnD.plurality_error",
+    "value": {
+     "est": 0.5548245614035088,
+     "lo": 0.4817906606625788,
+     "hi": 0.6260365843741869,
+     "n_valid": 2000
+    },
+    "selected_member_acc": 0.8366228070175439
+   }
   },
   {
    "id": "C12",
@@ -214,8 +225,19 @@
     "secondary_best_single_acc": 0.654,
     "secondary_unavailable_share_of_errors": 0.512
    },
-   "status": "SUPPORTED (pre-set rule met: >=20 singletons, lower bound > .50)",
-   "caveat": "same three small members and presentation design; screen-passing items only; 57 subject clusters; about half of all plurality errors on this benchmark are unavailability, so the suppression result is about the singleton subset"
+   "status": "NOT SUPPORTED on held-out presentations (E62); the same-sample pre-set rule was met but selects and measures on the same data",
+   "caveat": "same three small members and presentation design; screen-passing items only; 57 subject clusters; about half of all plurality errors on this benchmark are unavailability, so the suppression result is about the singleton subset; 'value' is the same-sample estimate, kept for the record",
+   "heldout": {
+    "source": "experiments/e62_heldout_reliability.json",
+    "key": "E58_MMLU_Redux.plurality_error",
+    "value": {
+     "est": 0.483739837398374,
+     "lo": 0.43436941964285714,
+     "hi": 0.5381964172979797,
+     "n_valid": 2000
+    },
+    "selected_member_acc": 0.8790650406504065
+   }
   },
   {
    "id": "C14",
@@ -243,7 +265,83 @@
     }
    },
    "status": "NOT MET (pre-set rule: whole 95% interval within +/-5 pp); direction: share is not smaller under permutation",
-   "caveat": "200 items; imprecise; INCLUDE items only; secondary 3-model plurality D=+6.9pp [-1.8,+15.2]"
+   "caveat": "200 items; imprecise; INCLUDE items only; secondary 3-model plurality D=+6.9pp [-1.8,+15.2]; do not write that the accounting is not an artefact of option order"
+  },
+  {
+   "id": "C15",
+   "claim": "A member picked as reliable on some presentations stays far more accurate on others, while plurality errs often (majority failure not established)",
+   "source": "experiments/e62_heldout_reliability.json",
+   "key": "*.plurality_error; *.selected_member_acc",
+   "value": {
+    "E55_BLEnD": {
+     "plurality_error": {
+      "est": 0.5548245614035088,
+      "lo": 0.4817906606625788,
+      "hi": 0.6260365843741869,
+      "n_valid": 2000
+     },
+     "selected_member_acc": 0.8366228070175439
+    },
+    "E58_MMLU_Redux": {
+     "plurality_error": {
+      "est": 0.483739837398374,
+      "lo": 0.43436941964285714,
+      "hi": 0.5381964172979797,
+      "n_valid": 2000
+     },
+     "selected_member_acc": 0.8790650406504065
+    },
+    "E14S_natural_crossfit": {
+     "plurality_error": {
+      "est": 0.452970297029703,
+      "lo": 0.37950780972271597,
+      "hi": 0.5217592200981223,
+      "n_valid": 2000
+     },
+     "selected_member_acc": 0.8985148514851485
+    },
+    "E14_frozen_scoring_crossfit": {
+     "plurality_error": {
+      "est": 0.4375,
+      "lo": 0.37735355131877907,
+      "hi": 0.4992857650162338,
+      "n_valid": 2000
+     },
+     "selected_member_acc": 0.8757352941176471
+    }
+   },
+   "status": "DESCRIPTIVE, post hoc",
+   "caveat": "other presentations of the same items; screen definition, not the 10/12 singletons; three small members"
+  },
+  {
+   "id": "C16",
+   "claim": "Which stage loses most (pool absence, selection omission, suppression) depends on pool and k",
+   "source": "experiments/e63_three_way.json",
+   "key": "<bench>.k.8.topk_accuracy.share_of_error",
+   "value": {
+    "helm_mmlu": {
+     "pool_absence": 0.05091137649277185,
+     "selection_omission": 0.31803896920175984,
+     "suppression": 0.6310496543054683
+    },
+    "llmrouterbench": {
+     "pool_absence": 0.30700603516137487,
+     "selection_omission": 0.11125688795591707,
+     "suppression": 0.5817370768827079
+    },
+    "llmrouterbench_flagship": {
+     "pool_absence": 0.5768930523028882,
+     "selection_omission": 0.03239656518345043,
+     "suppression": 0.3907103825136612
+    },
+    "culturalbench": {
+     "pool_absence": 0.1607142857142857,
+     "selection_omission": 0.017857142857142856,
+     "suppression": 0.8214285714285714
+    }
+   },
+   "status": "DESCRIPTIVE accounting on cached selections",
+   "caveat": "pool absence depends on pool size and membership"
   }
  ]
 }
