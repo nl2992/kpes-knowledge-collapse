@@ -241,7 +241,7 @@
   },
   {
    "id": "C14",
-   "claim": "Suppression share does not shrink under all 24 option orderings, but robustness to +/-5 pp is not established (E59)",
+   "claim": "E59 (200 items): suppression share of four-model pool errors is .525 in the original option order and .558 averaged over 24 orderings (D +3.3 pp [-5.0, +11.2]); robustness to +/-5 pp is not established",
    "source": "experiments/e59_analysis.json",
    "key": "suppression_accounting",
    "value": {
@@ -342,6 +342,48 @@
    },
    "status": "DESCRIPTIVE accounting on cached selections",
    "caveat": "pool absence depends on pool size and membership"
+  },
+  {
+   "id": "C17",
+   "claim": "E61 (400 new items): suppression share of four-model pool errors is .549 in the original option order and .538 averaged over 24 orderings (D -1.1 pp [-6.4, +4.5]); robustness to +/-5 pp is not established",
+   "source": "experiments/e61_analysis.json",
+   "key": "suppression_accounting",
+   "value": {
+    "pool_logprob_sum_4models": {
+     "identity_share": 0.5485436893203883,
+     "perm_mean_share": 0.5378145623934566,
+     "perm_min_share": 0.48756218905472637,
+     "perm_max_share": 0.5829383886255924,
+     "D_pp": -1.0729126926931731,
+     "D_ci95_pp": [
+      -6.446832520081693,
+      4.463909162328546
+     ],
+     "identity_unavailable_n": 93,
+     "identity_suppressed_n": 113,
+     "perm_mean_unavailable_n": 95.75,
+     "perm_mean_suppressed_n": 111.375,
+     "robust_within_5pp": false
+    },
+    "plurality_3_small": {
+     "identity_share": 0.44549763033175355,
+     "perm_mean_share": 0.42166531846987415,
+     "perm_min_share": 0.35944700460829493,
+     "perm_max_share": 0.49122807017543857,
+     "D_pp": -2.3832311861879396,
+     "D_ci95_pp": [
+      -7.827927785121799,
+      3.0027984035735704
+     ],
+     "identity_unavailable_n": 117,
+     "identity_suppressed_n": 94,
+     "perm_mean_unavailable_n": 126.25,
+     "perm_mean_suppressed_n": 92.04166666666667,
+     "robust_within_5pp": false
+    }
+   },
+   "status": "NOT MET (pre-set rule: whole 95% interval within +/-5 pp); direction: point estimate slightly smaller under permutation (opposite sign to E59)",
+   "caveat": "400 new items, 170 clusters; INCLUDE items only; secondary 3-model plurality D=-2.4pp [-7.8,+3.0]; do not pool with E59; do not write that the accounting is robust to option order"
   }
  ]
 }

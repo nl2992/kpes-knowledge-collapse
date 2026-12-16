@@ -135,7 +135,7 @@ ax.text(6.1, 9.9, "suppressed", ha="center", va="top", fontsize=6.8, fontweight=
 
 # ======================= (b) error split =======================
 ax.text(33.2, H - 0.1, "b", fontsize=12, fontweight="bold", va="top")
-pill(35.5, 30.6, 27.0, 2.5, "Every ensemble error is one of two kinds.", "#E3EDF8", BLUE, fs=6.8)
+pill(35.5, 30.6, 27.0, 2.5, "Unavailable = absent from the pool, or not selected.", "#E3EDF8", BLUE, fs=6.8)
 shares = [100 * load(f"e08_summary{s}.json")["table"]["8"]["topk_accuracy"]["plurality"]["dec_suppression_share_of_error"]
           for s, _ in POOLS]
 bx, bw, by0, bh = 34.4, 28.0, 25.6, 3.2

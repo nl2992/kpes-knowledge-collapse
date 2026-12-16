@@ -1,0 +1,96 @@
+{
+ "n_items": 400,
+ "n_clusters": 170,
+ "items_sha256_note": "see e59_score.log",
+ "suppression_accounting": {
+  "pool_logprob_sum_4models": {
+   "identity_share": 0.5485436893203883,
+   "perm_mean_share": 0.5378145623934566,
+   "perm_min_share": 0.48756218905472637,
+   "perm_max_share": 0.5829383886255924,
+   "D_pp": -1.0729126926931731,
+   "D_ci95_pp": [
+    -6.446832520081693,
+    4.463909162328546
+   ],
+   "identity_unavailable_n": 93,
+   "identity_suppressed_n": 113,
+   "perm_mean_unavailable_n": 95.75,
+   "perm_mean_suppressed_n": 111.375,
+   "robust_within_5pp": false
+  },
+  "plurality_3_small": {
+   "identity_share": 0.44549763033175355,
+   "perm_mean_share": 0.42166531846987415,
+   "perm_min_share": 0.35944700460829493,
+   "perm_max_share": 0.49122807017543857,
+   "D_pp": -2.3832311861879396,
+   "D_ci95_pp": [
+    -7.827927785121799,
+    3.0027984035735704
+   ],
+   "identity_unavailable_n": 117,
+   "identity_suppressed_n": 94,
+   "perm_mean_unavailable_n": 126.25,
+   "perm_mean_suppressed_n": 92.04166666666667,
+   "robust_within_5pp": false
+  }
+ },
+ "per_model_accuracy": {
+  "Qwen2.5-3B-Instruct": {
+   "identity": 0.4775,
+   "perm_mean": 0.45458333333333334,
+   "perm_min": 0.4225,
+   "perm_max": 0.495,
+   "perm_averaged_member": 0.4975
+  },
+  "Phi-4-mini-instruct": {
+   "identity": 0.4025,
+   "perm_mean": 0.3935416666666667,
+   "perm_min": 0.345,
+   "perm_max": 0.435,
+   "perm_averaged_member": 0.455
+  },
+  "SmolLM3-3B": {
+   "identity": 0.4,
+   "perm_mean": 0.38395833333333335,
+   "perm_min": 0.355,
+   "perm_max": 0.4125,
+   "perm_averaged_member": 0.425
+  },
+  "Llama-3.1-8B-Instruct-bnb-4bit": {
+   "identity": 0.4375,
+   "perm_mean": 0.4595833333333333,
+   "perm_min": 0.42,
+   "perm_max": 0.4825,
+   "perm_averaged_member": 0.475
+  }
+ },
+ "displayed_letter_share_A_to_D": {
+  "Qwen2.5-3B-Instruct": [
+   0.189,
+   0.2836,
+   0.2683,
+   0.2591
+  ],
+  "Phi-4-mini-instruct": [
+   0.2097,
+   0.4588,
+   0.2177,
+   0.1139
+  ],
+  "SmolLM3-3B": [
+   0.2568,
+   0.183,
+   0.3024,
+   0.2578
+  ],
+  "Llama-3.1-8B-Instruct-bnb-4bit": [
+   0.1978,
+   0.2816,
+   0.3095,
+   0.2111
+  ]
+ },
+ "new_passes": 36800
+}

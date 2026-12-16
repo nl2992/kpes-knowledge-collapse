@@ -1,3 +1,29 @@
+# Current review (2026-12-16) - internal, same agent that did the work; not external validation
+
+Manuscript: "Present but Not Aggregated" (restructured; on local branch submission-2026-12). 19 pages, Discussion starts p.8, builds cleanly from a fresh copy. Everything below this section is history and describes older manuscripts.
+
+## What the paper now supports
+- A three-way account of plurality error (pool absence, selection omission, suppression) on four pools, all k, with intervals. Which term is largest depends on pool and k.
+- Coverage selection raises MMLU worst-subject oracle coverage (9.2-17.4 points, greedy coverage, k>=3) and lowers voted accuracy. It does not replicate on LLMRouterBench or CulturalBench.
+- On top-k LRB ensembles, the best aggregators recover 38% (small) / 36% (flagship) of suppressed answers gross; net suppression reduction is at most 12% / 23%.
+- A cascade beats its own anchor on two unseen sets; not two stronger anchors.
+
+## Weaknesses a reviewer can press
+1. No positive method. The one frozen retention method failed its held-out test.
+2. The "reliable member is outvoted" result does not survive held-out measurement (no lower bound above .50).
+3. Net recovery by aggregation is small once destroyed correct answers are counted.
+4. Up to about half of small-pool code suppression could be exact-string voting (bound only; no execution).
+5. Baselines are adaptations: DFPE's weighting step only; MI and plurality-greedy selectors are not reproductions.
+6. Cascade: the gate is not shown to matter; prior art covers the mechanism.
+7. Multiple choice carries most cultural and multilingual evidence; no human annotation.
+8. Option-order sensitivity is open: neither E59 nor E61 met the pre-set +/-5 pp bound (D +3.3 and -1.1, opposite signs).
+9. Numbers in the appendix tables are script-generated and were not re-derived in this pass.
+
+## Verdict (internal)
+A diagnosis paper with honest negative results. The restructure and corrections make its claims match its files better; they add no new evidence for acceptance. Not re-scored: a self-assigned score would not be informative.
+
+---
+
 # Adversarial review of the current state — INTERIM (internal, written by the same agent that ran the work; not external validation; no score inflation)
 
 Evidence base as of 2026-12-09: manuscript at b2478b5 (diagnosis-led); upgrade-v3 development results E38-E44.

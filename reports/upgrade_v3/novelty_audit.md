@@ -45,3 +45,23 @@ Downloaded `arxiv.org/pdf/{2407.02348, 2602.22090, 2402.15991}` (3.2 MB total, l
 - Terms `outvot`, `suppress`, `minority`, `present but`, `oracle`: 0 hits in all three. No availability-vs-suppression decomposition, no recovery/destruction accounting, no oracle-gate analysis.
 - "random" appears only as randomness of sampling or dataset selection (2407.02348, 2402.15991), not as a random-gating baseline.
 Conclusion: the anchor-first order, the random-gating and oracle-gate controls, and the suppression/unavailability accounting are not present in these three papers (reading is by keyword search of the whole text, then my reading of the hits; not a close line-by-line read). Still not a systematic review: other papers (e.g. verification, self-consistency, mixture-of-agents, router work) may cover strong-first designs, so "first" claims remain unsupported; the paper makes none.
+
+## ARBITER full-text comparison (2026-12-16; supersedes "abstract only" above)
+
+arXiv:2605.26172 v1 (25 May 2026), Cai, Kulik, Choudhury. Read: HTML v1 main text and appendices A-D (by a fetch agent); later appendices only as summaries; PDF not read.
+
+| | ARBITER | KPES |
+|---|---|---|
+| Unit | samples from one frozen model (K=24) | different models |
+| "Right answer present, majority wrong" | defined (Oracle@k, wrong-majority indicator) | suppression |
+| No member right / pool vs selection | not analysed in the parts read | pool absence, selection omission |
+| Method | re-arbitration with framed and guided re-solves; optional hidden-state residual | accounting; competence-aware aggregation |
+| Scope | 3 models separately; GSM8K, MMLU-HS-Math, MATH-500 | HELM MMLU, LRB, CulturalBench, BLEnD |
+| Result | +0.23 to +1.77 points mean gain per model over consensus | see paper |
+
+Consequences: do not claim that a correct answer being outvoted is new, or that verifier-style override of plurality is open. ARBITER does answer the earlier question in this audit: it overrides plurality using extra same-model evidence. What remains ours is the model-level accounting across heterogeneous pools and its interaction with member selection.
+
+## Status (2026-12-16)
+- The paper claims neither the oracle-recoverable-but-outvoted event (ARBITER) nor selection for complementarity as new. What it claims: measuring pool absence, selection omission and suppression together across different models on the same questions, with selection and aggregator effects.
+- Full text read: ARBITER (HTML main text and appendices; the PDF was not read). The DFPE comparison was checked against the published version.
+- Not reproduced: DFPE (only its weighting step is used), ARBITER, the Consensus Trap method. Claims about their performance are not made.
