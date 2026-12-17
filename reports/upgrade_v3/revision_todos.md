@@ -16,7 +16,9 @@ Done before the loop: WP1 held-out reliability (E62), WP2 three-way split (E63),
 - [x] T9 Clean rebuild from a fresh copy of paper/: latexmk exit 0, no errors, undefined references or BibTeX warnings, 19 pages, Discussion starts p.8. Anonymity: author line anonymous, PDF author/title metadata empty, no name, e-mail or local path found in sources, figures or PDF. (2026-12-16)
 - [x] T10 Review docs refreshed with dated status sections (final_review.md, current_state_audit.md, novelty_audit.md); final_claims_register.md C3 corrected. Older text kept as history. (2026-12-16)
 
+- [x] T11 Appendix tables re-derived from the tracked summaries: make_paper_tables.py and the fig7 table script (run on a scratch copy) reproduce tables_appendix.tex and tables_threeway.tex exactly, ignoring line endings. This checks table against summary file, not the summaries against raw outputs. (2026-12-16)
+- [x] T12 Annotation packet ready: experiments/e65_annotation.py (build and score), reports/upgrade_v3/annotation_guidelines.md, 863 blind rows in 16 country sheets under data/raw/blend/e54_annotation/ (git-ignored). Self-check: applying the E54 strict rule as fake annotators reproduces E54's wrong/suppressed/unavailable counts; the disagreement path stops for adjudication. No annotation done, nothing sent. (2026-12-16)
 ## Blocked on the user
 - [x] B1 Committed on local branch submission-2026-12 from HEAD 2b1f0af, not pushed (user approved, 2026-12-16). Still open: how it relates to the diverged origin/main before any push.
 - [ ] B2 Human annotation for the free-form study (needs annotators).
-- [ ] B3 DFPE reproduction on the LLMRouterBench pools (raw outputs are cached): needs approval to download sentence-transformers/all-MiniLM-L6-v2 (about 90 MB, Hugging Face).
+- [x] B3 DFPE reimplemented on the LRB pools (E66; download approved 2026-12-16). Clustering merged nothing at the paper's thresholds; results in e66_results.md and paper App. A DFPE reimplementation.

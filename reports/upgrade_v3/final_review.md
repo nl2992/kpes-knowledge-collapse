@@ -13,7 +13,7 @@ Manuscript: "Present but Not Aggregated" (restructured; on local branch submissi
 2. The "reliable member is outvoted" result does not survive held-out measurement (no lower bound above .50).
 3. Net recovery by aggregation is small once destroyed correct answers are counted.
 4. Up to about half of small-pool code suppression could be exact-string voting (bound only; no execution).
-5. Baselines are adaptations: DFPE's weighting step only; MI and plurality-greedy selectors are not reproductions.
+5. Baselines are adaptations: DFPE is reimplemented only on the LRB pools (E66, post hoc; clustering merged nothing) and elsewhere only its weighting step is used; MI and plurality-greedy selectors are not reproductions.
 6. Cascade: the gate is not shown to matter; prior art covers the mechanism.
 7. Multiple choice carries most cultural and multilingual evidence; no human annotation.
 8. Option-order sensitivity is open: neither E59 nor E61 met the pre-set +/-5 pp bound (D +3.3 and -1.1, opposite signs).

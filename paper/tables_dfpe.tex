@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+method & small & frontier \\
+\midrule
+best single model & 71.4 & 66.5 \\
+plurality, whole pool & 71.3 & 62.0 \\
+plurality, top 8 & 72.8 & 63.4 \\
+subject-exp, top 8 & 73.6 & 64.7 \\
+subject-exp, whole pool & 74.1 & 63.9 \\
+DFPE, main setting & 74.2 & 64.0 \\
+DFPE, balanced setting & 75.8 & 65.7 \\
+\bottomrule
+\end{tabular}
+\caption{DFPE reimplementation on the two LRB pools: test accuracy (\%), mean over 5 splits. Subject-exp weights each model by $e^{5\,\mathrm{acc}}$ for its dataset accuracy; in the top-8 row that accuracy is shrunk toward overall accuracy ($\\tau{=}20$).}
+\label{tab:dfpe}
+\end{table}

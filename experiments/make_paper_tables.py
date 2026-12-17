@@ -1,5 +1,5 @@
 """Generate appendix LaTeX tables for paper/ from tracked summary JSONs (no hand-typed numbers).
-Writes paper/tables_appendix.tex."""
+Writes paper/tables_appendix.tex and paper/tables_dfpe.tex (from e66_dfpe.json)."""
 from __future__ import annotations
 
 import json
@@ -59,3 +59,23 @@ lines += [r"\end{tabular}}",
           r"\label{tab:named}", r"\end{table*}"]
 OUT.write_text("\n".join(lines), encoding="utf-8")
 print("wrote", OUT)
+
+# DFPE reimplementation (E66) -> tables_dfpe.tex
+e66 = json.load(open(HERE / "e66_dfpe.json"))
+POOLS = ("llmrouterbench", "llmrouterbench_flagship")
+
+
+def cell(pool, key):
+    a = 100 * e66[pool]["accuracy"][key]["est"]
+    return f"{a:.1f}"
+
+
+rows = [r"\begin{table}[t]", r"\centering\small", r"\begin{tabular}{lrr}", r"\toprule", r"method & small & frontier \\", r"\midrule"]
+for label, key in (("best single model", "best_single"), ("plurality, whole pool", "all_plurality"), ("plurality, top 8", "top8_plurality"),
+                   ("subject-exp, top 8", "top8_subject_exp"), ("subject-exp, whole pool", "all_subject_exp"),
+                   ("DFPE, main setting", "dfpe_main"), ("DFPE, balanced setting", "dfpe_balanced")):
+    rows.append(f"{label} & {cell(POOLS[0], key)} & {cell(POOLS[1], key)} \\\\")
+rows += [r"\bottomrule", r"\end{tabular}",
+         r"\caption{DFPE reimplementation on the two LRB pools: test accuracy (\%), mean over 5 splits. Subject-exp weights each model by $e^{5\,\mathrm{acc}}$ for its dataset accuracy; in the top-8 row that accuracy is shrunk toward overall accuracy ($\\tau{=}20$).}",
+         r"\label{tab:dfpe}", r"\end{table}", ""]
+(HERE.parent / "paper" / "tables_dfpe.tex").write_text("\n".join(rows), encoding="utf-8")

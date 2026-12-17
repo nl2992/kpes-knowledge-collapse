@@ -1,0 +1,10 @@
+{
+ "llmrouterbench": {
+  "smallest_pair_distance": 0.001212759532802088,
+  "median_pair_distance": 0.08173704864762255
+ },
+ "llmrouterbench_flagship": {
+  "smallest_pair_distance": 0.001381287556214028,
+  "median_pair_distance": 0.10978684257409876
+ }
+}

@@ -384,6 +384,32 @@
    },
    "status": "NOT MET (pre-set rule: whole 95% interval within +/-5 pp); direction: point estimate slightly smaller under permutation (opposite sign to E59)",
    "caveat": "400 new items, 170 clusters; INCLUDE items only; secondary 3-model plurality D=-2.4pp [-7.8,+3.0]; do not pool with E59; do not write that the accounting is robust to option order"
+  },
+  {
+   "id": "C18",
+   "claim": "In a DFPE reimplementation on the LRB pools the clustering step merges no models at the reported thresholds; DFPE stays below the best single model on the frontier pool",
+   "source": "experiments/e66_dfpe.json",
+   "key": "*.main.minus.best_single | *.main.clusters_per_dataset",
+   "value": {
+    "llmrouterbench": {
+     "clusters_per_dataset": 20.0,
+     "dfpe_main_minus_best_single": {
+      "est": 0.02785892411827562,
+      "lo": 0.020036789761040542,
+      "hi": 0.035299013188023295
+     }
+    },
+    "llmrouterbench_flagship": {
+     "clusters_per_dataset": 12.0,
+     "dfpe_main_minus_best_single": {
+      "est": -0.024874910650464654,
+      "lo": -0.032740345315078606,
+      "hi": -0.016329752079469365
+     }
+    }
+   },
+   "status": "post hoc; protocol frozen before embedding",
+   "caveat": "not the authors' code, benchmark or pool; epsilon not retuned; balanced setting beats best single on the small pool"
   }
  ]
 }

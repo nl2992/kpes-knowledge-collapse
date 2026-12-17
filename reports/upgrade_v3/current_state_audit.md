@@ -3,7 +3,7 @@
 - HEAD 2b1f0af (E62/E63 and paper update), not pushed. The restructure, number corrections, E64 bound, E61 analysis and report refreshes are committed on local branch submission-2026-12, not pushed. main has diverged from origin/main; how that branch reaches the remote is undecided.
 - Manuscript: restructured and retitled; main text and appendix numbers checked against result files (generated tables excepted); several errors fixed (see revision_todos T8).
 - E61 permutation extension: finished and analysed once; robustness bound not met (e61_results.md).
-- Open and blocked on the user: pushing the branch, B2 human annotation, B3 DFPE reproduction (needs a model download).
+- Open and blocked on the user: pushing the branch, B2 human annotation. (B3 DFPE reimplementation done 2026-12-16, see e66_results.md.)
 
 ---
 

@@ -64,4 +64,4 @@ Consequences: do not claim that a correct answer being outvoted is new, or that 
 ## Status (2026-12-16)
 - The paper claims neither the oracle-recoverable-but-outvoted event (ARBITER) nor selection for complementarity as new. What it claims: measuring pool absence, selection omission and suppression together across different models on the same questions, with selection and aggregator effects.
 - Full text read: ARBITER (HTML main text and appendices; the PDF was not read). The DFPE comparison was checked against the published version.
-- Not reproduced: DFPE (only its weighting step is used), ARBITER, the Consensus Trap method. Claims about their performance are not made.
+- DFPE: reimplemented from its description on the LRB pools (E66, post hoc); its clustering step merged nothing there, so its diversity step is untested. Not reproduced: ARBITER, the Consensus Trap method. Claims about their performance are not made.

@@ -31,7 +31,7 @@ Ensemble accuracy cannot say whether a wrong answer reflects knowledge the model
 We split every ensemble error into three terms: \emph{pool absence} (no model in the candidate pool is right), \emph{selection omission} (some pool model is right, but no selected one) and \emph{aggregation suppression} (a selected model is right, but the aggregate is wrong), and measure them on HELM MMLU (79 models), two LLMRouterBench pools and CulturalBench.
 For top-8 plurality, suppression is 63\%, 58\% and 82\% of error on HELM, the small LRB pool and CulturalBench; on the frontier pool, pool absence dominates (58\%, suppression 39\%).
 The terms trade off: on MMLU at $k{=}8$, moving from the most accurate to coverage-selected members removes 2.0 points of omission and adds 5.4 of suppression. At $k\ge3$, coverage selection raises worst-subject oracle coverage by 9.2--17.4 points but lowers voted accuracy.
-On LLMRouterBench, the best non-plurality aggregators recover up to 36--38\% of the answers plurality suppresses on top-$k$ ensembles but also overturn correct ones. With coverage selection they beat the best single model by up to 4.0 points in the small pool; in the frontier pool they show no detectable gain over it.
+On LLMRouterBench, the best non-plurality aggregators recover up to 36--38\% of the answers plurality suppresses on top-$k$ ensembles but also overturn correct ones. With coverage selection they beat the best single model by up to 4.0 points in the small pool among our pre-named contrasts; in the frontier pool they show no detectable gain over it.
 Two cautions apply: exact-string voting may account for up to half of the suppression on code in the small pool; and on BLEnD and MMLU-Redux, when a reliable member is identified on some presentations of an item and plurality is scored on others, a majority plurality failure is not established.
 A selective cascade beats its anchor on two confirmation sets ($+$1.39 and $+$1.95 points), but it did not beat two stronger anchors, and we cannot attribute the gain to its gate.
 \end{abstract}
@@ -75,7 +75,7 @@ LLMRouterBench \citep{li2026llmrouterbench} studies routing, oracle gaps and mis
 
 \paragraph{Aggregation and minority answers.}
 Plurality voting and self-consistency \citep{wang2023selfconsistency} are standard. Consistency-based ensembles \citep{zeng2026core}, defences against a corrupted majority \citep{liu2026consensustrap} and analyses of diversity collapse in multi-agent systems \citep{chen2026diversitycollapse} study when a majority overrides correct minorities. \citet{cai2026arbiter} define this event for repeated samples from one model (a correct answer is among the sampled answers but the largest answer group is wrong), count the accuracy an oracle could recover from it, and recover part of it by re-arbitrating with further evidence from the same model. The event itself is therefore not new here. We measure it across different models, where member selection is a second source of loss: a correct answer can be missing from the pool, left out by selection, or dropped by the aggregator.
-Our competence-weighted and confusion-based aggregators follow \citet{dawid1979maximum}; one also borrows the exponential subject weighting of DFPE \citep{cohen2026dfpe}. We do not reproduce DFPE's response fingerprints, clustering or competence filter, so our results do not measure how DFPE performs.
+Our competence-weighted and confusion-based aggregators follow \citet{dawid1979maximum}; one also borrows the exponential subject weighting of DFPE \citep{cohen2026dfpe}. We also reimplement DFPE from its description on the two LRB pools (post hoc; App.~\ref{sec:dfpe}); at the clustering thresholds that paper reports, no two models merge, so this does not test its diversity step.
 
 \section{Accounting for ensemble errors}
 \label{sec:framework}
@@ -364,6 +364,16 @@ Figure~\ref{fig:threeway} and Table~\ref{tab:threeway} split plurality error on 
 
 \input{tables_threeway}
 
+
+\section{A DFPE reimplementation (post hoc)}
+\label{sec:dfpe}
+We reimplemented DFPE \citep{cohen2026dfpe} from its description on the two LRB pools after the other results were known, with our 80/20 splits (so DFPE receives far more calibration data than a small validation set) and with datasets as subjects (protocol \texttt{e66}, frozen before any embedding or outcome). The calibration part of each split gives the fingerprints (the mean all-MiniLM-L6-v2 embedding of a model's responses, each truncated at 256 word pieces), the accuracies, the quantile filter and the weights. The main setting is the optimum that paper reports ($q{=}0.05$, $\beta{=}5$, DBSCAN $\epsilon{=}10^{-4}$) and the sensitivity setting its ``balanced'' one ($q{=}0.5$, $\beta{=}7$, $\epsilon{=}10^{-3}$). The paper gives no minimum cluster size for DBSCAN; we use 1. This is not the authors' code, benchmark or model pool, so it does not test their reported results.
+
+\textbf{The clustering step had no effect here.} In both settings every model formed its own cluster on every split and dataset. The two closest fingerprints were $1.2\times10^{-3}$ apart in cosine distance, above both thresholds, and the median pairwise distance was 0.08 (small pool) and 0.11 (frontier). DFPE therefore reduced to its quantile filter and exponential weighting. We did not retune $\epsilon$; a tuned threshold could behave differently.
+
+\input{tables_dfpe}
+
+Table~\ref{tab:dfpe} gives the accuracies. In the main setting DFPE gains 1.3 {\scriptsize[+0.8, +1.9]} points (small) and 0.7 {\scriptsize[+0.2, +1.1]} (frontier) over top-8 plurality, and is within 0.2 points of the same weighting over the whole pool. The balanced setting keeps about half the pool (10.1 of 20 and 6.1 of 12 models per dataset) and gains 1.7 and 1.8 points over that weighting. Suppression stays large: 17.3 of 25.8 points of error (small) and 14.5 of 36.0 (frontier) in the main setting, 14.1 of 24.2 and 11.0 of 34.3 in the balanced one. On the frontier pool both settings remain below the best single model ($-$2.5 {\scriptsize[$-$3.3, $-$1.6]} and $-$0.9 {\scriptsize[$-$1.4, $-$0.2]}). On the small pool the balanced setting beats it by 4.4 {\scriptsize[+3.6, +5.1]}, more than the 4.0-point gain in \S\ref{sec:agg}; because it is a sensitivity setting, we do not build a claim on it.
 
 \section{Anchor cascade: protocol and exploratory controls}
 \label{sec:anchorapp}
