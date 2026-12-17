@@ -22,3 +22,14 @@ Done before the loop: WP1 held-out reliability (E62), WP2 three-way split (E63),
 - [x] B1 Committed on local branch submission-2026-12 from HEAD 2b1f0af, not pushed (user approved, 2026-12-16). Still open: how it relates to the diverged origin/main before any push.
 - [x] B2 Human annotation for the free-form study. Done 2026-12-16: two annotators (kappa 0.48, 67.6% raw agreement), 280 disagreements adjudicated by annotator 1; results in experiments/e65_results.json. Added to paper appendix (free-form check paragraph) and ethics statement, polished and reviewed 2026-12-17; annotators did not group answers, so no votes merged.
 - [x] B3 DFPE reimplemented on the LRB pools (E66; download approved 2026-12-16). Clustering merged nothing at the paper's thresholds; results in e66_results.md and paper App. A DFPE reimplementation.
+
+## Roadmap 7.5 to 8 (2026-12-17)
+- [x] BLEnD corrected-scoring table (E67), top-k = greedy disclosure, README and deviations log updated; paper Appendix E and section 9.
+- [x] E31 identification section (section 8) and Figure 9, E37 reported as the failed prospective confirmation; abstract, introduction (three RQs, three contributions) and Discussion rewritten. Scarce-calibration text and Figure 4 moved to appendices to keep the body at 8 pages.
+- [x] INCLUDE citation added (entry written from memory; check authors and venue), Limitations cached-output sentence corrected, `\ref{sec:kpesr}` was already fine.
+- [x] `pytest`: 44 passed.
+- [ ] Related-work comparison against full texts (Kim 2026a/b, LLMRouterBench, Cai et al.).
+- [ ] Full statistical audit of every abstract number against tracked JSON; regenerate all tables and figures from tracked summaries.
+- [ ] Anonymous supplementary code, responsible-NLP checklist, README agreement check.
+- [ ] Fresh independent review (not done: only the in-session paper-polish and pre-submission-reviewer passes ran).
+

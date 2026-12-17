@@ -1,0 +1,158 @@
+{
+ "original": {
+  "best_single": {
+   "model": "SmolLM3-3B",
+   "acc_micro": 0.5993121238177128
+  },
+  "topk_k3": {
+   "acc_micro": 0.6274004012611063,
+   "acc_macro": 0.6260462393971875,
+   "pool_absence": 0.1355689309257667,
+   "selection_omission": 0.07795930065921468,
+   "suppression": 0.1590713671539123,
+   "error": 0.3725995987388937,
+   "suppressed_share_of_error": 0.4269230769230769,
+   "conditional_suppression": 0.2022594752186589,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  },
+  "greedy_k3": {
+   "acc_micro": 0.6282602464889653,
+   "acc_macro": 0.626377491814758,
+   "pool_absence": 0.1355689309257667,
+   "selection_omission": 0.061622241329893954,
+   "suppression": 0.17454858125537404,
+   "error": 0.3717397535110347,
+   "suppressed_share_of_error": 0.46954510408635314,
+   "conditional_suppression": 0.2174223491610139,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": false
+  },
+  "topk_k5": {
+   "acc_micro": 0.6245342505015764,
+   "acc_macro": 0.6226796039551532,
+   "pool_absence": 0.1355689309257667,
+   "selection_omission": 0.0,
+   "suppression": 0.23989681857265693,
+   "error": 0.3754657494984236,
+   "suppressed_share_of_error": 0.6389312977099236,
+   "conditional_suppression": 0.27751989389920423,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  },
+  "greedy_k5": {
+   "acc_micro": 0.6245342505015764,
+   "acc_macro": 0.6226796039551532,
+   "pool_absence": 0.1355689309257667,
+   "selection_omission": 0.0,
+   "suppression": 0.23989681857265693,
+   "error": 0.3754657494984236,
+   "suppressed_share_of_error": 0.6389312977099236,
+   "conditional_suppression": 0.27751989389920423,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  }
+ },
+ "corrected": {
+  "best_single": {
+   "model": "SmolLM3-3B",
+   "acc_micro": 0.6176554886787045
+  },
+  "topk_k3": {
+   "acc_micro": 0.6417311550587561,
+   "acc_macro": 0.6402265465563515,
+   "pool_absence": 0.15047291487532244,
+   "selection_omission": 0.052163943823445115,
+   "suppression": 0.15563198624247634,
+   "error": 0.3582688449412439,
+   "suppressed_share_of_error": 0.4344,
+   "conditional_suppression": 0.19518332135154565,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  },
+  "greedy_k3": {
+   "acc_micro": 0.6417311550587561,
+   "acc_macro": 0.6402265465563515,
+   "pool_absence": 0.15047291487532244,
+   "selection_omission": 0.052163943823445115,
+   "suppression": 0.15563198624247634,
+   "error": 0.3582688449412439,
+   "suppressed_share_of_error": 0.4344,
+   "conditional_suppression": 0.19518332135154565,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-3B-Instruct",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  },
+  "topk_k5": {
+   "acc_micro": 0.6342791630839782,
+   "acc_macro": 0.6325991102430701,
+   "pool_absence": 0.15047291487532244,
+   "selection_omission": 0.0,
+   "suppression": 0.21524792204069934,
+   "error": 0.36572083691602175,
+   "suppressed_share_of_error": 0.5885579937304075,
+   "conditional_suppression": 0.2533738191632928,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  },
+  "greedy_k5": {
+   "acc_micro": 0.6342791630839782,
+   "acc_macro": 0.6325991102430701,
+   "pool_absence": 0.15047291487532244,
+   "selection_omission": 0.0,
+   "suppression": 0.21524792204069934,
+   "error": 0.36572083691602175,
+   "suppressed_share_of_error": 0.5885579937304075,
+   "conditional_suppression": 0.2533738191632928,
+   "n_test": 3489,
+   "S": [
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen2.5-3B-Instruct",
+    "Qwen3-1.7B",
+    "Phi-4-mini-instruct",
+    "SmolLM3-3B"
+   ],
+   "identical_to_topk": true
+  }
+ }
+}
