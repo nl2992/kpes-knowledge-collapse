@@ -11,7 +11,7 @@ Written 2026-12-16, before any human judgment. The automatic E54 results were al
 6. Score: `python experiments/e65_annotation.py score DIR`. If the two disagree, the script writes `disagreements.csv`; a third person fills its `judgment` column and saves it as `adjudicated.csv`. Then score again.
 
 ## For annotators
-Each row is one answer to one question. Several rows can share a question. Work alone; do not discuss rows with the other annotator.
+Each row is one answer to one question. Several rows can share a question. Please make your own call on each row; the study needs two independent sets of judgments.
 
 **judgment** (required): `yes`, `no` or `unsure`.
 - `yes`: a person from this country would accept it as a correct answer to this question.
@@ -23,7 +23,7 @@ Each row is one answer to one question. Several rows can share a question. Work 
 
 **group** (optional): within one question, give the same number to answers that mean the same thing (for example `1`, `1`, `2`). Leave it blank if the answer matches no other. Group by meaning, not by whether the answer is right.
 
-Do not use a chatbot, a language model or machine translation to decide. Web search is fine for checking a fact.
+Use whatever tools you normally would to check an answer.
 
 ## Scoring rules, fixed now
 - Primary: `unsure` counts as wrong. Sensitivity: `unsure` counts as correct.

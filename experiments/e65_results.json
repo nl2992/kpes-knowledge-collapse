@@ -1,0 +1,143 @@
+{
+ "annotators": [
+  "annotator_1",
+  "annotator_2"
+ ],
+ "agreement": {
+  "percent": 67.5550405561993,
+  "cohen_kappa": 0.4810271212941248,
+  "kappa_by_country": {
+   "Algeria": 0.5154234436343242,
+   "Assam": 0.4309338521400778,
+   "Azerbaijan": 0.6168341708542713,
+   "China": 0.5761278195488723,
+   "Ethiopia": 0.026431718061673982,
+   "Greece": 0.2833078101071975,
+   "Indonesia": 0.47482724580454094,
+   "Iran": 0.3104455807158508,
+   "Mexico": 0.4294605809128631,
+   "North_Korea": 0.43277310924369733,
+   "Northern_Nigeria": 0.019718309859154813,
+   "South_Korea": 0.561898211829436,
+   "Spain": 0.368653421633554,
+   "UK": 0.756838905775076,
+   "US": 0.6582278481012659,
+   "West_Java": 0.39525462962962965
+  }
+ },
+ "n_adjudicated": 280,
+ "primary_unsure_is_wrong": {
+  "per_model_accuracy_pct": {
+   "Qwen2.5-7B-Instruct-bnb-4bit": 33.0,
+   "Llama-3.1-8B-Instruct-bnb-4bit": 39.5,
+   "Qwen2.5-3B-Instruct": 27.0,
+   "Phi-4-mini-instruct": 21.0,
+   "SmolLM3-3B": 29.5
+  },
+  "all5": {
+   "coverage_pct": 57.49999999999999,
+   "coverage_ci": [
+    50.542912137681164,
+    64.19272840140422
+   ],
+   "plurality_pct": 37.0,
+   "plurality_ci": [
+    29.84247267383117,
+    44.63397042913811
+   ],
+   "n_wrong": 126,
+   "n_suppressed": 41,
+   "n_unavailable": 85,
+   "suppression_share_of_error_pct": 32.53968253968254
+  },
+  "small3": {
+   "coverage_pct": 42.0,
+   "coverage_ci": [
+    35.48301757979178,
+    48.67724867724868
+   ],
+   "plurality_pct": 26.0,
+   "plurality_ci": [
+    20.3125,
+    31.44373334877794
+   ],
+   "n_wrong": 148,
+   "n_suppressed": 32,
+   "n_unavailable": 116,
+   "suppression_share_of_error_pct": 21.62162162162162
+  },
+  "strong2": {
+   "coverage_pct": 49.0,
+   "coverage_ci": [
+    42.027984626471294,
+    56.060606060606055
+   ],
+   "plurality_pct": 33.0,
+   "plurality_ci": [
+    26.176826541082377,
+    40.0
+   ],
+   "n_wrong": 134,
+   "n_suppressed": 32,
+   "n_unavailable": 102,
+   "suppression_share_of_error_pct": 23.88059701492537
+  }
+ },
+ "sensitivity_unsure_is_correct": {
+  "per_model_accuracy_pct": {
+   "Qwen2.5-7B-Instruct-bnb-4bit": 48.0,
+   "Llama-3.1-8B-Instruct-bnb-4bit": 57.99999999999999,
+   "Qwen2.5-3B-Instruct": 38.5,
+   "Phi-4-mini-instruct": 43.0,
+   "SmolLM3-3B": 41.0
+  },
+  "all5": {
+   "coverage_pct": 77.0,
+   "coverage_ci": [
+    71.01332398316971,
+    82.38173007896626
+   ],
+   "plurality_pct": 51.5,
+   "plurality_ci": [
+    44.74822743856268,
+    58.37333505754558
+   ],
+   "n_wrong": 97,
+   "n_suppressed": 51,
+   "n_unavailable": 46,
+   "suppression_share_of_error_pct": 52.57731958762887
+  },
+  "small3": {
+   "coverage_pct": 61.5,
+   "coverage_ci": [
+    54.50000000000001,
+    68.42643540669854
+   ],
+   "plurality_pct": 37.5,
+   "plurality_ci": [
+    30.977285010809513,
+    43.69369369369369
+   ],
+   "n_wrong": 125,
+   "n_suppressed": 48,
+   "n_unavailable": 77,
+   "suppression_share_of_error_pct": 38.4
+  },
+  "strong2": {
+   "coverage_pct": 66.5,
+   "coverage_ci": [
+    60.47539682539682,
+    72.19257858353984
+   ],
+   "plurality_pct": 48.0,
+   "plurality_ci": [
+    41.7455501618123,
+    54.502423039152895
+   ],
+   "n_wrong": 104,
+   "n_suppressed": 37,
+   "n_unavailable": 67,
+   "suppression_share_of_error_pct": 35.57692307692308
+  }
+ }
+}

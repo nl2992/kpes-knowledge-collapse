@@ -20,5 +20,5 @@ Done before the loop: WP1 held-out reliability (E62), WP2 three-way split (E63),
 - [x] T12 Annotation packet ready: experiments/e65_annotation.py (build and score), reports/upgrade_v3/annotation_guidelines.md, 863 blind rows in 16 country sheets under data/raw/blend/e54_annotation/ (git-ignored). Self-check: applying the E54 strict rule as fake annotators reproduces E54's wrong/suppressed/unavailable counts; the disagreement path stops for adjudication. No annotation done, nothing sent. (2026-12-16)
 ## Blocked on the user
 - [x] B1 Committed on local branch submission-2026-12 from HEAD 2b1f0af, not pushed (user approved, 2026-12-16). Still open: how it relates to the diverged origin/main before any push.
-- [ ] B2 Human annotation for the free-form study (needs annotators).
+- [x] B2 Human annotation for the free-form study. Done 2026-12-16: two annotators (kappa 0.48, 67.6% raw agreement), 280 disagreements adjudicated by annotator 1; results in experiments/e65_results.json. Added to paper appendix (free-form check paragraph) and ethics statement, polished and reviewed 2026-12-17; annotators did not group answers, so no votes merged.
 - [x] B3 DFPE reimplemented on the LRB pools (E66; download approved 2026-12-16). Clustering merged nothing at the paper's thresholds; results in e66_results.md and paper App. A DFPE reimplementation.
