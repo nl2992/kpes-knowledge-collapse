@@ -19,7 +19,7 @@ $n_{\mathrm{cal}}$ & $k$ & KPES-2 & KPES-3 & blend & pairwise-div. & greedy cov.
 1000 & 8 & 0.785 & 0.783 & 0.791 & 0.822 & 0.770 & 0.634 & $-$3.7 {\scriptsize[$-$6.4, $-$0.9]} \\
 \bottomrule
 \end{tabular}
-\caption{Scarce calibration on HELM MMLU (E5, natural subject proportions, 50 replicates): worst-subject oracle coverage on the full test split. Last column: shared-question bootstrap 95\% CI (points).}
+\caption{Scarce calibration on HELM MMLU (E5, natural subject proportions, 50 replicates), giving worst-subject oracle coverage on the full test split. The last column is the shared-question bootstrap 95\% CI (points).}
 \label{tab:e5}
 \end{table*}
 
@@ -39,7 +39,7 @@ LRB flagship & multiple choice (n=219) & 90\% & 0\% & 10\% \\
 LRB flagship & open text (n=708) & 77\% & 9\% & 15\% \\
 \bottomrule
 \end{tabular}
-\caption{Why plurality suppresses a correct answer (top-$k$, $k{=}8$, pooled over seeds; formats with $\ge$20 suppressed questions). Outvoted: a wrong answer beats all correct members together; fragmented: correct members are split over distinct strings; tie lost: the best correct string ties the winner.}
+\caption{Why plurality suppresses a correct answer (top-$k$, $k{=}8$, pooled over seeds; formats with $\ge$20 suppressed questions). Outvoted means a wrong answer beats all correct members together, fragmented means correct members are split over distinct strings, and tie lost means the best correct string ties the winner.}
 \label{tab:types}
 \end{table*}
 

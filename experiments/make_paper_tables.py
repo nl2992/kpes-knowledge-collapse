@@ -26,7 +26,7 @@ for n in ("50", "100", "250", "1000"):
         vals = " & ".join(f"{t[m]['cov_worst']:.3f}" for m in ("kpes2", "kpes3", "kpes2_blend", "pairwise_diverse", "greedy_coverage", "topk_accuracy"))
         lines.append(f"{n} & {k} & {vals} & {ci(sc[n][k]['kpes2_minus_pairwise_diverse'])} \\\\")
 lines += [r"\bottomrule", r"\end{tabular}",
-          r"\caption{Scarce calibration on HELM MMLU (E5, natural subject proportions, 50 replicates): worst-subject oracle coverage on the full test split. Last column: shared-question bootstrap 95\% CI (points).}",
+          r"\caption{Scarce calibration on HELM MMLU (E5, natural subject proportions, 50 replicates), giving worst-subject oracle coverage on the full test split. The last column is the shared-question bootstrap 95\% CI (points).}",
           r"\label{tab:e5}", r"\end{table*}", ""]
 
 # --- suppression types by format (k = 8, top-k + plurality)
@@ -39,7 +39,7 @@ for sfx, name in (("", "HELM"), ("_llmrouterbench", "LRB small"), ("_llmrouterbe
             continue
         lines.append(f"{name} & {fmt.replace('_', ' ')} (n={v['n_supp']}) & {v['outvoted']*100:.0f}\\% & {v['fragmented']*100:.0f}\\% & {v['tie_lost']*100:.0f}\\% \\\\")
 lines += [r"\bottomrule", r"\end{tabular}",
-          r"\caption{Why plurality suppresses a correct answer (top-$k$, $k{=}8$, pooled over seeds; formats with $\ge$20 suppressed questions). Outvoted: a wrong answer beats all correct members together; fragmented: correct members are split over distinct strings; tie lost: the best correct string ties the winner.}",
+          r"\caption{Why plurality suppresses a correct answer (top-$k$, $k{=}8$, pooled over seeds; formats with $\ge$20 suppressed questions). Outvoted means a wrong answer beats all correct members together, fragmented means correct members are split over distinct strings, and tie lost means the best correct string ties the winner.}",
           r"\label{tab:types}", r"\end{table*}", ""]
 
 # --- named contrasts, all pools, k = 5 and 8
@@ -76,6 +76,6 @@ for label, key in (("best single model", "best_single"), ("plurality, whole pool
                    ("DFPE, main setting", "dfpe_main"), ("DFPE, balanced setting", "dfpe_balanced")):
     rows.append(f"{label} & {cell(POOLS[0], key)} & {cell(POOLS[1], key)} \\\\")
 rows += [r"\bottomrule", r"\end{tabular}",
-         r"\caption{DFPE reimplementation on the two LRB pools: test accuracy (\%), mean over 5 splits. Subject-exp weights each model by $e^{5\,\mathrm{acc}}$ for its dataset accuracy; in the top-8 row that accuracy is shrunk toward overall accuracy ($\\tau{=}20$).}",
+         r"\caption{DFPE reimplementation on the two LRB pools, reporting test accuracy (\%) as the mean over 5 splits. Subject-exp weights each model by $e^{5\,\mathrm{acc}}$ for its dataset accuracy; in the top-8 row that accuracy is shrunk toward overall accuracy ($\\tau{=}20$).}",
          r"\label{tab:dfpe}", r"\end{table}", ""]
 (HERE.parent / "paper" / "tables_dfpe.tex").write_text("\n".join(rows), encoding="utf-8")
