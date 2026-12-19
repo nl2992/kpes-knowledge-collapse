@@ -62,15 +62,15 @@ def card(x, y, w, h, fc="white", ec=INK, lw=0.9, r=0.9, dashed=False, z=2):
                                 ls="--" if dashed else "-", zorder=z))
 
 
-def chip(x, y, label, correct, size=1.7, fs=6.6):
+def chip(x, y, label, correct, size=1.7, fs=7.5):
     fc, ec, tc = (BLUE, BLUE, "white") if correct else (RED_L, RED, RED)
     ax.add_patch(FancyBboxPatch((x - size / 2, y - size / 2), size, size, boxstyle="round,pad=0,rounding_size=0.35",
                                 fc=fc, ec=ec, lw=0.8, zorder=5))
-    ax.text(x, y, label, ha="center", va="center", fontsize=fs, fontweight="bold", color=tc, zorder=6)
+    ax.text(x, y, label, ha="center", va="center", fontsize=fs, color=tc, zorder=6)
 
 
 def cross(x, y, fs=9):
-    ax.text(x, y, "✗", ha="center", va="center", fontsize=fs, color=RED, fontweight="bold", zorder=6, **SYM)
+    ax.text(x, y, "✗", ha="center", va="center", fontsize=fs, color=RED, zorder=6, **SYM)
 
 
 def robot(cx, cy, s=1.0):
@@ -88,23 +88,23 @@ def robot(cx, cy, s=1.0):
     ax.plot([cx - 0.5 * s, cx + 0.5 * s], [cy - 0.6 * s, cy - 0.6 * s], color=ORANGE, lw=0.9, zorder=5)
 
 
-def pill(x, y, w, h, text, fc, tc, fs=6.8, ec="none", dashed=False, bold=True):
+def pill(x, y, w, h, text, fc, tc, fs=7.7, ec="none", dashed=False, bold=True):
     card(x, y, w, h, fc=fc, ec=ec, lw=0.9, r=h / 2.2, dashed=dashed)
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=tc,
-            fontweight="bold" if bold else "normal", zorder=6)
+            fontweight="normal", zorder=6)
 
 
 # ======================= (a) worked example =======================
-ax.text(0.2, H - 0.1, "a", fontsize=12, fontweight="bold", va="top")
-pill(4.0, 30.6, 24.5, 2.5, "A correct answer is present but outvoted.", "#EDEDED", INK, dashed=True, ec=INK, fs=6.8)
+ax.text(0.2, H - 0.1, "a", fontsize=12, va="top")
+pill(4.0, 30.6, 24.5, 2.5, "A correct answer is present but outvoted.", "#EDEDED", INK, dashed=True, ec=INK, fs=7.7)
 
 # question card with a speech tail
 card(0.6, 20.4, 11.0, 7.6, fc="white", ec=INK, lw=1.0, r=1.4)
 ax.add_patch(Polygon([(2.2, 20.5), (4.4, 20.5), (2.6, 18.7)], closed=True, fc="white", ec=INK, lw=1.0, zorder=3))
 ax.add_patch(Rectangle((2.25, 20.3), 2.1, 0.45, fc="white", ec="none", zorder=4))
 ax.text(6.1, 24.2, "Where do\nuniversity students\nhave lunch in\nAlgeria?", ha="center", va="center",
-        fontsize=5.7, linespacing=1.25, zorder=6, **MONO)
-ax.text(6.1, 28.6, "question q", ha="center", va="bottom", fontsize=6.6, fontweight="bold", **MONO)
+        fontsize=6.6, linespacing=1.25, zorder=6, **MONO)
+ax.text(6.1, 28.6, "question q", ha="center", va="bottom", fontsize=7.5, **MONO)
 
 # light zoom cone from the question to the models (Dispersion / VIGIL)
 grad_poly([(11.6, 28.0), (14.6, 29.9), (14.6, 18.6), (11.6, 20.4)], "#F3C9A5", "#F3C9A5", 0.75, 0.05, z=1)
@@ -116,38 +116,38 @@ for x, a in zip(xs, ans):
     robot(x, 26.0, 0.82)
     ax.plot([x, x], [24.5, 22.8], color="#999999", lw=0.7, zorder=3)
     chip(x, 21.8, a, a == "C", size=1.9, fs=7.2)
-ax.text(24.0, 29.4, "ensemble S  (k = 5)", ha="center", va="center", fontsize=6.8, fontweight="bold", color=ORANGE, zorder=6)
+ax.text(24.0, 29.4, "ensemble S  (k = 5)", ha="center", va="center", fontsize=7.7, color=ORANGE, zorder=6)
 
 # vote tally and verdict
 card(14.6, 14.3, 17.4, 3.5, fc="#F7F7F7", ec=INK, lw=0.8, r=0.9)
-ax.text(15.3, 16.05, "votes", fontsize=6, va="center", fontweight="bold", **MONO)
+ax.text(15.3, 16.05, "votes", fontsize=6.9, va="center", **MONO)
 for i, (lab, n, ok) in enumerate([("B", 3, False), ("C", 1, True), ("D", 1, False)]):
-    chip(20.0 + 3.8 * i, 16.05, lab, ok, size=1.5, fs=6)
-    ax.text(20.0 + 3.8 * i + 1.0, 16.05, f"×{n}", fontsize=6.2, va="center", **SYM)
+    chip(20.0 + 3.8 * i, 16.05, lab, ok, size=1.5, fs=6.9)
+    ax.text(20.0 + 3.8 * i + 1.0, 16.05, f"×{n}", fontsize=7.1, va="center", **SYM)
 garrow(21.6, 17.8, 4.2, 2.2, BLUE_L, "down")
 garrow(11.9, 13.5, 2.6, 3.0, "#F6CFCB", "left")
 card(0.6, 10.4, 11.0, 6.2, fc="#FBE9E7", ec=RED, lw=1.0, r=1.4)
 chip(3.6, 14.8, "B", False, size=1.9, fs=7.2)
 cross(5.7, 14.8, 11)
-ax.text(6.1, 12.2, "C was in the ensemble\nbut lost the vote", ha="center", va="center", fontsize=6.2, color=RED,
+ax.text(6.1, 12.2, "C was in the ensemble\nbut lost the vote", ha="center", va="center", fontsize=7.1, color=RED,
         linespacing=1.2, zorder=6)
-ax.text(6.1, 9.9, "suppressed", ha="center", va="top", fontsize=6.8, fontweight="bold", color=RED, **MONO)
+ax.text(6.1, 9.9, "suppressed", ha="center", va="top", fontsize=7.7, color=RED, **MONO)
 
 # ======================= (b) error split =======================
-ax.text(33.2, H - 0.1, "b", fontsize=12, fontweight="bold", va="top")
-pill(35.5, 30.6, 27.0, 2.5, "Unavailable = absent from the pool, or not selected.", "#E3EDF8", BLUE, fs=6.8)
+ax.text(33.2, H - 0.1, "b", fontsize=12, va="top")
+pill(35.5, 30.6, 27.0, 2.5, "Unavailable = absent from the pool, or not selected.", "#E3EDF8", BLUE, fs=7.7)
 shares = [100 * load(f"e08_summary{s}.json")["table"]["8"]["topk_accuracy"]["plurality"]["dec_suppression_share_of_error"]
           for s, _ in POOLS]
 bx, bw, by0, bh = 34.4, 28.0, 25.6, 3.2
 wu = bw * 0.40
 ax.add_patch(FancyBboxPatch((bx, by0), wu - 0.15, bh, boxstyle="round,pad=0,rounding_size=0.9", fc=BLUE_L, ec=BLUE, lw=1.0, zorder=3))
 ax.add_patch(FancyBboxPatch((bx + wu, by0), bw - wu, bh, boxstyle="round,pad=0,rounding_size=0.9", fc=RED_L, ec=RED, lw=1.0, zorder=3))
-ax.text(bx + wu / 2, by0 + bh / 2, "unavailable", ha="center", va="center", fontsize=6.8, fontweight="bold", color=BLUE, zorder=6, **MONO)
-ax.text(bx + wu + (bw - wu) / 2, by0 + bh / 2, "suppressed", ha="center", va="center", fontsize=6.8, fontweight="bold", color=RED, zorder=6, **MONO)
-ax.text(bx + wu / 2, by0 - 0.35, "no member\nis right", ha="center", va="top", fontsize=5.9, color=BLUE, linespacing=1.1)
-ax.text(bx + wu + (bw - wu) / 2, by0 - 0.35, "some member is right,\nthe aggregate is wrong", ha="center", va="top", fontsize=5.9, color=RED, linespacing=1.1)
+ax.text(bx + wu / 2, by0 + bh / 2, "unavailable", ha="center", va="center", fontsize=7.7, color=BLUE, zorder=6, **MONO)
+ax.text(bx + wu + (bw - wu) / 2, by0 + bh / 2, "suppressed", ha="center", va="center", fontsize=7.7, color=RED, zorder=6, **MONO)
+ax.text(bx + wu / 2, by0 - 0.35, "no member\nis right", ha="center", va="top", fontsize=6.8, color=BLUE, linespacing=1.1)
+ax.text(bx + wu + (bw - wu) / 2, by0 - 0.35, "some member is right,\nthe aggregate is wrong", ha="center", va="top", fontsize=6.8, color=RED, linespacing=1.1)
 ax.text(bx + bw / 2, by0 + bh + 0.5, r"$1-\mathrm{acc}\;=\;P(\mathrm{all\ wrong})\;+\;P(\mathrm{some\ right},\ f\ \mathrm{wrong})$",
-        ha="center", va="bottom", fontsize=6.4, color=INK)
+        ha="center", va="bottom", fontsize=7.3, color=INK)
 
 # three ways the right answer is lost
 cases = [("outvoted", [("B", 0), ("B", 0), ("C", 1), ("B", 0)], "B", "shared wrong\nanswer wins"),
@@ -162,14 +162,14 @@ for i, (title, chips, win, note) in enumerate(cases):
     x = cx0 + i * (cw + 0.65)
     card(x, cy, cw, ch, fc="#FBEEEC", ec=RED, lw=0.9, r=1.0)
     ax.plot([x + cw / 2] * 2, [cy + ch, by0 - 3.0], color=RED, lw=0.6, zorder=1)
-    ax.text(x + cw / 2, cy + ch - 0.5, title, ha="center", va="top", fontsize=6.6, fontweight="bold", color=RED, **MONO)
+    ax.text(x + cw / 2, cy + ch - 0.5, title, ha="center", va="top", fontsize=7.5, color=RED, **MONO)
     for j, (lab, ok) in enumerate(chips):
-        chip(x + 1.5 + 1.95 * j, cy + 5.6, lab, bool(ok), size=1.65, fs=5.8)
+        chip(x + 1.5 + 1.95 * j, cy + 5.6, lab, bool(ok), size=1.65, fs=6.7)
     ax.text(x + cw / 2 - 1.5, cy + 3.5, "→", ha="center", va="center", fontsize=8, **SYM)
-    chip(x + cw / 2 + 0.2, cy + 3.5, win, False, size=1.55, fs=5.8)
+    chip(x + cw / 2 + 0.2, cy + 3.5, win, False, size=1.55, fs=6.7)
     cross(x + cw / 2 + 1.9, cy + 3.5, 8)
-    ax.text(x + cw / 2, cy + 1.5, note, ha="center", va="center", fontsize=5.8, color="#555555", linespacing=1.1)
+    ax.text(x + cw / 2, cy + 1.5, note, ha="center", va="center", fontsize=6.7, color="#555555", linespacing=1.1)
 # headline pill with the data number
-pill(35.2, 8.8, 26.4, 2.4, f"At k = 8, suppression is {min(shares):.0f}–{max(shares):.0f}% of plurality error", "#F6CFCB", RED, fs=6.5)
+pill(35.2, 8.8, 26.4, 2.4, f"At k = 8, suppression is {min(shares):.0f}–{max(shares):.0f}% of plurality error", "#F6CFCB", RED, fs=7.4)
 
 finalize_figure(fig, "fig1_schematic", pad=0.01)

@@ -32,11 +32,11 @@ for c, (sfx, title) in enumerate(POOLS):
         span = max(xs) - min(xs)
         ax.set_xlim(min(xs) - max(1.0, 0.15 * span), max(xs) + max(1.0, 0.15 * span))
         if r == 0:
-            ax.set_title(title, fontsize=7.5, fontweight="bold", pad=3)
+            ax.set_title(title, fontsize=8.5, pad=3)
         ax.set_xlabel(f"{rlabel} coverage (%)", labelpad=1)
         if c == 0:
             ax.set_ylabel(f"{rlabel} acc. (%)")
-        ax.grid(color=PALETTE["neutral"], lw=0.4)
+        ax.grid(color=PALETTE["neutral"], lw=0.4, ls="--")
         ax.set_axisbelow(True)
         if c == 0:
             panel_label(ax, "ab"[r], x=-0.2, y=1.05)
@@ -51,5 +51,5 @@ enc_handles = [
     Line2D([], [], color=PALETTE["neutral_dark"], ls=":", lw=0.9, label="pool routing"),
 ]
 fig.legend(handles=sel_handles + enc_handles, loc="lower center", bbox_to_anchor=(0.5, 0.965), ncol=5,
-           fontsize=7, handletextpad=0.3, columnspacing=1.0)
+           fontsize=8, handletextpad=0.3, columnspacing=1.0)
 finalize_figure(fig, "fig4_tradeoff")

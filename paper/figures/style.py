@@ -42,7 +42,7 @@ POOLS = [("", "HELM MMLU (79 models)"),
          ("_llmrouterbench_flagship", "LRB flagship (12 frontier)")]
 
 
-def apply_publication_style(font_size: float = 8.0) -> None:
+def apply_publication_style(font_size: float = 8.5) -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
@@ -50,9 +50,9 @@ def apply_publication_style(font_size: float = 8.0) -> None:
         "font.size": font_size,
         "axes.titlesize": font_size + 0.5,
         "axes.labelsize": font_size,
-        "xtick.labelsize": 7,
-        "ytick.labelsize": 7,
-        "legend.fontsize": 7,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
         "axes.spines.right": False,
         "axes.spines.top": False,
         "axes.linewidth": 0.8,

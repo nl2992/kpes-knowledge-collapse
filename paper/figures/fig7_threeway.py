@@ -25,18 +25,18 @@ for i, (ax, (name, title)) in enumerate(zip(axes, BENCH)):
                 h = 100 * v[key]["est"]
                 ax.bar(pos, h, w, bottom=bottom, color=c, edgecolor="white", linewidth=0.3)
                 bottom += h
-            ax.text(pos, -0.02, short, ha="center", va="top", fontsize=5.5, color=PALETTE["neutral_dark"],
+            ax.text(pos, -0.02, short, ha="center", va="top", fontsize=7, color=PALETTE["neutral_dark"],
                     transform=ax.get_xaxis_transform())
     ax.set_xticks(range(len(KS)), [f"$k$={k}" for k in KS])
-    ax.tick_params(axis="x", length=0, pad=9, labelsize=6.5)
-    ax.set_title(title, fontsize=7.5, fontweight="bold", pad=3)
+    ax.tick_params(axis="x", length=0, pad=9, labelsize=7.5)
+    ax.set_title(title, fontsize=8.5, pad=3)
     ax.yaxis.set_major_locator(plt.MaxNLocator(5, integer=True))
     ax.grid(axis="y", color=PALETTE["neutral"], lw=0.4)
     ax.set_axisbelow(True)
     panel_label(ax, "abcd"[i], x=-0.12, y=1.03)
 axes[0].set_ylabel("ensemble error (%)")
 fig.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in PARTS], loc="lower center", bbox_to_anchor=(0.5, 0.97),
-           ncol=3, fontsize=7, handlelength=1.4)
+           ncol=3, fontsize=8, handlelength=1.4)
 finalize_figure(fig, "fig7_threeway")
 
 

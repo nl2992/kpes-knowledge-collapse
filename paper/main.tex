@@ -27,11 +27,13 @@
 
 \begin{abstract}
 Ensembles of large language models are often proposed as a remedy for homogenisation: if models fail differently, a pool should keep knowledge that any single model loses.
-Ensemble accuracy cannot say whether a wrong answer reflects knowledge the models lack or knowledge the pipeline fails to use.
-We ask three questions. \emph{How much correct knowledge is available but suppressed?} We split every ensemble error into \emph{pool absence} (no model in the candidate pool is right), \emph{selection omission} (some pool model is right, but no selected one) and \emph{aggregation suppression} (a selected model is right, but the aggregate is wrong), and measure them on HELM MMLU (79 models), two LLMRouterBench pools and CulturalBench. For top-8 plurality, suppression is 63\%, 58\% and 82\% of error on HELM, the small LRB pool and CulturalBench; on the frontier pool, pool absence dominates (58\%, suppression 39\%).
-\emph{Does selecting complementary models improve realised accuracy?} On MMLU at $k\ge3$, coverage selection raises worst-subject oracle coverage by 9.2--17.4 points but lowers voted accuracy, because the answers it adds are mostly suppressed (at $k{=}8$ it removes 2.0 points of omission and adds 5.4 of suppression). The reversal does not replicate on LLMRouterBench, CulturalBench or a preregistered BLEnD test.
-\emph{Can aggregation tell useful minority answers from harmful overrides?} The headroom is large, but little of it is realised. On INCLUDE, an oracle gate would gain 20.3 points over plurality, a learned stacker gains 1.5 (7.4\% of the headroom), and the recovery-versus-destruction AUROC is about 0.65; a prospective test on nine unseen languages did not meet its criteria. On LLMRouterBench, the best non-plurality aggregators recover up to 36--38\% of the answers plurality suppresses but also overturn correct ones.
-Two cautions apply: exact-string voting may account for up to half of the suppression on code in the small pool; and on BLEnD and MMLU-Redux a majority plurality failure is not established.
+Ensemble accuracy cannot say whether an error reflects knowledge the models lack or knowledge the pipeline fails to use.
+We ask how much correct knowledge is available but suppressed, whether selecting complementary models improves realised accuracy, and whether aggregation can tell useful minority answers from harmful overrides.
+We split every ensemble error into \emph{pool absence} (no pool model is right), \emph{selection omission} (a pool model is right, but none is selected) and \emph{aggregation suppression} (a selected model is right, but the aggregate is wrong), and measure the split on HELM MMLU (79 models), two LLMRouterBench pools and CulturalBench.
+For top-8 plurality, suppression is 63\%, 58\% and 82\% of error on HELM, the small LRB pool and CulturalBench; on the frontier pool, pool absence dominates (58\%, suppression 39\%).
+Selecting for coverage raises worst-subject oracle coverage by 9.2 to 17.4 points on MMLU but lowers voted accuracy, because the answers it adds are mostly suppressed; this reversal does not replicate on LLMRouterBench, CulturalBench or a preregistered BLEnD test.
+The headroom is large, but little of it is realised. On INCLUDE, an oracle gate would gain 20.3 points over plurality, a learned stacker gains 1.5 (7.4\% of the headroom), and a prospective test on nine unseen languages did not meet its criteria. On LLMRouterBench, the best non-plurality aggregators recover up to 36 to 38\% of the answers plurality suppresses but also overturn correct ones.
+Two cautions apply: exact-string voting may account for up to half of the suppression on code in the small pool, and on BLEnD and MMLU-Redux a majority plurality failure is not established.
 \end{abstract}
 
 \section{Introduction}
@@ -63,23 +65,6 @@ We make three contributions.
 \item \textbf{The identification bottleneck.} On INCLUDE, a gate that knew which challenger answers are right would gain 20.3 points over plurality, but the tested signals separate recoveries from destructions with an AUROC of about 0.65 and the realised gain is 1.5 points (\S\ref{sec:ident}). On LLMRouterBench, the best non-plurality aggregators recover up to 36--38\% of suppressed answers, though the net reduction in suppression is much smaller (\S\ref{sec:agg}).
 \end{enumerate}
 We close with one bounded use of these findings, an anchor cascade that we report as exploratory (\S\ref{sec:anchor}).
-
-\section{Related Work}
-
-\paragraph{Correlated errors and homogenisation.}
-Algorithmic monoculture and outcome homogenisation have been studied in decision systems \citep{kleinberg2021monoculture,bommasani2022picking,toups2023ecosystem}, and knowledge collapse has been argued to be a societal risk of AI-mediated information \citep{peterson2024collapse}.
-For LLMs, \citet{kim2025correlated} measure error correlation at scale, \citet{firke2026mirage} model benchmark dependence with copulas, and \citet{wright2026whose} measure epistemic diversity across models and countries.
-We use pairwise maximum entropy in the spirit of \citet{schneidman2006weak} only as a diagnostic of how much higher-order structure joint failure has (App.~\ref{sec:e1}).
-
-\paragraph{Ensemble selection.}
-Complementarity-based selection includes Mixture of Complementary Agents \citep{zhang2026complementary}, fingerprint-based DFPE \citep{cohen2026dfpe}, RL-based RL-Focal \citep{tekin2026rlfocal}, and greedy mutual-information selection with higher-order error terms \citep{turkmen2026dont}. The last is the closest to our selection experiments; it and \citet{zhang2026complementary} report accuracy of the selected set and do not split error into unavailability and suppression.
-Two recent audits are close to our findings. \citet{kim2026diversityaudit} control for capability and report that oracle complementarity is common, but that voting over three models beats the strongest member in only 9.95\%, 4.68\% and 0.61\% of ensembles (MMLU-Pro, TruthfulQA, MuSiQue), and that strict diversity is nearly collinear with one minus mean accuracy. \citet{kim2026gainsource} decompose ensemble gain into candidate value, diversity and aggregation under different reference controls, and recommend that evaluations state the reference. Our capability controls on CulturalBench (\S\ref{sec:cultural}) are consistent with the first. We add an accounting of the lost oracle accuracy into unavailability and suppression, selection and aggregator effects measured on the same questions, and group-level consequences. Our decomposition holds the selected members fixed and does not vary the aggregator's reference control as the second does.
-Worst-case and risk-averse coverage connect to robust submodular selection \citep{krause2008robust}, CVaR objectives \citep{wilder2018risk} and group DRO \citep{sagawa2020dro}.
-LLMRouterBench \citep{li2026llmrouterbench} studies routing and attributes its oracle gap mainly to routers missing a correct model; we found no analysis of voting. We use its cached responses to study selection, aggregation and their group consequences.
-
-\paragraph{Aggregation and minority answers.}
-Plurality voting and self-consistency \citep{wang2023selfconsistency} are standard. Consistency-based ensembles \citep{zeng2026core}, defences against a corrupted majority \citep{liu2026consensustrap} and analyses of diversity collapse in multi-agent systems \citep{chen2026diversitycollapse} study when a majority overrides correct minorities. \citet{cai2026arbiter} define this event for repeated samples from one model (a correct answer is among the sampled answers but the largest answer group is wrong), count the accuracy an oracle could recover from it, and recover part of it by re-arbitrating with further evidence from the same model. The event itself is therefore not new here. We measure it across different models, where member selection is a second source of loss: a correct answer can be missing from the pool, left out by selection, or dropped by the aggregator.
-Our competence-weighted and confusion-based aggregators follow \citet{dawid1979maximum}; one also borrows the exponential subject weighting of DFPE \citep{cohen2026dfpe}. We also reimplement DFPE from its description on the two LRB pools (post hoc; App.~\ref{sec:dfpe}); at the clustering thresholds that paper reports, no two models merge, so this does not test its diversity step.
 
 \section{Accounting for ensemble errors}
 \label{sec:framework}
@@ -134,7 +119,7 @@ CulturalBench (10) & 1.5 & 0.2 & \textbf{7.5} & 9.1 \\
 \label{fig:decomp}
 \end{figure*}
 
-\section{Where ensemble errors come from}
+\section{Where errors come from}
 \label{sec:decomp}
 
 Table~\ref{tab:headline} and Figure~\ref{fig:decomp} show where error arises. Suppression grows with $k$ and is the majority of error at $k{=}8$ on HELM and the small LRB pool (63\% and 58\%) and 39\% on the frontier pool. When some top-$k$ member is correct, plurality loses that answer 7.5\%, 17.8\% and 18.4\% of the time on the three pools, a different quantity from the share of error.
@@ -148,7 +133,7 @@ Two checks address whether suppression is a scoring artefact (runs \texttt{e09\_
 
 Behaviourally equivalent programs can still differ in syntax, and testing that needs executing model-generated code. We bound it instead (post hoc, on the split-based selections; run \texttt{e64\_equivalence\_bound}): merge every correct answer of the selected members into one candidate and no wrong ones; no truth-preserving equivalence judge could help more. At $k{=}8$ small-pool code suppression then falls from 32.8 to 16.8\% of code questions and frontier code suppression from 6.2 to 2.1\%, while non-code suppression falls by only 1.1 and 1.8 points. Over all questions the suppressed share of error falls from 58 to at least 52\% (small) and from 39 to at least 35\% (frontier). Thus up to about half of small-pool code suppression could be an effect of exact-string voting.
 
-\section{Selection: coverage lowers omission, not error}
+\section{Does selection help?}
 \label{sec:selection}
 
 \begin{table}[t]
@@ -185,7 +170,7 @@ Group-robust selection does not help further (App.~\ref{sec:groupsel}): minimisi
 \label{fig:cultural}
 \end{figure*}
 
-\section{Aggregation recovers part of plurality's losses}
+\section{Does aggregation help?}
 \label{sec:agg}
 
 Appendix Table~\ref{tab:named} reports the pre-named contrasts with shared-question bootstrap 95\% CIs, and Figure~\ref{fig:tradeoff} (App.~\ref{sec:plane}) places every selector and aggregator at $k{=}8$ on the coverage--accuracy plane.
@@ -194,7 +179,7 @@ Their large worst-group gains over plurality (+9.1 points in both pools) only br
 On MMLU, pre-specified contrasts at $k\ge3$ move top-$k$ by at most 0.3 points (the best test-selected combinations reach 0.4--0.7, exploratory). Coverage-selected ensembles stay below top-$k$ plurality with any aggregator.
 At matched API cost on the flagship pool, the best ensemble of cheaper models beats the best affordable single model by 0.8 and 3.9 points at 0.1 and 0.5 times gpt-5's cost but trails gpt-5 itself at 1 times (App.~\ref{sec:cultext}); restricting both LRB pools to their four shared datasets leaves no advantage over top-$k$ plurality, so the gains depend on dataset composition.
 
-\section{Can suppressed answers be identified?}
+\section{Can suppression be identified?}
 \label{sec:ident}
 
 \begin{figure*}[t]
@@ -212,7 +197,7 @@ The signals separate the two events only modestly. The stacker score has an AURO
 
 These are retrospective development analyses. Languages are held out, but the data were inspected while the stacker was built, so they are not confirmation. The prospective attempt (E37) fixed its criteria before scoring: nine unseen INCLUDE languages (1{,}789 test items), the stacker with a threshold certified on calibration data, and two model regimes. The stacker had to beat plurality by 2 points with a positive interval, beat the strongest baseline by 1 point and cut suppression by 15\%. It met none of these. For three new checkpoints no override threshold could be certified, so the system equalled plurality; for the original three models it gained $+0.4$ points ($-0.4$, $+0.5$), recovering 17 and destroying 12 plurality answers, and suppression fell by 1\% (relative). Non-inferiority on the lowest-quartile languages held in both regimes. These results cover the tested signals and small open models; they do not show that minority answers cannot be identified.
 
-\section{Reliability and external validity}
+\section{Reliability and validity}
 \label{sec:reliability}
 \subsection{Is a reliable member outvoted?}
 On BLEnD \citep{myung2024blend}, four-option questions on everyday knowledge in different cultures, and MMLU-Redux \citep{gema2024redux}, a re-annotated subset of MMLU, we scored three small models (Qwen2.5-3B, Qwen3-1.7B, SmolLM3-3B) on up to 12 presentations of an item (option rotations by prompt wordings).
@@ -231,13 +216,30 @@ Capability imbalance appears to inflate this share (89\% in the full pool, 42--6
 
 \paragraph{Where the other results do not carry over.} Coverage selection, non-plurality aggregation and a preregistered BLEnD replication show no detectable gain over top-$k$ plurality or the best single model on this benchmark (under the corrected scoring top-$k$ and greedy coverage coincide at $k{=}3$); details are in App.~\ref{sec:cultneg}. On BLEnD we also detect no additional US/UK advantage in the suppression tie-break (App.~\ref{sec:e14}); this does not establish its absence.
 
-\section{A bounded use: a strong anchor with consulted members}
+\section{Anchor cascade}
 \label{sec:anchor}
 
 A more selective use of a pool is to let one strong member answer and consult the others only when it is unsure.
 The anchor is Llama-3.1-8B-Instruct (4-bit); the members are Qwen2.5-3B, Phi-4-mini and SmolLM3-3B. When the anchor's calibrated top probability is below a threshold, the four members' calibrated log-probabilities are summed. Temperatures, threshold and success rule were frozen before any confirmation item was scored (App.~\ref{sec:anchorapp}).
 On 10{,}624 never-scored items (five unseen languages and unseen questions) the cascade queries the members on 54\% of items, at 0.75 times the full pool's parameters touched (a proxy; we did not measure latency or memory), and scores 49.76\% against 48.36\% for the anchor: $+$1.39 points {\scriptsize[+0.55, +2.28]}, meeting the pre-set rule. On a second benchmark family (Global-MMLU-Lite, 615 distinct questions, underpowered by design) the gain is $+$1.95 {\scriptsize[+0.47, +3.35]}. The cascade is indistinguishable from the full four-model pool ($+$0.08 {\scriptsize[$-$0.48, +0.63]}; $-$0.30 {\scriptsize[$-$1.10, +0.47]}) while touching fewer parameters, and ahead of the members' plurality by 3.3 and 1.6 points.
 We do \emph{not} show that the gate causes the gain: against random querying at the same rate the difference is $+$0.37 {\scriptsize[$-$0.40, +1.12]} and $+$1.16 {\scriptsize[+0.16, +2.17]} (uncorrected), a small-first cascade is no better at a comparable parameter count, and non-inferiority on the lowest-quartile languages was not established ($-$3.2 to $+$3.5 points). The benefit depends on the anchor being weaker than the pool it consults: with two stronger anchors from two families (Qwen2.5-7B and Gemma-2-9B, frozen from development data) the cascade did not beat the anchor (App.~\ref{sec:anchorapp}). We claim no verification result and no benefit of the gate itself.
+
+\section{Related Work}
+
+\paragraph{Correlated errors and homogenisation.}
+Algorithmic monoculture and outcome homogenisation have been studied in decision systems \citep{kleinberg2021monoculture,bommasani2022picking,toups2023ecosystem}, and knowledge collapse has been argued to be a societal risk of AI-mediated information \citep{peterson2024collapse}.
+For LLMs, \citet{kim2025correlated} measure error correlation at scale, \citet{firke2026mirage} model benchmark dependence with copulas, and \citet{wright2026whose} measure epistemic diversity across models and countries.
+We use pairwise maximum entropy in the spirit of \citet{schneidman2006weak} only as a diagnostic of how much higher-order structure joint failure has (App.~\ref{sec:e1}).
+
+\paragraph{Ensemble selection.}
+Complementarity-based selection includes Mixture of Complementary Agents \citep{zhang2026complementary}, fingerprint-based DFPE \citep{cohen2026dfpe}, RL-based RL-Focal \citep{tekin2026rlfocal}, and greedy mutual-information selection with higher-order error terms \citep{turkmen2026dont}. The last is the closest to our selection experiments; it and \citet{zhang2026complementary} report accuracy of the selected set and do not split error into unavailability and suppression.
+Two recent audits are close to our findings. \citet{kim2026diversityaudit} control for capability and report that oracle complementarity is common, but that voting over three models beats the strongest member in only 9.95\%, 4.68\% and 0.61\% of ensembles (MMLU-Pro, TruthfulQA, MuSiQue), and that strict diversity is nearly collinear with one minus mean accuracy. \citet{kim2026gainsource} decompose ensemble gain into candidate value, diversity and aggregation under different reference controls, and recommend that evaluations state the reference. Our capability controls on CulturalBench (\S\ref{sec:cultural}) are consistent with the first. We add an accounting of the lost oracle accuracy into unavailability and suppression, selection and aggregator effects measured on the same questions, and group-level consequences. Our decomposition holds the selected members fixed and does not vary the aggregator's reference control as the second does.
+Worst-case and risk-averse coverage connect to robust submodular selection \citep{krause2008robust}, CVaR objectives \citep{wilder2018risk} and group DRO \citep{sagawa2020dro}.
+LLMRouterBench \citep{li2026llmrouterbench} studies routing and attributes its oracle gap mainly to routers missing a correct model; we found no analysis of voting. We use its cached responses to study selection, aggregation and their group consequences.
+
+\paragraph{Aggregation and minority answers.}
+Plurality voting and self-consistency \citep{wang2023selfconsistency} are standard. Consistency-based ensembles \citep{zeng2026core}, defences against a corrupted majority \citep{liu2026consensustrap} and analyses of diversity collapse in multi-agent systems \citep{chen2026diversitycollapse} study when a majority overrides correct minorities. \citet{cai2026arbiter} define this event for repeated samples from one model (a correct answer is among the sampled answers but the largest answer group is wrong), count the accuracy an oracle could recover from it, and recover part of it by re-arbitrating with further evidence from the same model. The event itself is therefore not new here. We measure it across different models, where member selection is a second source of loss: a correct answer can be missing from the pool, left out by selection, or dropped by the aggregator.
+Our competence-weighted and confusion-based aggregators follow \citet{dawid1979maximum}; one also borrows the exponential subject weighting of DFPE \citep{cohen2026dfpe}. We also reimplement DFPE from its description on the two LRB pools (post hoc; App.~\ref{sec:dfpe}); at the clustering thresholds that paper reports, no two models merge, so this does not test its diversity step.
 
 \section{Discussion and Limitations}
 
@@ -252,6 +254,8 @@ All data are public benchmark outputs or outputs we generated on public benchmar
 \bibliography{references}
 
 \appendix
+\noindent\textbf{Appendix contents.} \ref{sec:methods} method and protocol; \ref{sec:e1} joint failure; \ref{sec:cultext} extended cultural results; \ref{sec:e14} rotation-controlled BLEnD follow-up; \ref{sec:cultneg} cultural replication failures, including the scoring convention (Table~\ref{tab:blendscoring}); \ref{sec:kpesr} retention-aware aggregation; \ref{sec:groupsel} group-robust selection; \ref{sec:plane} coverage--accuracy plane; \ref{sec:appendix} additional results; \ref{sec:threeway} three-way error split; \ref{sec:dfpe} DFPE reimplementation; \ref{sec:anchorapp} anchor cascade details.
+
 \section{Method and protocol details}
 \label{sec:methods}
 
@@ -278,7 +282,7 @@ KPES-2 minimises $\max_g R_g(S)$ (empirical all-wrong rate per group) with ties 
 \paragraph{Joint-failure analysis (\S\ref{sec:e1}).}
 2PL IRT item parameters are cross-fitted over 5 model folds (item parameters from four folds, abilities for the held-out fold), and subsets are drawn within a fold. Intervals use 1,000 question-level multinomial resamples; the max-ent model is refitted in every resample (iterative proportional fitting, at most 1,000 sweeps; maximum moment residual $\le 7\times10^{-4}$ globally), while IRT parameters are held fixed, so IRT intervals are somewhat narrow. This bootstrap does not share weights across subsets of different sizes.
 
-\section{Joint failure sits between pairwise and one-factor models}
+\section{Joint failure models}
 \label{sec:e1}
 
 \begin{figure}[t]
@@ -320,7 +324,7 @@ H2 (difference $-$.616 {\scriptsize[$-$.818, $-$.384]}, 16 acquired items) and H
 
 \paragraph{Reliability-weighted voting (negative result; \nolinkurl{reports/e19_agg_results.md}).} We froze a protocol before scoring: a logistic regression trained on 600 calibration items (12 presentations $\times$ 5 models) predicts whether a member answers an item reliably, and its output weights the vote. On the 3,489 test items, the weighted vote recovers $-2.7$ points {\scriptsize[$-6.7$, $+1.1$]} more suppressed items than competence weighting for the top-$k$ ensemble (555 suppressed items; greedy: $-1.3$ {\scriptsize[$-5.2$, $+2.3$]}; 97.5\% template-cluster intervals), and its accuracy change against plurality ($-0.3$ {\scriptsize[$-1.3$, $+0.6$]}) misses the safety gate narrowly. Reliability labels thus do not help recover suppressed answers here. The scoring convention and deviation D1 apply, and the test split had already been examined.
 
-\section{Cultural benchmarks: results that do not carry over}
+\section{Cultural replication failures}
 \label{sec:cultneg}
 Detailed results moved from \S\ref{sec:cultural}.
 
@@ -354,7 +358,7 @@ corrected, both & 63.4 & 15.0 & 0.0 & 21.5 & 59\% & 25.3 \\
 \label{tab:blendscoring}
 \end{table}
 
-\section{Retention-aware aggregation: a held-out negative result}
+\section{Retention-aware aggregation}
 \label{sec:kpesr}
 After the diagnosis we asked whether a method built to retain minority answers raises accuracy. KPES-R is a candidate-level logistic stacker whose features are calibrated member probabilities, member group competence, supporting-model and supporting-family counts and agreement with the best member (R3p); a gated variant overrides plurality only when the predicted gain exceeds a threshold fitted on cross-fitted calibration data (R4p). Baselines were plurality, group-competence weighting, Dawid--Skene, the logistic stacker, family-balanced voting, probability averaging and the best single model; DFPE, LENS and the agreement-gated replacement of related work were not reimplemented, so the comparison with them is open. Protocols and the frozen configuration are in \nolinkurl{reports/overnight_protocol.md}, \nolinkurl{reports/e23_protocol.md} and \nolinkurl{reports/e24_protocol.md}.
 
@@ -371,7 +375,7 @@ After the diagnosis we asked whether a method built to retain minority answers r
 \label{fig:recdes}
 \end{figure}
 
-\section{Group-robust selection and scarce calibration}
+\section{Group-robust selection}
 \label{sec:groupsel}
 Moved from \S\ref{sec:selection}.
 
@@ -390,7 +394,7 @@ Under scarce calibration on HELM (natural subject proportions, 50--250 labelled 
 We report this as a negative result: with tens of questions per group, the identity of the worst group is not stable enough to optimise for.
 When whole subjects are held out of selection (5 subject folds, 5 fold assignments), greedy coverage and pairwise diversity keep a 10--17 point advantage over top-$k$ in worst held-out-subject coverage. KPES-2 shows similar observed coverage to pairwise diversity (.808 vs .807 at $k{=}8$; descriptive, no interval) at a cost of 2.7 points of voted accuracy.
 
-\section{Coverage--accuracy plane for all selectors and aggregators}
+\section{Coverage--accuracy plane}
 \label{sec:plane}
 Moved from \S\ref{sec:agg}.
 
@@ -407,7 +411,7 @@ Tables~\ref{tab:e5}--\ref{tab:named} are generated from the tracked summary file
 
 \input{tables_appendix}
 
-\section{Three-way split of ensemble error}
+\section{Three-way error split}
 \label{sec:threeway}
 Figure~\ref{fig:threeway} and Table~\ref{tab:threeway} split plurality error on the test questions into pool absence, selection omission and suppression, using the cached selections of \S\ref{sec:selection}. The pool is all 79, 20, 12 or 10 models of the benchmark, so pool absence describes that pool and is not comparable across benchmarks.
 
@@ -421,7 +425,7 @@ Figure~\ref{fig:threeway} and Table~\ref{tab:threeway} split plurality error on 
 \input{tables_threeway}
 
 
-\section{A DFPE reimplementation (post hoc)}
+\section{DFPE reimplementation}
 \label{sec:dfpe}
 We reimplemented DFPE \citep{cohen2026dfpe} from its description on the two LRB pools after the other results were known, with our 80/20 splits (so DFPE receives far more calibration data than a small validation set) and with datasets as subjects (protocol \texttt{e66}, frozen before any embedding or outcome). The calibration part of each split gives the fingerprints (the mean all-MiniLM-L6-v2 embedding of a model's responses, each truncated at 256 word pieces), the accuracies, the quantile filter and the weights. The main setting is the optimum that paper reports ($q{=}0.05$, $\beta{=}5$, DBSCAN $\epsilon{=}10^{-4}$) and the sensitivity setting its ``balanced'' one ($q{=}0.5$, $\beta{=}7$, $\epsilon{=}10^{-3}$). The paper gives no minimum cluster size for DBSCAN; we use 1. This is not the authors' code, benchmark or model pool, so it does not test their reported results.
 
@@ -431,7 +435,7 @@ We reimplemented DFPE \citep{cohen2026dfpe} from its description on the two LRB 
 
 Table~\ref{tab:dfpe} gives the accuracies. In the main setting DFPE gains 1.3 {\scriptsize[+0.8, +1.9]} points (small) and 0.7 {\scriptsize[+0.2, +1.1]} (frontier) over top-8 plurality, and is within 0.2 points of the same weighting over the whole pool. The balanced setting keeps about half the pool (10.1 of 20 and 6.1 of 12 models per dataset) and gains 1.7 and 1.8 points over that weighting. Suppression stays large: 17.3 of 25.8 points of error (small) and 14.5 of 36.0 (frontier) in the main setting, 14.1 of 24.2 and 11.0 of 34.3 in the balanced one. On the frontier pool both settings remain below the best single model ($-$2.5 {\scriptsize[$-$3.3, $-$1.6]} and $-$0.9 {\scriptsize[$-$1.4, $-$0.2]}). On the small pool the balanced setting beats it by 4.4 {\scriptsize[+3.6, +5.1]}, more than the 4.0-point gain in \S\ref{sec:agg}; because it is a sensitivity setting, we do not build a claim on it.
 
-\section{Anchor cascade: protocol and exploratory controls}
+\section{Anchor cascade details}
 \label{sec:anchorapp}
 
 \paragraph{Protocol.} The cascade, temperatures (per-model calibrated, fit on development items), threshold (median of the anchor's calibrated top probability on development items, 0.444) and success rule (point estimate $\ge$ +1.0 points and 95\% cluster-bootstrap lower bound $>0$, clusters = language$\mid$subject) were frozen before scoring the confirmation items; one amendment, written before any outcome was inspected, is recorded in the repository. Scoring used a single pass per item; the scorer process was interrupted twice and resumed from its cache (E48: Phi-4-mini at 7{,}400 of 10{,}624 items), and an earlier batching change was disclosed in the run notes. Confirmation 2 reuses the frozen configuration unchanged (no refit). The development estimate (+1.39) matched Confirmation 1's point estimate.
