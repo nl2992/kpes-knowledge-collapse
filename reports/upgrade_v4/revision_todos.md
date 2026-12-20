@@ -1,0 +1,54 @@
+# KPES upgrade v4 tracker (7.5 to 8.5), started 2026-12-20
+
+Source: the external ACL 2027 evaluation pasted by the user on 2026-12-20 (14-item checklist, work packages E68 to E73, conditional trees). The user authorised everything doable without further asking and asked for lenient success bars. Bars are set once, in each protocol file, before the run. A result that misses its bar is reported as measured and routed through that work package's conditional tree. Nothing is tuned after scoring.
+
+Rules for the loop. One item at a time. Tick only after checking against the stated success criterion. Protocol file first, then the run, then the results file. Never edit a frozen protocol after scoring. Disclose post hoc work. After any prose change run paper-polish then pre-submission-reviewer. Body stays at 8 pages. No colons in prose, no em-dashes, no "we do not claim" phrasing, state scope positively. Commit locally per finished item; plain pushes only, never force.
+
+## Checklist (mandated, 14 items)
+
+P0 immediately
+- [ ] C1 Add "Agreement Is Not Truth" (EMNLP 2026 Main, Kim, Lee, Lee; 2026.emnlp-main.631) to the literature and novelty audit
+- [x] C2 (2026-12-20, E31b: .649 [.632,.666] versus .555 [.523,.586] on overridden pairs; paper text pending in C14) Report the E31 decision-relevant AUROC (overridden pairs) alongside the broader AUROC
+- [ ] C3 Complete remaining micro/macro, bootstrap and split-overlap audits
+- [ ] C4 Verify bibliography, responsible NLP checklist and actual compute usage
+
+P0 cached experiments
+- [x] C5 (run 2026-12-20, e68_results.md) E68A matched small/frontier pool comparison on shared questions
+- [x] C6 (run 2026-12-20; S1 as written not met, S2 and S3 met, see e68_results.md) E68B failure-regime map under capability and diversity controls
+- [x] C7 (run 2026-12-20 plus validation; E69-a/b/c not met, see e69_results.md) E69 diagnosis-guided intervention versus calibration-accuracy selection
+
+P0 language validity
+- [ ] C8 E70A semantic answer clusters, independently validated
+- [ ] C9 E70B fresh multilingual free-form evaluation
+
+P1 conditional
+- [ ] C10 E71 answer-selecting versus generative aggregation with matched controls
+- [ ] C11 E72 incremental information sets at matched cost
+
+P1 confirmation
+- [ ] C12 Freeze the strongest new hypothesis, compute statistical power
+- [ ] C13 E73 independent prospective confirmation
+
+P0 submission
+- [ ] C14 Restructure and independently review the revised manuscript
+
+## Work packages and success criteria (verbatim targets, lenient reading allowed only where the roadmap says "at least one of")
+
+E68 (C5, C6). Matched-pool frontier comparison on the four shared LLMRouterBench datasets, matching questions, pool size and ensemble size. Factorial controlled ensembles (size 3/5/8; pool size 10/20/40/full; capability band; capability imbalance low/med/high; family diversity; joint error dependence; aggregators plurality, calibrated weighting, probability averaging, stacker). Measure pool absence, selection omission, suppression, conditional retention given a correct selected answer, net accuracy, recovery and destruction. Success: at least two distinct reproducible failure regimes; differences persist after capability matching; a prespecified model predicts retention or suppression on held-out datasets or model families better than accuracy-only prediction. Tree: yes, build a quantitative regime model and test transfer; partial, find what explains the interaction and limit the claim; no, reframe as capability confounding.
+
+E69 (C7). Diagnosis-guided intervention selection from calibration statistics only. Dominant bottleneck maps to intervention (pool absence expand pool; selection omission complementarity-aware selection; suppression change aggregator; mixed joint). Comparators: always expand, always strongest model, always coverage, always weighted aggregation, random, calibration-accuracy-best, KPES-guided, oracle (upper bound only). Metric: intervention regret. Success, at least one of: regret down at least 20 percent relative to calibration-accuracy selection with positive interval; at least +1 pp over the strongest deployable comparator at matched cost; non-inferior accuracy at lower measured cost. Tree: strong gain freeze and validate on unseen pools; weak gain split by regime; cost gain only reframe as efficient allocation; no gain report diagnostics only.
+
+E70 (C8, C9). E70A compare exact-string, normalised, automatically clustered semantic, human-validated semantic and gold-assisted oracle plurality, with no gold labels in the deployable clustering. E70B fresh free-form multilingual set of 500 to 1,000 questions, 8 to 12 languages or regions, 5 to 8 models from at least three families, two annotators with adjudication. E70C split suppression into fragmentation, genuine outvoting and tie-break loss. Success: nontrivial genuine suppression after clustering; adequate annotation reliability with uncertainty from ambiguous answers; replication on independent questions. Tree as in the roadmap.
+
+E71 (C10). Extended accounting 1 - Acc = A + O + S - G. Compare plurality, calibrated voting, semantic voting, LLM judge restricted to selecting, LLM aggregator allowed to generate, same aggregator answering directly, duplicate-candidate and single-candidate controls.
+
+E72 (C11). Information sets I0 to I5 plus oracle; AUROC on single-correct and disagreement populations, calibrated override-rate matched metrics, recovery and destruction, net gain over probability averaging, headroom captured, incremental cost. Success: at least 15 to 20 percent of headroom, or at least +1 pp over the strongest same-information baseline with an interval excluding zero, surviving the stronger-standalone-model control.
+
+E73 (C12, C13). Fresh frozen confirmation. Freeze hypothesis, pool and checkpoints, selector and aggregator, semantic matching, calibration set, primary endpoint, budget and comparator, minimum effect, analysis, secondary outcomes with multiplicity correction. Recompute the sample size for the actual endpoint (reference: about 3,300 items for +2 pp, about 13,200 for +1 pp). Do not reuse E48 or E49 as untouched confirmation data.
+
+## Manuscript restructuring (C14)
+Abstract leads with diagnosis plus the strongest new validated result; introduction emphasises intervention allocation; framework gains the generative extension if E71 completes; setup gains matched-capability, matched-cost and semantic controls; error decomposition gains E68; selection and aggregation gain E69 and compress the selector comparisons; identification gains E72 and the decision-relevant AUROC; reliability and validity promote E70; most of the anchor cascade moves to the appendix; related work adds Agreement Is Not Truth and sharper competitor contrasts (ARBITER, diversity audit, gain-source, LLMRouterBench); discussion states when each intervention is warranted.
+
+## Log
+- 2026-12-20 tracker created.
+- 2026-12-20 E31b, E68, E69 run and written up (e68_results.md, e69_results.md). E69 criteria not met; reported per the no-gain branch.
