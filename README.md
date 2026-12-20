@@ -51,6 +51,10 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | E69 diagnosis-guided intervention (v4) | `e69_diagnosis_intervention.py` | `e69_diagnosis_intervention*.json`, `reports/upgrade_v4/e69_results.md` |
 | E70A semantic re-aggregation (v4) | `e70a_semantic_reaggregation.py` | `e70a_semantic_reaggregation.json`, `reports/upgrade_v4/e70a_results.md` |
 | E72 information sets, cached features (v4) | `e72_information_sets.py` | `e72_information_sets.json`, `reports/upgrade_v4/e72_results.md` |
+| E74 action table, tournament, incremental value, stage-action map, cost (v4) | `e74_action_table.py`, `e74_analysis.py` | `e74_action_table.json`, `e74_analysis.json`, `reports/upgrade_v4/e74_results.md` |
+| E75 calibration-size reliability (v4) | `e75_calibration_size.py` | `e75_calibration_size.json` |
+| E76 nested information-set ladder (v4) | `e76_nested_ladder.py` | `e76_nested_ladder.json` |
+| E77 regime-model baselines and denominator stress (v4) | `e77_regime_baselines.py` | `e77_regime_baselines.json` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |
 | E67 BLEnD error split under original vs corrected scoring | `e67_blend_scoring_table.py` | `e67_blend_scoring_table.json` |
 | E12 BLEnD preregistered confirmation | `e12_blend_manifest.py`, `e12_blend_score.py`, `e12_blend_analysis.py` | `e12_blend_analysis_test_primary.json` |

@@ -23,4 +23,8 @@ Known protocol deviations: `reports/protocol_deviations.md` (D1 token check waiv
 - Diagnosis-guided intervention. +1.6 pp over the status quo, no gain over calibration-accuracy selection or always-expand, criteria E69-a to c not met (e69_results.md). Appendix K.
 - Semantic re-aggregation. Automatic clusters recover 14 percent of the exact-to-oracle gap, suppression stays 24 to 32 percent of error (e70a_results.md). Appendix K.
 - Information sets. No incremental gain beyond the stacker probabilities, best +0.10 pp [-0.33, +0.53] (e72_results.md). Section 7, Appendix K.
+- Nested ladder (E76). With E31 inner and outer folds no information set beats the stacker (differences -0.35 to -0.02 pp, intervals include 0), headroom captured 5 to 7% (e74_results.md). Appendix K.
+- Action choice (E74). Diagnosis rule +1.61 pp over status quo, -0.52 pp [-0.68, -0.38] against calibration-accuracy selection, about 49% fewer calibration outputs. Stage shares add no value over capability features for choosing an action. Only suppression to weighted voting replicates (4 of 6 cells). Discussion, Appendix K.
+- Calibration size (E75). About 500 labels give stage-rate errors of 0.4 to 1.4 pp and 88 to 100% dominant-stage accuracy at a gap of 3 pp or more. Appendix K.
+- Regime baselines (E77). The E68 regime model is within 1% of the best baseline on HELM and LRB flagship and 17 to 42% worse on LRB small and CulturalBench. Appendix K.
 - Not run. E70B (needs two new annotators and fresh outputs), E71 (generative aggregation needs new human labels for generated answers), E73 (fresh data of 7,000 or more items, plan frozen in e73_frozen_plan.md).
