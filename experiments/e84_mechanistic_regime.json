@@ -1,0 +1,61 @@
+{
+ "n": 33035,
+ "lobo_mae": {
+  "helm_mmlu": {
+   "mean_only": 0.04201802999159245,
+   "accuracy_only": 0.023172387044887128,
+   "regime_model": 0.023011016486490964,
+   "strong_linear": 0.02926315727943429,
+   "mechanistic": 0.014604444924192508,
+   "mechanistic_plus_capability": 0.02554054286608717,
+   "plugin_only": 0.005362951725469517,
+   "plugin_plus_mechanistic": 0.0063993682135925,
+   "strong_gb": 0.02830188575317635,
+   "strongest_e77_baseline": 0.023172387044887128,
+   "mechanistic_vs_baseline_pct": 36.97479290371638,
+   "mechanistic_plus_capability_vs_baseline_pct": -10.219731858494763
+  },
+  "lrb_small": {
+   "mean_only": 0.052484934789015336,
+   "accuracy_only": 0.027566361306281276,
+   "regime_model": 0.03904530523097047,
+   "strong_linear": 0.03988417172620373,
+   "mechanistic": 0.03403545650107253,
+   "mechanistic_plus_capability": 0.03815997000699593,
+   "plugin_only": 0.007167105557899225,
+   "plugin_plus_mechanistic": 0.012320305188355552,
+   "strong_gb": 0.0415183529465455,
+   "strongest_e77_baseline": 0.027566361306281276,
+   "mechanistic_vs_baseline_pct": -23.467352556672783,
+   "mechanistic_plus_capability_vs_baseline_pct": -38.42947780816033
+  },
+  "lrb_flagship": {
+   "mean_only": 0.03983531457589369,
+   "accuracy_only": 0.06918233428238084,
+   "regime_model": 0.022135039241474534,
+   "strong_linear": 0.022280267082928663,
+   "mechanistic": 0.057498847947840034,
+   "mechanistic_plus_capability": 0.054910997327731345,
+   "plugin_only": 0.006844271185202065,
+   "plugin_plus_mechanistic": 0.007409536479548161,
+   "strong_gb": 0.07547414844890582,
+   "strongest_e77_baseline": 0.022280267082928663,
+   "mechanistic_vs_baseline_pct": -158.0707301839131,
+   "mechanistic_plus_capability_vs_baseline_pct": -146.45574096283895
+  },
+  "culturalbench": {
+   "mean_only": 0.05703364474293192,
+   "accuracy_only": 0.05026654935290033,
+   "regime_model": 0.04632683839297958,
+   "strong_linear": 0.05316835754610853,
+   "mechanistic": 0.050788420007414174,
+   "mechanistic_plus_capability": 0.049489204615994944,
+   "plugin_only": 0.020038400110235704,
+   "plugin_plus_mechanistic": 0.020757393599867547,
+   "strong_gb": 0.039484603776489435,
+   "strongest_e77_baseline": 0.039484603776489435,
+   "mechanistic_vs_baseline_pct": -28.628415001736563,
+   "mechanistic_plus_capability_vs_baseline_pct": -25.337979573351088
+  }
+ }
+}

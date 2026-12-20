@@ -1,0 +1,39 @@
+{
+ "helm_mmlu": {
+  "n_questions": 14042,
+  "n_models": 79,
+  "splits_disjoint_in_questions": true,
+  "splits_disjoint_in_groups": false,
+  "n_groups": 57,
+  "min_n_cal": 11233,
+  "min_n_test": 2809
+ },
+ "lrb_small": {
+  "n_questions": 14041,
+  "n_models": 20,
+  "splits_disjoint_in_questions": true,
+  "splits_disjoint_in_groups": false,
+  "n_groups": 18,
+  "min_n_cal": 11234,
+  "min_n_test": 2807
+ },
+ "lrb_flagship": {
+  "n_questions": 6992,
+  "n_models": 12,
+  "splits_disjoint_in_questions": true,
+  "splits_disjoint_in_groups": false,
+  "n_groups": 7,
+  "min_n_cal": 5593,
+  "min_n_test": 1399
+ },
+ "culturalbench": {
+  "n_questions": 1227,
+  "n_models": 10,
+  "splits_disjoint_in_questions": true,
+  "splits_disjoint_in_groups": false,
+  "n_groups": 9,
+  "min_n_cal": 982,
+  "min_n_test": 245
+ },
+ "lrb_pool_shared_questions": 1434
+}
