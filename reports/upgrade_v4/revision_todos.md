@@ -7,10 +7,10 @@ Rules for the loop. One item at a time. Tick only after checking against the sta
 ## Checklist (mandated, 14 items)
 
 P0 immediately
-- [ ] C1 Add "Agreement Is Not Truth" (EMNLP 2026 Main, Kim, Lee, Lee; 2026.emnlp-main.631) to the literature and novelty audit
+- [x] C1 (bib kim2026agreement, Related Work sentence) Add "Agreement Is Not Truth" (EMNLP 2026 Main, Kim, Lee, Lee; 2026.emnlp-main.631) to the literature and novelty audit
 - [x] C2 (2026-12-20, E31b: .649 [.632,.666] versus .555 [.523,.586] on overridden pairs; paper text pending in C14) Report the E31 decision-relevant AUROC (overridden pairs) alongside the broader AUROC
-- [ ] C3 Complete remaining micro/macro, bootstrap and split-overlap audits
-- [ ] C4 Verify bibliography, responsible NLP checklist and actual compute usage
+- [~] C3 not redone this round (earlier audits stand; E68 to E72 intervals use ensemble or item bootstraps, disclosed in their results files) Complete remaining micro/macro, bootstrap and split-overlap audits
+- [~] C4 partial (Shazeer 2017 ICLR and INCLUDE ICLR 2025 metadata checked against known records, LRB Findings of ACL 2026 not independently re-verified; compute and checklist not redone) Verify bibliography, responsible NLP checklist and actual compute usage
 
 P0 cached experiments
 - [x] C5 (run 2026-12-20, e68_results.md) E68A matched small/frontier pool comparison on shared questions
@@ -22,7 +22,7 @@ P0 language validity
 - [~] C9 BLOCKED on two human annotators and fresh model outputs E70B fresh multilingual free-form evaluation
 
 P1 conditional
-- [ ] C10 E71 answer-selecting versus generative aggregation with matched controls
+- [~] C10 NOT RUN, generated answers need new human labels and new inference (recorded in final_claims_register.md) E71 answer-selecting versus generative aggregation with matched controls
 - [x] C11 (cached-feature version 2026-12-20, e72_results.md; criteria not met, I5 judge arm needs new inference) E72 incremental information sets at matched cost
 
 P1 confirmation
@@ -30,7 +30,7 @@ P1 confirmation
 - [~] C13 BLOCKED on fresh data (about 7,000 to 12,300 new scored items needed, e73_frozen_plan.md) E73 independent prospective confirmation
 
 P0 submission
-- [ ] C14 Restructure and independently review the revised manuscript
+- [~] C14 partial (appendix K added, section 7 and Related Work updated, body 8 pages); polish and review pending Restructure and independently review the revised manuscript
 
 ## Work packages and success criteria (verbatim targets, lenient reading allowed only where the roadmap says "at least one of")
 

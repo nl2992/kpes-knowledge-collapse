@@ -16,3 +16,11 @@ Each row: claim, status, evidence file, scope limit. Status: supported / narrow 
 
 Not claimed: cultural homogenisation, cross-lingual behaviour, larger models, causal effects of selection, execution-verified code suppression.
 Known protocol deviations: `reports/protocol_deviations.md` (D1 token check waived; E14 uses 5 models, not the 8 planned).
+
+## v4 additions (2026-12-20, post hoc on cached outputs unless stated)
+- Decision-relevant AUROC. Stacker AUROC is .649 (.632 to .666) on 4,327 single-correct pairs and .555 (.523 to .586) on the 1,249 pairs it overrides (e31b_decision_auroc.json). Paper section 7.
+- Regime map. Imbalance effect on retention is positive within accuracy bins, regime model beats accuracy-only in 3 of 4 leave-one-benchmark-out tests and 10 of 10 leave-one-family-out tests on HELM (e68_results.md). The protocol criterion S1 (retention lower with imbalance by at least .03) was not met. Paper appendix K.
+- Diagnosis-guided intervention. +1.6 pp over the status quo, no gain over calibration-accuracy selection or always-expand, criteria E69-a to c not met (e69_results.md). Appendix K.
+- Semantic re-aggregation. Automatic clusters recover 14 percent of the exact-to-oracle gap, suppression stays 24 to 32 percent of error (e70a_results.md). Appendix K.
+- Information sets. No incremental gain beyond the stacker probabilities, best +0.10 pp [-0.33, +0.53] (e72_results.md). Section 7, Appendix K.
+- Not run. E70B (needs two new annotators and fresh outputs), E71 (generative aggregation needs new human labels for generated answers), E73 (fresh data of 7,000 or more items, plan frozen in e73_frozen_plan.md).

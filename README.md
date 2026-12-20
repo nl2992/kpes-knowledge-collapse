@@ -46,6 +46,11 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | E2 / E4 selection, minimax | `e02_e04_selection.py`, `e04_*.py` | `e02_summary*.json`, `e04_summary*.json` |
 | E5 calibration size | `e05_ncal.py` | `e05_summary*.json` |
 | E31 identification diagnosis (INCLUDE, retrospective development analysis) | `e31_diagnose.py` | `e31_diagnosis.json`, `e31_pairs.npz` |
+| E31b decision-relevant AUROC (overridden pairs .555) | `e31b_decision_auroc.py` | `e31b_decision_auroc.json` |
+| E68 regime map, E68A matched pools (v4) | `e68_regime_map.py` | `e68_regime_map.json`, `reports/upgrade_v4/e68_results.md` |
+| E69 diagnosis-guided intervention (v4) | `e69_diagnosis_intervention.py` | `e69_diagnosis_intervention*.json`, `reports/upgrade_v4/e69_results.md` |
+| E70A semantic re-aggregation (v4) | `e70a_semantic_reaggregation.py` | `e70a_semantic_reaggregation.json`, `reports/upgrade_v4/e70a_results.md` |
+| E72 information sets, cached features (v4) | `e72_information_sets.py` | `e72_information_sets.json`, `reports/upgrade_v4/e72_results.md` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |
 | E67 BLEnD error split under original vs corrected scoring | `e67_blend_scoring_table.py` | `e67_blend_scoring_table.json` |
 | E12 BLEnD preregistered confirmation | `e12_blend_manifest.py`, `e12_blend_score.py`, `e12_blend_analysis.py` | `e12_blend_analysis_test_primary.json` |
