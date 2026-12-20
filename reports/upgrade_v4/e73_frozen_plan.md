@@ -1,0 +1,7 @@
+# E73 frozen plan and power (written 2026-12-20; not run)
+
+Strongest hypothesis surviving E68 to E72 (frozen). In a pool where pool absence is under half of error, replacing always-expand by the diagnosis rule "expand if the calibration pool-absence share is at least 0.50, otherwise subject-competence weighted voting" does not lose more than 0.5 pp to calibration-accuracy selection at one calibration evaluation instead of four (non-inferiority), and gains at least 1.5 pp over the status quo ensemble.
+Endpoint. Test accuracy on a fresh, never scored benchmark with an independent calibration split. Comparator calibration-accuracy selection (four evaluations). Margin 0.5 pp.
+Not reusable. E48 and E49 were consumed as prospective confirmations and are not reused as untouched data.
+Power. The INCLUDE item bootstrap gives a standard error of 0.42 pp for a net gain at n=8,900, so the per-item standard deviation of the paired gain is about 40 pp. Detecting +1 pp at 80 percent power with two-sided alpha .05 needs about 12,300 items. Detecting +2 pp needs about 3,100. For the non-inferiority margin of 0.5 pp with a true difference of 0, the paired standard deviation (about 15 pp for two similar ensembles on E69 scenarios) requires about (2.8 x 15 / 0.5)^2, roughly 7,000 items.
+Status. The sample sizes exceed what can be freshly scored here (new model outputs for 7,000 or more held-out items across a pool of at least 12 models). C13 is blocked on new data collection. The plan above is the frozen pre-registration for it.

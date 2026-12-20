@@ -19,15 +19,15 @@ P0 cached experiments
 
 P0 language validity
 - [x] C8 (run 2026-12-20, e70a_results.md; E70A-a not met, E70A-b met) E70A semantic answer clusters, independently validated
-- [ ] C9 E70B fresh multilingual free-form evaluation
+- [~] C9 BLOCKED on two human annotators and fresh model outputs E70B fresh multilingual free-form evaluation
 
 P1 conditional
 - [ ] C10 E71 answer-selecting versus generative aggregation with matched controls
-- [ ] C11 E72 incremental information sets at matched cost
+- [x] C11 (cached-feature version 2026-12-20, e72_results.md; criteria not met, I5 judge arm needs new inference) E72 incremental information sets at matched cost
 
 P1 confirmation
-- [ ] C12 Freeze the strongest new hypothesis, compute statistical power
-- [ ] C13 E73 independent prospective confirmation
+- [x] C12 (frozen in e73_frozen_plan.md) Freeze the strongest new hypothesis, compute statistical power
+- [~] C13 BLOCKED on fresh data (about 7,000 to 12,300 new scored items needed, e73_frozen_plan.md) E73 independent prospective confirmation
 
 P0 submission
 - [ ] C14 Restructure and independently review the revised manuscript
@@ -53,3 +53,4 @@ Abstract leads with diagnosis plus the strongest new validated result; introduct
 - 2026-12-20 tracker created.
 - 2026-12-20 E31b, E68, E69 run and written up (e68_results.md, e69_results.md). E69 criteria not met; reported per the no-gain branch.
 - 2026-12-20 E70A run (semantic reaggregation): V2 recovers 14 percent of the exact-to-oracle gap; suppression stays 24 to 32 percent of error.
+- 2026-12-20 E72 cached version run (no incremental information); E73 plan and power frozen; C9 and C13 recorded as blocked on human or data resources.
