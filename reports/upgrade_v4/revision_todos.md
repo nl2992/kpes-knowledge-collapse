@@ -18,7 +18,7 @@ P0 cached experiments
 - [x] C7 (run 2026-12-20 plus validation; E69-a/b/c not met, see e69_results.md) E69 diagnosis-guided intervention versus calibration-accuracy selection
 
 P0 language validity
-- [ ] C8 E70A semantic answer clusters, independently validated
+- [x] C8 (run 2026-12-20, e70a_results.md; E70A-a not met, E70A-b met) E70A semantic answer clusters, independently validated
 - [ ] C9 E70B fresh multilingual free-form evaluation
 
 P1 conditional
@@ -52,3 +52,4 @@ Abstract leads with diagnosis plus the strongest new validated result; introduct
 ## Log
 - 2026-12-20 tracker created.
 - 2026-12-20 E31b, E68, E69 run and written up (e68_results.md, e69_results.md). E69 criteria not met; reported per the no-gain branch.
+- 2026-12-20 E70A run (semantic reaggregation): V2 recovers 14 percent of the exact-to-oracle gap; suppression stays 24 to 32 percent of error.
