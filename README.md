@@ -57,6 +57,8 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | E77 regime-model baselines and denominator stress (v4) | `e77_regime_baselines.py` | `e77_regime_baselines.json` |
 | E75b separated-sample calibration reliability (v4) | `e75b_calibration_size_separated.py` | `e75b_calibration_size_separated.json` |
 | E78 question-disjoint policy evaluation (v4) | `e78_disjoint_policy_eval.py` | `e78_disjoint_policy_eval.json` |
+| E79 question and group bootstrap of the tournament (v4) | `e79_question_bootstrap.py` | `e79_question_bootstrap.json` |
+| E80 wrong-answer collision counterfactual (v4) | `e80_collision_counterfactual.py` | `e80_collision_counterfactual.json`, `reports/upgrade_v4/e80_protocol.md` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |
 | E67 BLEnD error split under original vs corrected scoring | `e67_blend_scoring_table.py` | `e67_blend_scoring_table.json` |
 | E12 BLEnD preregistered confirmation | `e12_blend_manifest.py`, `e12_blend_score.py`, `e12_blend_analysis.py` | `e12_blend_analysis_test_primary.json` |

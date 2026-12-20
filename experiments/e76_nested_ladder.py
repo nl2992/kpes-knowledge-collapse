@@ -57,6 +57,12 @@ def main():
     for a in arms:
         n_ = net(a, al); res["arms"][a] = {"net_gain_pct_items": float(n_), "ci": ci(bs[a]), "minus_stacker": float(n_ - net("stacker", al)), "minus_stacker_ci": ci(bd[a]),
                                          "headroom_captured": float(n_ / oracle), "override_rate": float(dec[a].mean())}
+    lang = df.language.values[item]; ul = np.unique(lang); wl = {l: np.flatnonzero(lang == l) for l in ul}; r3 = np.random.default_rng(761); lb = {a: [] for a in arms}; ld = {a: [] for a in arms}
+    for _ in range(B):
+        idx = np.concatenate([wl[l] for l in r3.choice(ul, len(ul))])
+        for a in arms: lb[a].append(net(a, idx))
+        for a in arms: ld[a].append(lb[a][-1] - lb["stacker"][-1])
+    for a in arms: res["arms"][a]["language_cluster_ci"] = ci(lb[a]); res["arms"][a]["minus_stacker_language_cluster_ci"] = ci(ld[a])
     json.dump(res, open(HERE / "e76_nested_ladder.json", "w"), indent=1); print(json.dumps(res, indent=1))
 
 
