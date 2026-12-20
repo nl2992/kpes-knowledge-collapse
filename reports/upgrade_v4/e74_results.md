@@ -3,10 +3,10 @@
 Scripts: `experiments/e74_action_table.py`, `e74_analysis.py`, `e75_calibration_size.py`, `e76_nested_ladder.py`, `e77_regime_baselines.py`. Outputs: `e74_action_table.json`, `e74_analysis.json`, `e75_calibration_size.json`, `e76_nested_ladder.json`, `e77_regime_baselines.json`. All intervals are 95% percentile bootstraps clustered by benchmark, k and split seed (scenarios share questions across pools, so intervals are optimistic).
 
 ## E74-8 corrected tournament (900 scenarios, calibration-only tie-breaks)
-Mean test accuracy: calibration-accuracy selection 79.99, always expand 79.52, diagnosis rule v2 79.47, always weighted aggregation 79.12, random action 78.65, status quo 77.86, strongest single model 77.73, oracle 80.11.
+Mean test accuracy (percent): calibration-accuracy selection 79.99, always expand 79.52, diagnosis rule v2 79.47, always weighted aggregation 79.12, random action 78.65, status quo 77.86, best initial-pool single model 77.73, oracle 80.11.
 - v2 minus calibration-accuracy selection: -0.52 pp [-0.68, -0.38]. Regret reduction against calibration-accuracy selection: -447% (v2 regret 0.64 pp, calibration-accuracy 0.12 pp).
 - v2 minus strongest fixed policy (always expand): -0.05 pp [-0.28, +0.15].
-- v2 minus status quo: +1.61 pp [+1.35, +1.88]. v2 minus strongest single model: +1.74 pp [+1.44, +2.04].
+- v2 minus status quo: +1.61 pp [+1.35, +1.88]. v2 minus the best initial-pool single model (the calibration-best model inside the initial half-pool, not the best full-pool model): +1.74 pp [+1.44, +2.04].
 - Criterion (regret reduction of at least 20% with a positive interval, or at least +1 pp over the strongest matched-cost comparator) not met. v2 beats the status quo and the single-model baseline and ties the best fixed policy.
 - v2 never chooses expansion on HELM, LRB small and CulturalBench and always chooses it on LRB flagship, so on these data the rule acts as a benchmark-level switch.
 
@@ -50,3 +50,9 @@ Net gain over plurality, percent of items [95% CI], and difference from the E31 
 3. The cost advantage of the rule is real (about half of the calibration outputs) but is reproduced by a benchmark-level default and costs 0.5 pp against calibration-accuracy selection.
 4. The nested information ladder (E76) removes the nesting caveat on E72 and confirms its null result.
 5. The regime model does not beat stronger capability baselines on unseen benchmarks (E77).
+
+## Addendum after ARIS round 5 (E75b, E78 and scope notes)
+- Cost wording. The 49% figure is a count of calibration member responses required under the stated acquisition model (the expanded pool is scored only when the rule expands). It is not measured generation, labelling or monetary cost, and the CPU timings exclude accuracy computation and the fitting of the chosen aggregator.
+- Protocol deviations. The feature table includes `base_cal_acc`, which is outside the capability set listed in the protocol; E78 repeats the incremental-value test without it. E75 used 10 draws, not 20; E75b uses 20 draws.
+- E75b (selection on one half of the calibration split, stages estimated on a disjoint sample of the other half, 20 draws, benchmark-default baseline). At 500 labels the median stage-rate error is 0.3 to 1.4 pp (0.8 to 1.3 pp at 250 for CulturalBench, whose separated diagnosis half is under 500 items). Dominant-stage accuracy among scenarios with a true gap of at least 3 pp is .98 (HELM k=5), .82 and .91 (LRB small k=3, 5), 1.0 (LRB flagship) and .97 at 250 (CulturalBench). A benchmark-level default (the modal dominant stage of the benchmark) is correct in 100% of those scenarios in every cell, so dominant-stage identification adds nothing over a default here. HELM k=3 has no scenario with a gap of 3 pp, and LRB small k=3 has 60 of 1,000 eligible draws; its unconditional accuracy is .59 at 500 labels against .72 for the default.
+- E78 (protocol capability set, no `base_cal_acc`, LRB holdouts trained without the other LRB pool, shuffled shares generated inside each partition). Regret reduction of capability plus shares over capability alone: HELM +3.9% [-3.8%, +11.4%], CulturalBench -0.7% [-2.0%, +0.5%], later seeds +0.6% [-19.1%, +14.6%], both LRB holdouts 0% (identical choices). The null result of E74-9 holds under question-disjoint training and partition-local shuffles.

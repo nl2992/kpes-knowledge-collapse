@@ -55,6 +55,8 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | E75 calibration-size reliability (v4) | `e75_calibration_size.py` | `e75_calibration_size.json` |
 | E76 nested information-set ladder (v4) | `e76_nested_ladder.py` | `e76_nested_ladder.json` |
 | E77 regime-model baselines and denominator stress (v4) | `e77_regime_baselines.py` | `e77_regime_baselines.json` |
+| E75b separated-sample calibration reliability (v4) | `e75b_calibration_size_separated.py` | `e75b_calibration_size_separated.json` |
+| E78 question-disjoint policy evaluation (v4) | `e78_disjoint_policy_eval.py` | `e78_disjoint_policy_eval.json` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |
 | E67 BLEnD error split under original vs corrected scoring | `e67_blend_scoring_table.py` | `e67_blend_scoring_table.json` |
 | E12 BLEnD preregistered confirmation | `e12_blend_manifest.py`, `e12_blend_score.py`, `e12_blend_analysis.py` | `e12_blend_analysis_test_primary.json` |

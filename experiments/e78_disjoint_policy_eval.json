@@ -1,0 +1,117 @@
+{
+ "hold_out_helm_mmlu": {
+  "n_train": 600,
+  "n_test": 300,
+  "mean_regret": {
+   "C": 0.006243028361219891,
+   "C+D": 0.006000949329536017,
+   "C+D shuffled inside partitions": 0.0028764684941260284
+  },
+  "regret_reduction_CD_vs_C": [
+   0.03877589811822868,
+   [
+    -0.03770931637720193,
+    0.11415798662941609
+   ]
+  ],
+  "regret_reduction_CD_vs_shuffled": [
+   -1.0862211221122084,
+   [
+    -1.3338113694721114,
+    -0.8313854694706995
+   ]
+  ]
+ },
+ "hold_out_lrb_small_without_other_lrb_pool": {
+  "n_train": 450,
+  "n_test": 300,
+  "mean_regret": {
+   "C": 0.013750148438427742,
+   "C+D": 0.013750148438427742,
+   "C+D shuffled inside partitions": 0.013750148438427742
+  },
+  "regret_reduction_CD_vs_C": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "regret_reduction_CD_vs_shuffled": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "hold_out_lrb_flagship_without_other_lrb_pool": {
+  "n_train": 450,
+  "n_test": 150,
+  "mean_regret": {
+   "C": 0.0019204193471527204,
+   "C+D": 0.0019204193471527204,
+   "C+D shuffled inside partitions": 0.0019204193471527204
+  },
+  "regret_reduction_CD_vs_C": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "regret_reduction_CD_vs_shuffled": [
+   0.0,
+   [
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "hold_out_culturalbench": {
+  "n_train": 750,
+  "n_test": 150,
+  "mean_regret": {
+   "C": 0.011945578231292513,
+   "C+D": 0.01202721088435374,
+   "C+D shuffled inside partitions": 0.011363265306122451
+  },
+  "regret_reduction_CD_vs_C": [
+   -0.006833712984054774,
+   [
+    -0.02009874947786141,
+    0.005154972162284321
+   ]
+  ],
+  "regret_reduction_CD_vs_shuffled": [
+   -0.058429118773946076,
+   [
+    -0.09628833457292746,
+    -0.017377372479595764
+   ]
+  ]
+ },
+ "seeds_0_14_to_20_24": {
+  "n_train": 600,
+  "n_test": 300,
+  "mean_regret": {
+   "C": 0.0025324814062277433,
+   "C+D": 0.0025163304050066456,
+   "C+D shuffled inside partitions": 0.002531800137928504
+  },
+  "regret_reduction_CD_vs_C": [
+   0.006377539902713614,
+   [
+    -0.1911527814496342,
+    0.1456504053596963
+   ]
+  ],
+  "regret_reduction_CD_vs_shuffled": [
+   0.006110171450782631,
+   [
+    -0.12473485667338956,
+    0.1384377803858761
+   ]
+  ]
+ }
+}
