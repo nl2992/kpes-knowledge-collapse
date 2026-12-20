@@ -16,3 +16,5 @@ Pool-absence share versus gain of pool expansion over the status quo: +0.17 / +0
 
 ## Tree branch
 "No gain over the strongest deployable comparator." The diagnosis is not promoted as a selection method. It is reported as a cheap screen (one calibration evaluation instead of four) that avoids the harmful intervention and improves on the status quo, with the association results above as the diagnostic evidence.
+
+Correction (ARIS round 4). The first run used test labels to rank members for plurality tie-breaks. All numbers were recomputed with calibration-only rankings. Changes are under 0.1 pp (v2 minus calibration-accuracy selection -0.37 [-0.48, -0.28] and -0.61 [-0.89, -0.37]; v2 minus status quo +1.67 and +1.64; v2 minus always expand +0.11 and -0.09). Criteria outcomes are unchanged. Cost 'one versus four' is a candidate-policy-evaluation proxy.

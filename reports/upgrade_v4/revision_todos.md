@@ -18,7 +18,7 @@ P0 cached experiments
 - [x] C7 (run 2026-12-20 plus validation; E69-a/b/c not met, see e69_results.md) E69 diagnosis-guided intervention versus calibration-accuracy selection
 
 P0 language validity
-- [x] C8 (run 2026-12-20, e70a_results.md; E70A-a not met, E70A-b met) E70A semantic answer clusters, independently validated
+- [x] C8 (run 2026-12-20, e70a_results.md; E70A-a not met, E70A-b met) E70A lexical answer clusters (the human groups added no merges, so semantic validation is open)
 - [~] C9 BLOCKED on two human annotators and fresh model outputs E70B fresh multilingual free-form evaluation
 
 P1 conditional

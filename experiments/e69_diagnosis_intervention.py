@@ -20,9 +20,9 @@ def sub(b, idx):
     return Bench(b.E[:, idx], b.codes[:, idx], b.gold, b.g, b.group_names, [b.models[i] for i in idx], b.invalid)
 
 
-def plurality_acc(b, S):
-    acc = 1.0 - b.E.mean(0)
-    return vote_correct(b, S, acc)
+def plurality_acc(b, S, rank_acc):
+    """rank_acc must come from calibration data (it breaks voting ties); ARIS round 4 found the first version used b's own labels."""
+    return vote_correct(b, S, rank_acc)
 
 
 def weighted_acc(cal, test, S):
@@ -39,7 +39,8 @@ def run(name, k, seed, init):
     S_top = list(topk_accuracy(C_i, k)); S_cov = list(greedy_coverage(C_i, k)); S_exp = list(topk_accuracy(C_f, k))
     # diagnosis of the base ensemble on calibration
     pool_cov = (cal_i.E == 0).any(1); cov = (cal_i.E[:, S_top] == 0).any(1)
-    acc_base = plurality_acc(cal_i, S_top).mean(); err = 1 - acc_base
+    acc_cal_i, acc_cal_f = 1.0 - cal_i.E.mean(0), 1.0 - cal.E.mean(0)
+    acc_base = plurality_acc(cal_i, S_top, acc_cal_i).mean(); err = 1 - acc_base
     pa, so, su = 1 - pool_cov.mean(), pool_cov.mean() - cov.mean(), cov.mean() - acc_base
     sh = np.array([pa, so, su]) / err if err > 0 else np.zeros(3)
     if sh[0] >= 0.50: kpes = "expand"
@@ -48,15 +49,15 @@ def run(name, k, seed, init):
     else: kpes = "joint"
     kpes2 = "expand" if sh[0] >= 0.50 else "agg"
     test_acc = {
-        "expand": plurality_acc(test, S_exp).mean(),
-        "cov": plurality_acc(test_i, S_cov).mean(),
+        "expand": plurality_acc(test, S_exp, acc_cal_f).mean(),
+        "cov": plurality_acc(test_i, S_cov, acc_cal_i).mean(),
         "agg": weighted_acc(cal_i, test_i, S_top).mean(),
         "joint": weighted_acc(cal_i, test_i, S_cov).mean(),
-        "base": plurality_acc(test_i, S_top).mean(),
+        "base": plurality_acc(test_i, S_top, acc_cal_i).mean(),
         "single": 1 - test_i.E[:, int(np.argmax(1 - cal_i.E.mean(0)))].mean(),
     }
     cal_acc = {
-        "expand": plurality_acc(cal, S_exp).mean(), "cov": plurality_acc(cal_i, S_cov).mean(),
+        "expand": plurality_acc(cal, S_exp, acc_cal_f).mean(), "cov": plurality_acc(cal_i, S_cov, acc_cal_i).mean(),
         "agg": weighted_acc(cal_i, cal_i, S_top).mean(), "joint": weighted_acc(cal_i, cal_i, S_cov).mean(),
     }
     return test_acc, cal_acc, kpes, sh, kpes2

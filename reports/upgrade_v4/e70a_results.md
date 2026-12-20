@@ -16,6 +16,6 @@ Coverage is 57.5 percent in every row, so the V0 to V4 gap is 7.0 points of plur
 E70A-a (V2 recovers at least 25 percent of the gap without gold): not met (14 percent).
 E70A-b (suppression remains at least 10 percent of error after semantic aggregation): met. Even with the oracle correct class the suppression term is 24.1 percent of error (27 items), and 31.5 percent under the deployable cluster.
 
-Tree branch. String matching explains a minority of the free-form suppression term. The majority remains after meaning-level grouping, so the claim for free-form tasks is that meaning-level aggregation reduces the term modestly and leaves most of it.
+Tree branch. Lexical normalisation and clustering explain a minority of the free-form suppression term. Most of it remains under these tested groupings, which are lexical and gold-assisted bounds and not validated semantic clusters.
 
 Correction (ARIS round 3). The analysed sample is 200 items (280 is the number of annotation disagreements). V2 is a lexical cluster, and V3 adds no merges because the annotators did not group paraphrases, so neither validates semantic clustering.
