@@ -33,7 +33,7 @@ def permute(codes, E, gold, invalid):
 
 
 res = {}
-for name in BENCH:
+for name in ("helm_mmlu", "culturalbench"):        # native four-option multiple-choice benchmarks only (ARIS round 6: LRB codes are response strings, not options)
     b = load_bench(BENCH[name]); cache = {}; out = []
     for k in KSET[name]:
         for r in [x for x in tab if x["bench"] == name and x["k"] == k]:
@@ -42,7 +42,7 @@ for name in BENCH:
             cal, test = cache[r["seed"]]; init = np.array(r["init"]); ci = sub(cal, init); acc = 1 - ci.E.mean(0)
             S = list(topk_accuracy(Cal(ci), k)); S = [S[i] for i in np.argsort(-acc[S])]
             ti = sub(test, init); codes, E, gold = ti.codes[:, S], ti.E[:, S], ti.gold
-            mc = (ti.codes.max(1) <= 3) & (gold <= 3)
+            mc = (ti.codes.min(1) >= 0) & (ti.codes.max(1) <= 3) & (gold >= 0) & (gold <= 3)
             if mc.sum() < 100: continue
             codes, E, gold = codes[mc], E[mc], gold[mc]
             a0, s0 = stats(codes, E, gold, ti.invalid)
