@@ -1,6 +1,6 @@
 # E70A results (run 2026-12-20; protocol e70a_protocol.md frozen before running)
 
-Code experiments/e70a_semantic_reaggregation.py, output experiments/e70a_semantic_reaggregation.json. 280 BLEnD items, five open-weight models, adjudicated E65 labels (unsure counts as wrong), all5 ensemble, representative rule.
+Code experiments/e70a_semantic_reaggregation.py, output experiments/e70a_semantic_reaggregation.json. 200 BLEnD items, five open-weight models, adjudicated E65 labels (unsure counts as wrong), all5 ensemble, representative rule.
 
 | vote classes | classes per item | plurality % | suppressed items | suppression share of error % |
 |---|---|---|---|---|
@@ -17,3 +17,5 @@ E70A-a (V2 recovers at least 25 percent of the gap without gold): not met (14 pe
 E70A-b (suppression remains at least 10 percent of error after semantic aggregation): met. Even with the oracle correct class the suppression term is 24.1 percent of error (27 items), and 31.5 percent under the deployable cluster.
 
 Tree branch. String matching explains a minority of the free-form suppression term. The majority remains after meaning-level grouping, so the claim for free-form tasks is that meaning-level aggregation reduces the term modestly and leaves most of it.
+
+Correction (ARIS round 3). The analysed sample is 200 items (280 is the number of annotation disagreements). V2 is a lexical cluster, and V3 adds no merges because the annotators did not group paraphrases, so neither validates semantic clustering.

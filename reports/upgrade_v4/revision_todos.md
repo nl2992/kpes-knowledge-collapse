@@ -30,7 +30,7 @@ P1 confirmation
 - [~] C13 BLOCKED on fresh data (about 7,000 to 12,300 new scored items needed, e73_frozen_plan.md) E73 independent prospective confirmation
 
 P0 submission
-- [~] C14 partial (appendix K added, section 7 and Related Work updated, body 8 pages); polish and review pending Restructure and independently review the revised manuscript
+- [~] C14 partial (appendix K added, section 7 and Related Work updated, body 8 pages); polish, pre-submission review and ARIS round 3 (8/10 almost) done, fixes applied Restructure and independently review the revised manuscript
 
 ## Work packages and success criteria (verbatim targets, lenient reading allowed only where the roadmap says "at least one of")
 
@@ -54,3 +54,4 @@ Abstract leads with diagnosis plus the strongest new validated result; introduct
 - 2026-12-20 E31b, E68, E69 run and written up (e68_results.md, e69_results.md). E69 criteria not met; reported per the no-gain branch.
 - 2026-12-20 E70A run (semantic reaggregation): V2 recovers 14 percent of the exact-to-oracle gap; suppression stays 24 to 32 percent of error.
 - 2026-12-20 E72 cached version run (no incremental information); E73 plan and power frozen; C9 and C13 recorded as blocked on human or data resources.
+- 2026-12-20 ARIS round 3 scored 8/10 almost; applied the E70A sample size correction (200 items), E69 development versus validation attribution, explicit unmet-criteria wording and dependence disclosure in Appendix K.

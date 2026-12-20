@@ -34,3 +34,5 @@ Tree branch. "Partially": a reproducible regime structure exists and transfers, 
 
 ## Disclosure
 Ensembles share models and questions, so intervals over ensembles understate dependence. Sign consistency over splits and benchmarks is the main evidence. The direction in S1 was fixed before the run and is reported as unmet.
+
+Correction (ARIS round 3). CulturalBench point estimates average within-split contrasts and the printed intervals pool splits, so the two are not comparable there; the sign over splits is the evidence. HELM leave-one-benchmark-out margins are small (.0230 vs .0232) and LRB small is worse (.039 vs .028).

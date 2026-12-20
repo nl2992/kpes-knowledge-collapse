@@ -2,7 +2,7 @@
 
 Question. When free-form BLEnD answers (E54 generations, E65 human judgments) are aggregated by meaning classes instead of exact strings, how much of the suppression term is a string-matching artefact, and how much remains?
 
-Data. The 280 E65 items with five open-weight models and the adjudicated E65 labels (primary rule, unsure counts as wrong). No new model calls.
+Data. The 200 E65 items with five open-weight models and the adjudicated E65 labels (primary rule, unsure counts as wrong). No new model calls.
 
 Vote-class definitions (plurality over classes, ties to the first model in the E54 tie order, a class is correct if the answer of its highest-ordered member is correct, the representative rule; the any-member rule is reported as a sensitivity).
 V0 exact string (the E54 rule).
