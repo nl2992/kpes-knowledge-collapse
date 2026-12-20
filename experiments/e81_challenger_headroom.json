@@ -1,0 +1,20 @@
+{
+ "n_items": 8900,
+ "n_items_with_alternative": 6546,
+ "chosen_challenger_oracle_pct_items": 20.303370786516854,
+ "all_member_oracle_pct_items": 24.179775280898877,
+ "missed_fraction": 0.16031598513011147,
+ "chosen_subset_of_all": true,
+ "missed_fraction_ci_language": [
+  0.13413383663987943,
+  0.1866626755568274
+ ],
+ "missed_fraction_ci_item": [
+  0.145970184608205,
+  0.17766832862958795
+ ],
+ "interpretation_thresholds": {
+  "small": 0.1,
+  "substantial": 0.25
+ }
+}
