@@ -1,0 +1,33 @@
+{
+ "n_items": 200,
+ "n_pairs_judged": 1521,
+ "exact": {
+  "plurality_pct": 37.0,
+  "suppressed": 41,
+  "wrong": 126,
+  "suppression_share_of_error_pct": 32.53968253968254,
+  "classes_per_item": 4.315
+ },
+ "normalised": {
+  "plurality_pct": 38.5,
+  "suppressed": 38,
+  "wrong": 123,
+  "suppression_share_of_error_pct": 30.89430894308943,
+  "classes_per_item": 4.245
+ },
+ "llm_T0": {
+  "plurality_pct": 36.0,
+  "suppressed": 43,
+  "wrong": 128,
+  "suppression_share_of_error_pct": 33.59375,
+  "classes_per_item": 3.065
+ },
+ "llm_T2": {
+  "plurality_pct": 38.5,
+  "suppressed": 38,
+  "wrong": 123,
+  "suppression_share_of_error_pct": 30.89430894308943,
+  "classes_per_item": 4.095
+ },
+ "oracle_any_correct_pct": 57.49999999999999
+}

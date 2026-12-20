@@ -37,3 +37,17 @@ Suppression in percent of questions:
 | CulturalBench | .0395 | .0508 (29% higher) | .0200 |
 - Criterion (at least 10% lower MAE than the strongest baseline in three of four holdouts) not met (one of four). The lenient bar (5% in two) is not met either.
 - Retention measured directly on a separate half of the questions predicts held-out retention far better than any feature model (MAE .005 to .020). Retention is better measured on calibration questions than predicted from ensemble statistics.
+
+## E85 question-aware identification with a direct-answer control (protocol e85_protocol.md, frozen before scoring; 6,546 E31 challenger pairs, 20.3 points of headroom)
+Judge Llama-3.1-8B-Instruct (4-bit), 13,092 new passes. Net gain over plurality in percent of the 8,900 items, override thresholds fitted on the other outer language folds (floor 0):
+| arm | net gain | language-cluster 95% interval | override rate | AUROC for a positive gain |
+|---|---|---|---|---|
+| E31 stacker rule (reference) | +1.20 | [0.49, 1.96] | 26% | .65 |
+| QC question plus the two candidates | +1.46 | [0.70, 2.21] | 26% | .64 |
+| C candidates only | 0.00 (fitted threshold never overrides; fixed zero threshold −3.39) | | 0% | .51 |
+| D direct answer restricted to the two candidates (E45 logits) | +3.08 | [1.96, 4.22] | 28% | .71 |
+- QC minus stacker +0.26 [−0.58, 0.99] (language), QC minus D −1.62 [−2.39, −0.85], QC minus C +1.46 [0.70, 2.21], D minus stacker +1.88 [0.59, 2.95].
+- Frozen criteria: success (QC at least 1 pp above the stacker with a positive interval over D) not met; the lenient reading (QC at least 0.5 pp above the stacker and level with D) not met (+0.26 and below D). Reading: the candidates-only control carries no signal, so the judge does use the question, but the question-aware pairwise comparison is no better than the stacker and clearly worse than letting the same model answer directly. The recoverable gain in this setting comes from a stronger model, not from identifying the correct minority answer with a better comparison. Llama-8B alone is not cost matched to the 3B members, so D is a stronger-model reference and not a deployable gain over the ensemble.
+
+## E87 model-based answer equivalence on the 200 BLEnD free-form items (post hoc extension of E70A, no new bar frozen)
+Llama-3.1-8B judged 1,521 pairs of distinct normalised answers to the same question (question text shown); clusters are connected components of "equivalent" pairs; correctness labels are the E65 human labels. Plurality accuracy over the five members: exact 37.0%, normalised 38.5%, LLM equivalence at logit margin 0: 36.0% (3.07 classes per item, so it merges wrong answers with correct ones), margin above 2: 38.5% (identical to normalisation). Suppressed questions 41, 38, 43 and 38. No model-based setting beats normalisation, and the loose setting loses accuracy, so a deployable judge from this model does not recover the human-grouped gap (E70A). Not a test of a stronger judge.
