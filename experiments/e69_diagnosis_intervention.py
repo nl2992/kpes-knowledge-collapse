@@ -118,6 +118,7 @@ def main(seed_base=0, tag="", rule="v1"):
                                  "oracle_choice_counts": {a: int(sum(r["oracle_choice"] == a for r, mm in zip(rows, m) if mm)) for a in ACTIONS},
                                  "kpes_hits_oracle": float(np.mean([r["kpes_choice"] == r["oracle_choice"] for r, mm in zip(rows, m) if mm]))}
     out["per_benchmark"] = per
+    out["rows"] = rows
     by_reg = {}
     for a in ACTIONS:
         m = np.array([r["kpes_choice"] == a for r in rows])

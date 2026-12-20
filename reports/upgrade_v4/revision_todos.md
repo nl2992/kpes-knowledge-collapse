@@ -55,3 +55,4 @@ Abstract leads with diagnosis plus the strongest new validated result; introduct
 - 2026-12-20 E70A run (semantic reaggregation): V2 recovers 14 percent of the exact-to-oracle gap; suppression stays 24 to 32 percent of error.
 - 2026-12-20 E72 cached version run (no incremental information); E73 plan and power frozen; C9 and C13 recorded as blocked on human or data resources.
 - 2026-12-20 ARIS round 3 scored 8/10 almost; applied the E70A sample size correction (200 items), E69 development versus validation attribution, explicit unmet-criteria wording and dependence disclosure in Appendix K.
+- 2026-12-20 E69b recalibrated rule: tau stays 0.50, size-specific rule is non-inferior to calibration-accuracy selection (E69-c met), E69-a and E69-b not met (e69b_results.md).
