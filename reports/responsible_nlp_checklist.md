@@ -16,10 +16,12 @@
 | Qwen2.5-1.5B-Instruct, Qwen3-1.7B | Apache-2.0 | verified (HF card YAML, 2026-12-08) |
 | Phi-4-mini-instruct | MIT | verified (HF card YAML and body, 2026-12-08) |
 | HELM code | Apache-2.0 | verified (LICENSE file, 2026-12-08) |
+| INCLUDE (base 44) | Apache-2.0 | verified (dataset card in data/raw/include_base_44/README.md) |
+| Llama-3.1-8B-Instruct (4-bit repack) | Llama 3.1 Community License | used as anchor, member and judge for research only; weights are not redistributed; licence text not re-fetched this session |
 | HELM MMLU predictions, LLMRouterBench model outputs | follow upstream terms | data licence not stated in the code licence; outputs of commercial APIs are subject to provider terms; do not redistribute raw outputs |
 
 Software (pinned in README): Python 3.13.1, numpy 2.4.2, scipy 1.17.1, pandas 3.0.1, torch 2.6.0+cu124, transformers 4.57.1, scikit-learn 1.6.1, matplotlib 3.10.8. Model revisions are recorded in each `presentations.meta.json`.
-Remaining open: confirm the 'to confirm' rows.
+No rows remain marked 'to confirm' except the Llama licence text noted above.
 
 ## Updates 2026-12-20
 - LLMRouterBench venue verified: Findings of ACL 2026, ACL Anthology 2026.findings-acl.1881 (web search, 2026-12-20); the bib entry now carries the anthology id. Shazeer 2017 (ICLR) and INCLUDE (ICLR 2025) were checked earlier.
