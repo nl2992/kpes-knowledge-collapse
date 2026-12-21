@@ -64,3 +64,8 @@ Llama-3.1-8B (4-bit) reads the question, the options and the three members' answ
 
 ## E88 independent human grouping on the 200 BLEnD items (scored 2026-12-21)
 Annotator not an author, blind to correctness and model names, 863 answers. Plurality accuracy: exact 37.0, human groups 39.5, merge-all-correct oracle 44.0 (suppressed items 41, 36, 27). Human minus exact +2.5 points, paired item bootstrap 95% interval -0.5 to +6.0. Groups per item 3.98 (human) against 4.32 (exact). Inter-annotator agreement not measured (one annotator). Scorer `e88_score_grouping.py`, output `experiments/e88_grouping_results.json`.
+
+## ARIS round 7 items completed (2026-12-21)
+- E83 rerun excluding the four HELM questions where a response is scored correct with a letter other than the stored gold (none on CulturalBench). Suppression changes by at most 0.01 points: HELM k=3 observed 4.13, uniform 3.39, empirical 3.86; k=5 5.16, 3.86, 4.70; CulturalBench k=3 unchanged at 8.55, 6.26, 7.58. Share of the observed-to-uniform gap reproduced by the empirical redraw is now 58 to 65 percent. The unfiltered output is kept as `e83_collision_mechanism_unfiltered.json`.
+- E86 audit scope: the questions-disjoint check covers the `grouped_split` 80/20 splits only. E68 and E84 use their own 50/50 splits, which were not audited.
+- E84 `plugin_only` is a fitted linear predictor on retention measured on the separate half of the questions, so it is an upper-reference baseline and not a calibration-only rule.

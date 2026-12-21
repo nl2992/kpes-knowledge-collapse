@@ -1,11 +1,11 @@
 {
  "helm_mmlu|k3": {
   "n_scenarios": 50,
-  "suppression_pct_obs": 4.1244448504366575,
-  "suppression_pct_uniform_exact": 3.3919036964360623,
-  "suppression_pct_empirical": 3.8576449349675284,
-  "suppression_pct_permuted": 4.1244448504366575,
-  "suppression_pct_random_tie": 4.183083580485892,
+  "suppression_pct_obs": 4.125339352971924,
+  "suppression_pct_uniform_exact": 3.3926386094132006,
+  "suppression_pct_empirical": 3.8570392408422447,
+  "suppression_pct_permuted": 4.125339352971924,
+  "suppression_pct_random_tie": 4.183994635411127,
   "by_correct_supporters_pct": {
    "obs": {
     "1": 92.26382816954951,
@@ -18,7 +18,7 @@
     "3": 0.0
    },
    "empirical": {
-    "1": 86.2972818855731,
+    "1": 86.24691123360577,
     "2": 0.0,
     "3": 0.0
    }
@@ -26,11 +26,11 @@
  },
  "helm_mmlu|k5": {
   "n_scenarios": 50,
-  "suppression_pct_obs": 5.15428156137617,
-  "suppression_pct_uniform_exact": 3.8580916606760396,
-  "suppression_pct_empirical": 4.694318249354343,
-  "suppression_pct_permuted": 5.15743472711955,
-  "suppression_pct_random_tie": 5.204328610080341,
+  "suppression_pct_obs": 5.155429905640813,
+  "suppression_pct_uniform_exact": 3.8589381826887874,
+  "suppression_pct_empirical": 4.696652653301617,
+  "suppression_pct_permuted": 5.155834732402985,
+  "suppression_pct_random_tie": 5.205489176796114,
   "by_correct_supporters_pct": {
    "obs": {
     "1": 100.0,
@@ -44,7 +44,7 @@
    },
    "empirical": {
     "1": 100.0,
-    "2": 67.62854847348687,
+    "2": 67.69951794322442,
     "3": 0.0
    }
   }
@@ -53,7 +53,7 @@
   "n_scenarios": 50,
   "suppression_pct_obs": 8.546938775510204,
   "suppression_pct_uniform_exact": 6.255782312925171,
-  "suppression_pct_empirical": 7.572244897959186,
+  "suppression_pct_empirical": 7.579591836734693,
   "suppression_pct_permuted": 8.546938775510204,
   "suppression_pct_random_tie": 10.046258503401363,
   "by_correct_supporters_pct": {
@@ -68,7 +68,7 @@
     "3": 0.0
    },
    "empirical": {
-    "1": 62.09857723577235,
+    "1": 62.05792682926829,
     "2": 0.0,
     "3": 0.0
    }

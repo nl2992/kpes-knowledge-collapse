@@ -58,6 +58,15 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | E75b separated-sample calibration reliability (v4) | `e75b_calibration_size_separated.py` | `e75b_calibration_size_separated.json` |
 | E78 question-disjoint policy evaluation (v4) | `e78_disjoint_policy_eval.py` | `e78_disjoint_policy_eval.json` |
 | E79 question and group bootstrap of the tournament (v4) | `e79_question_bootstrap.py` | `e79_question_bootstrap.json` |
+| E82 coverage transitions (v4) | `e82_coverage_transition.py` | `e82_coverage_transition.json` |
+| E83 collision mechanism (v4) | `e83_collision_mechanism.py` | `e83_collision_mechanism.json` |
+| E84 mechanistic regime model (v4) | `e84_mechanistic_regime.py` | `e84_mechanistic_regime.json` |
+| E85 question-aware judge (v4) | `e85_question_aware_judge.py`, `e85_analysis.py` | `e85_analysis.json` |
+| E86 split audit (v4) | `e86_split_audit.py` | `e86_split_audit.json` |
+| E87 model-based equivalence on BLEnD (v4) | `e87_llm_equivalence.py` | `e87_llm_equivalence.json` |
+| E88 independent human grouping on BLEnD (v4) | `e88_build_grouping_task.py`, `e88_score_grouping.py` | `e88_grouping_results.json` |
+| E89 generative aggregation (v4) | `e89_generative_aggregator.py`, `e89_analysis.py` | `e89_analysis.json` |
+| E90 fresh MMLU-Pro confirmation (v4) | `e90_score.py`, `e90_build_bench.py`, `e90_analysis.py` | `e90_analysis.json` |
 | E81 challenger-generation headroom (v4) | `e81_challenger_headroom.py` | `e81_challenger_headroom.json` |
 | E80 wrong-answer collision counterfactual (v4) | `e80_collision_counterfactual.py` | `e80_collision_counterfactual.json`, `reports/upgrade_v4/e80_protocol.md` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |

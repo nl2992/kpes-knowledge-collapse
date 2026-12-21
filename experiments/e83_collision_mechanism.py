@@ -50,6 +50,8 @@ def sup(codes, E, invalid):
 res = {}
 for name in ("helm_mmlu", "culturalbench"):
     b = load_bench(BENCH[name]); cache = {}
+    multi = ((b.E == 0) & (b.codes != b.gold[:, None])).any(1)                   # questions where a response is scored correct with a letter other than the stored gold (several correct letters), excluded
+    print(name, 'questions excluded for several correct letters', int(multi.sum()), flush=True)
     allw = np.zeros((b.n, 4))                                                  # pool-wide wrong-answer frequencies per question for the empirical-distractor redraw
     for o in range(4): allw[:, o] = ((b.codes == o) & (b.E != 0)).sum(1)
     for k in sorted({r["k"] for r in tab if r["bench"] == name}):
@@ -60,7 +62,7 @@ for name in ("helm_mmlu", "culturalbench"):
             cal, test, ic = cache[r["seed"]]; init = np.array(r["init"]); ci = sub(cal, init); acc = 1 - ci.E.mean(0)
             S = list(topk_accuracy(Cal(ci), k)); S = [S[i] for i in np.argsort(-acc[S])]
             ti = sub(test, init); codes, E, gold = ti.codes[:, S], ti.E[:, S], ti.gold
-            msk = (ti.codes.min(1) >= 0) & (ti.codes.max(1) <= 3) & (gold >= 0) & (gold <= 3)
+            msk = ~multi[ic] & (ti.codes.min(1) >= 0) & (ti.codes.max(1) <= 3) & (gold >= 0) & (gold <= 3)
             codes, E, gold = codes[msk], E[msk], gold[msk]; wq = allw[ic][msk]
             # wrong-answer weights over the three wrong options (gold column removed, smoothed)
             W3 = np.zeros((len(gold), 3))
