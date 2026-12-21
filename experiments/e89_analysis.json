@@ -1,0 +1,51 @@
+{
+ "n": 8900,
+ "accuracy_pct": {
+  "plurality": 45.78651685393258,
+  "generative_aggregator": 49.07865168539326,
+  "llama_alone": 49.550561797752806
+ },
+ "cost": {
+  "model": "unsloth/Llama-3.1-8B-Instruct-bnb-4bit",
+  "revision": "26672447463f314a180021ded1522a55ce5b1090",
+  "n": 8900,
+  "seconds_this_run": 1537.1296031475067,
+  "tokens_scored": 1968441,
+  "passes": 8900
+ },
+ "diff": {
+  "generative_aggregator_minus_plurality": {
+   "pp": 3.2921348314606744,
+   "ci_item": [
+    2.2578651685393285,
+    4.32640449438202
+   ],
+   "ci_language": [
+    2.136446187933602,
+    4.396345945294617
+   ]
+  },
+  "generative_aggregator_minus_llama_alone": {
+   "pp": -0.47191011235954705,
+   "ci_item": [
+    -1.3598314606741608,
+    0.49466292134831075
+   ],
+   "ci_language": [
+    -1.598386742756805,
+    0.6932303215077629
+   ]
+  },
+  "llama_alone_minus_plurality": {
+   "pp": 3.7640449438202217,
+   "ci_item": [
+    2.6623595505617974,
+    4.842696629213483
+   ],
+   "ci_language": [
+    1.824269005847949,
+    5.442094827336671
+   ]
+  }
+ }
+}
