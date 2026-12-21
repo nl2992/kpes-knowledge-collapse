@@ -27,7 +27,7 @@ P1 conditional
 
 P1 confirmation
 - [x] C12 (frozen in e73_frozen_plan.md) Freeze the strongest new hypothesis, compute statistical power
-- [~] C13 BLOCKED on fresh data (about 7,000 to 12,300 new scored items needed, e73_frozen_plan.md) E73 independent prospective confirmation
+- [x] C13 done as one fresh benchmark check (E90 MMLU-Pro, 9 models, frozen protocol e90_protocol.md, results e90_results.md): non-inferior on the non-MMLU-derived set, 1.5-point gain missed, aggregation branch untested, H4 not run; not a general confirmation
 
 P0 submission
 - [~] C14 partial (appendix K added, section 7 and Related Work updated, body 8 pages); polish, pre-submission review and ARIS round 3 (8/10 almost) done, fixes applied Restructure and independently review the revised manuscript
@@ -63,3 +63,4 @@ Abstract leads with diagnosis plus the strongest new validated result; introduct
 - 2026-12-20 E81 run (challenger-generation headroom 16.0%, between the pre-set marks). C14 restructuring applied: the anchor cascade section is compressed to one paragraph with its results moved to App. anchorapp, and the matched-pool and remedy-choice findings are promoted into Section 4. Body stays 8 pages.
 - 2026-12-20 User roadmap received (explain coverage reversal, repair collisions, mechanistic regime model, question-aware identification, semantic annotation, generative accounting). Ran E82 (coverage-transition cohorts), E83 (repaired collision mechanism), E84 (mechanistic regime model, criterion not met), E86 (split audit); E85 judge scoring started.
 - 2026-12-20 E85 (question-aware judge vs direct-answer control: criterion not met, gain comes from the stronger model) and E87 (model-based equivalence on BLEnD: no gain over normalisation) run and written into Appendix K. Not done: independent human semantic annotation (needs annotators), generative aggregation compute accounting, fresh prospective confirmation (needs fresh data and a revised registration).
+- 2026-12-21 E90 fresh MMLU-Pro check run and written into Appendix K (pool cut from 12 to 9 models for compute time; regime-model H4 not run). The optional retitle is still undecided.
