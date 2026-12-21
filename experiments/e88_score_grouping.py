@@ -1,6 +1,5 @@
 """E88 scorer: python experiments/e88_score_grouping.py path/to/grouping_results.csv
-Re-aggregates the 200 BLEnD items with the new annotator's correctness-blind groups and reports plurality accuracy and suppression against exact, normalised and oracle merging, plus
-pairwise agreement with the E70A human groups. Writes aggregates only to experiments/e88_grouping_results.json."""
+Re-aggregates the 200 BLEnD items with the new annotator's correctness-blind groups and reports plurality accuracy and suppression against exact, normalised and oracle merging, and a paired item bootstrap of the difference from exact merging. Writes aggregates only to experiments/e88_grouping_results.json."""
 import collections, csv, json, sys
 from pathlib import Path
 import numpy as np
@@ -21,12 +20,17 @@ for x, it in enumerate(items):
         for m in rows[i]["models"]:
             j = ORDER.index(m); C[x, j] = ok; a = rows[i]["answer"].strip()
             K["exact"][x][j] = a; K["human_new"][x][j] = grp[(it, a)]; K["oracle"][x][j] = "CORRECT" if ok else i
-res = {"n_items": n}
+res = {"n_items": n}; OK = {}
 for nm, KL in K.items():
     ok = np.zeros(n, bool)
     for x in range(n):
         v = collections.Counter(KL[x][j] for j in range(5) if KL[x][j] is not None)
         if not v: continue
         top = max(v.values()); wj = next(j for j in range(5) if KL[x][j] is not None and v[KL[x][j]] == top); ok[x] = C[x, next(j for j in range(5) if KL[x][j] == KL[x][wj])]
-    sup = C.any(1) & ~ok; res[nm] = {"plurality_pct": 100 * float(ok.mean()), "suppressed": int(sup.sum())}
+    OK[nm] = ok; sup = C.any(1) & ~ok; res[nm] = {"plurality_pct": 100 * float(ok.mean()), "suppressed": int(sup.sum())}
+rg = np.random.default_rng(88); bs = []
+for _ in range(5000):
+    ix = rg.integers(0, n, n); bs.append(100 * (OK["human_new"][ix].mean() - OK["exact"][ix].mean()))
+res["human_new_minus_exact_pp"] = {"est": 100 * float(OK["human_new"].mean() - OK["exact"].mean()), "ci95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]}
+res["classes_per_item"] = {"human_new": float(np.mean([len(set(K["human_new"][x][j] for j in range(5) if K["human_new"][x][j] is not None)) for x in range(n)])), "exact": float(np.mean([len(set(K["exact"][x][j] for j in range(5) if K["exact"][x][j] is not None)) for x in range(n)]))}
 Path(ROOT / "experiments/e88_grouping_results.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))

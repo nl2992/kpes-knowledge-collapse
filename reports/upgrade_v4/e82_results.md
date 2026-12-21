@@ -61,3 +61,6 @@ Llama-3.1-8B (4-bit) reads the question, the options and the three members' answ
 - E84 LRB holdouts are benchmark-pool holdouts with shared-question exposure (1,434 shared questions). E86 certifies only the grouped_split 80/20 splits, not the 50/50 splits of E68 and E84.
 - E87: strict margin gives the same accuracy as normalisation with 4.10 against 4.25 classes per item; grouping uses transitive closure and a fixed representative order; E87 is post hoc and has no protocol addendum.
 - E82 flagship accuracy moves by up to 0.40 pp; newly covered contribution at k=8 is +0.06 pp.
+
+## E88 independent human grouping on the 200 BLEnD items (scored 2026-12-21)
+Annotator not an author, blind to correctness and model names, 863 answers. Plurality accuracy: exact 37.0, human groups 39.5, merge-all-correct oracle 44.0 (suppressed items 41, 36, 27). Human minus exact +2.5 points, paired item bootstrap 95% interval -0.5 to +6.0. Groups per item 3.98 (human) against 4.32 (exact). Inter-annotator agreement not measured (one annotator). Scorer `e88_score_grouping.py`, output `experiments/e88_grouping_results.json`.

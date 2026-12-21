@@ -1,0 +1,26 @@
+{
+ "n_items": 200,
+ "exact": {
+  "plurality_pct": 37.0,
+  "suppressed": 41
+ },
+ "human_new": {
+  "plurality_pct": 39.5,
+  "suppressed": 36
+ },
+ "oracle": {
+  "plurality_pct": 44.0,
+  "suppressed": 27
+ },
+ "human_new_minus_exact_pp": {
+  "est": 2.500000000000002,
+  "ci95": [
+   -0.5000000000000004,
+   6.0
+  ]
+ },
+ "classes_per_item": {
+  "human_new": 3.975,
+  "exact": 4.315
+ }
+}
