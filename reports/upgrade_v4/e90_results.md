@@ -5,7 +5,7 @@ Data. MMLU-Pro test, 9 scored models (pool reduced from 12, see the protocol dev
 ## Primary set P (accuracy in points, mean over scenarios)
 Status quo 40.26, strongest single model 39.38, diagnosis rule v2 40.98, calibration-accuracy selection 40.89, always-expand 40.98, coverage selection 40.06, weighted aggregation 39.56, joint 39.58.
 - H1. v2 minus calibration-accuracy selection +0.09 [-0.00, 0.18], so non-inferior at the 0.5 margin. v2 minus status quo +0.72 [0.55, 0.88]. The strict criterion (at least 1.5 points) is missed, the lenient one (non-inferior and positive) is met. Caveat: the pool-absence share was at least 0.50 in all 300 P scenarios, so v2 always chose expand and equals always-expand here. The agg branch of the rule was never exercised on P.
-- H2. Coverage selection minus accuracy top-k -0.20 [-0.29, -0.13] (k = 3 -0.21, k = 5 -0.33). Met (at most 0.5). Not better in 94% of cells.
+- H2. Coverage selection minus accuracy top-k -0.20 [-0.29, -0.13] (k = 3 -0.24, k = 5 -0.17). Met, with a tolerance of 0.5 points (coverage selection may be up to 0.5 points better and still meet it). Coverage selection was not better than top-k beyond that tolerance in 94% of cells.
 - H5. Weighted aggregation minus plurality -0.70 [-0.88, -0.53]. Not met. Aggregation lowers accuracy on P.
 - H3. Stage rates as shares of all questions, k = 3 / 5 / 8: pool absence 29.5% (all k), selection omission 15.4 / 8.7 / 1.0, suppression 15.6 / 21.2 / 29.2. Suppression grows with k and overtakes selection omission by k = 5, as in the earlier benchmarks.
 

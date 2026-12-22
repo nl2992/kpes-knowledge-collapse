@@ -1,6 +1,6 @@
 """E87: deployable LLM answer-equivalence grouping for the 200 BLEnD free-form items (extends E70A with a non-lexical, gold-free grouping). Llama-3.1-8B (4-bit) judges, for every pair
 of normalised distinct answers to the same question, whether they are equivalent. Clusters are the connected components of 'yes' pairs. Correctness labels are the E65 human labels.
-Reads the git-ignored annotation folder; writes only aggregates to experiments/e87_llm_equivalence.json. Protocol reports/upgrade_v4/e85_protocol.md (addendum)."""
+Reads the git-ignored annotation folder; writes only aggregates to experiments/e87_llm_equivalence.json.."""
 import collections, json, re, sys, unicodedata
 from pathlib import Path
 import numpy as np

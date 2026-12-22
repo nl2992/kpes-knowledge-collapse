@@ -70,6 +70,7 @@ The paper's Limitations section lists the scope of each analysis. Review history
 | E90 fresh MMLU-Pro confirmation (v4) | `e90_score.py`, `e90_build_bench.py`, `e90_analysis.py` | `e90_analysis.json` |
 | E91 confidence-aware aggregation (v4) | `e91_confidence_aggregation.py` | `e91_confidence_aggregation.json` |
 | E92 accuracy-floored coverage selection (v4) | `e92_floored_coverage.py` | `e92_floored_coverage.json` |
+| E91b candidate-restricted pooling check (v4) | `e91b_restricted_pooling.py` | `e91b_restricted_pooling.json` |
 | E81 challenger-generation headroom (v4) | `e81_challenger_headroom.py` | `e81_challenger_headroom.json` |
 | E80 wrong-answer collision counterfactual (v4) | `e80_collision_counterfactual.py` | `e80_collision_counterfactual.json`, `reports/upgrade_v4/e80_protocol.md` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |

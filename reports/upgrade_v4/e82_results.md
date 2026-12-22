@@ -69,3 +69,8 @@ Annotator not an author, blind to correctness and model names, 863 answers. Plur
 - E83 rerun excluding the four HELM questions where a response is scored correct with a letter other than the stored gold (none on CulturalBench). Suppression changes by at most 0.01 points: HELM k=3 observed 4.13, uniform 3.39, empirical 3.86; k=5 5.16, 3.86, 4.70; CulturalBench k=3 unchanged at 8.55, 6.26, 7.58. Share of the observed-to-uniform gap reproduced by the empirical redraw is now 58 to 65 percent. The unfiltered output is kept as `e83_collision_mechanism_unfiltered.json`.
 - E86 audit scope: the questions-disjoint check covers the `grouped_split` 80/20 splits only. E68 and E84 use their own 50/50 splits, which were not audited.
 - E84 `plugin_only` is a fitted linear predictor on retention measured on the separate half of the questions, so it is an upper-reference baseline and not a calibration-only rule.
+
+## ARIS round 8 notes
+- `retention_old` in `e82_coverage_transition.py` equals 1 for the uncovered cohorts, where retention is undefined. The HELM body paragraph uses only the covered and newly covered cohorts and is unaffected.
+- The `m == w` tie diagnostic pools distinct correct strings, so it measures ties on multiple-choice letters and is not a general free-form tie rate.
+- The small LRB cache holds 23 correct-labelled empty responses across 13 FinQA questions. Raw correctness coverage can exceed selectable-answer coverage by that amount on those questions. HELM is unaffected.
