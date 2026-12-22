@@ -18,7 +18,8 @@
     "tie_rate_new": 0.23443223443223443,
     "accuracy_old": 0.0,
     "accuracy_new": 0.03663003663003663,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.03663003663003661
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.8971164115343538,
@@ -33,7 +34,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.06349206349206349,
     "accuracy_new": 0.0,
-    "retention_old": 0.06349206349206349
+    "retention_old": 0.06349206349206349,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 92.05411178355287,
@@ -48,7 +50,8 @@
     "tie_rate_new": 0.04803155696496249,
     "accuracy_old": 0.9567638641812979,
     "accuracy_new": 0.946863639879341,
-    "retention_old": 0.9567638641812979
+    "retention_old": 0.9567638641812979,
+    "retention_new": 0.946863639879341
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 5.10501957992168,
@@ -63,7 +66,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -86,7 +90,8 @@
     "tie_rate_new": 0.09183673469387756,
     "accuracy_old": 0.0,
     "accuracy_new": 0.025510204081632654,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.025510204081632626
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.9896760412958349,
@@ -101,7 +106,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.03597122302158273,
     "accuracy_new": 0.0,
-    "retention_old": 0.03597122302158273
+    "retention_old": 0.03597122302158273,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 93.83410466358134,
@@ -116,7 +122,8 @@
     "tie_rate_new": 0.10789893011609379,
     "accuracy_old": 0.9415737157599211,
     "accuracy_new": 0.9195690113058654,
-    "retention_old": 0.9415737157599211
+    "retention_old": 0.9415737157599211,
+    "retention_new": 0.9195690113058654
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 2.385190459238163,
@@ -131,7 +138,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -154,7 +162,8 @@
     "tie_rate_new": 0.03333333333333333,
     "accuracy_old": 0.0,
     "accuracy_new": 0.025,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.025000000000000022
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.5411178355286579,
@@ -169,7 +178,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.013157894736842105,
     "accuracy_new": 0.0,
-    "retention_old": 0.013157894736842146
+    "retention_old": 0.013157894736842146,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 95.27945888216448,
@@ -184,7 +194,8 @@
     "tie_rate_new": 0.0538036167986848,
     "accuracy_old": 0.9305783888805859,
     "accuracy_new": 0.894709311014796,
-    "retention_old": 0.9305783888805859
+    "retention_old": 0.9305783888805859,
+    "retention_new": 0.894709311014796
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 1.6162335350658597,
@@ -199,7 +210,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -222,7 +234,8 @@
     "tie_rate_new": 0.33827160493827163,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0049382716049382715,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.004938271604938316
    },
    "coverage_lost": {
     "share_of_questions_pct": 2.2016387602422514,
@@ -237,7 +250,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.016181229773462782,
     "accuracy_new": 0.0,
-    "retention_old": 0.016181229773462813
+    "retention_old": 0.016181229773462813,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 80.00712504453153,
@@ -248,11 +262,12 @@
     "mean_correct_supporters_new": 2.3604060913705585,
     "mean_largest_wrong_bloc_old": 0.3570219966159052,
     "mean_largest_wrong_bloc_new": 0.5325496482322558,
-    "tie_rate_old": 0.0448837830617152,
-    "tie_rate_new": 0.10143378751447146,
+    "tie_rate_old": 0.10170095288983881,
+    "tie_rate_new": 0.205450173657494,
     "accuracy_old": 0.8990114881111408,
     "accuracy_new": 0.9030189687416511,
-    "retention_old": 0.8990114881111408
+    "retention_old": 0.8990114881111408,
+    "retention_new": 0.9030189687416511
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 14.905593159957249,
@@ -267,7 +282,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -287,10 +303,11 @@
     "mean_largest_wrong_bloc_old": 3.910224438902743,
     "mean_largest_wrong_bloc_new": 2.7256857855361596,
     "tie_rate_old": 0.0,
-    "tie_rate_new": 0.1596009975062344,
+    "tie_rate_new": 0.10723192019950124,
     "accuracy_old": 0.0,
     "accuracy_new": 0.00997506234413965,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.009975062344139696
    },
    "coverage_lost": {
     "share_of_questions_pct": 1.9308870680441752,
@@ -301,11 +318,12 @@
     "mean_correct_supporters_new": 0.0,
     "mean_largest_wrong_bloc_old": 2.5018450184501844,
     "mean_largest_wrong_bloc_new": 2.896678966789668,
-    "tie_rate_old": 0.26199261992619927,
+    "tie_rate_old": 0.2915129151291513,
     "tie_rate_new": 0.0,
     "accuracy_old": 0.04059040590405904,
     "accuracy_new": 0.0,
-    "retention_old": 0.040590405904059046
+    "retention_old": 0.040590405904059046,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 83.5482721767011,
@@ -316,11 +334,12 @@
     "mean_correct_supporters_new": 3.6888964693842743,
     "mean_largest_wrong_bloc_old": 0.7188299505372676,
     "mean_largest_wrong_bloc_new": 0.8717380180794815,
-    "tie_rate_old": 0.03513559611120587,
-    "tie_rate_new": 0.06668940815282279,
+    "tie_rate_old": 0.10702711922224117,
+    "tie_rate_new": 0.17456933310591846,
     "accuracy_old": 0.8636363636363636,
     "accuracy_new": 0.8574108818011257,
-    "retention_old": 0.8636363636363636
+    "retention_old": 0.8636363636363636,
+    "retention_new": 0.8574108818011257
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 11.663697898111863,
@@ -335,7 +354,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -355,10 +375,11 @@
     "mean_largest_wrong_bloc_old": 5.433333333333334,
     "mean_largest_wrong_bloc_new": 4.6066666666666665,
     "tie_rate_old": 0.0,
-    "tie_rate_new": 0.05333333333333334,
+    "tie_rate_new": 0.04,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.0
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.6911293195582472,
@@ -373,7 +394,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.010309278350515464,
     "accuracy_new": 0.0,
-    "retention_old": 0.010309278350515427
+    "retention_old": 0.010309278350515427,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 87.95154969718561,
@@ -384,11 +406,12 @@
     "mean_correct_supporters_new": 5.614306545690214,
     "mean_largest_wrong_bloc_old": 1.323801036941024,
     "mean_largest_wrong_bloc_new": 1.4163156189241737,
-    "tie_rate_old": 0.03783214517174336,
-    "tie_rate_new": 0.049740764744005184,
+    "tie_rate_old": 0.12670123136746597,
+    "tie_rate_new": 0.14808813998703824,
     "accuracy_old": 0.8281756318859365,
     "accuracy_new": 0.819750486066105,
-    "retention_old": 0.8281756318859365
+    "retention_old": 0.8281756318859365,
+    "retention_new": 0.819750486066105
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 10.288564303526897,
@@ -403,7 +426,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -426,7 +450,8 @@
     "tie_rate_new": 0.8157894736842105,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.0
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.6433166547533953,
@@ -441,7 +466,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 0.0
+    "retention_old": 0.0,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 73.16654753395282,
@@ -452,11 +478,12 @@
     "mean_correct_supporters_new": 2.5060570535365376,
     "mean_largest_wrong_bloc_old": 0.3290347792106291,
     "mean_largest_wrong_bloc_new": 0.36596326690113323,
-    "tie_rate_old": 0.09222352481438062,
-    "tie_rate_new": 0.10726846424384526,
+    "tie_rate_old": 0.13305978898007034,
+    "tie_rate_new": 0.15357561547479484,
     "accuracy_old": 0.9009378663540446,
     "accuracy_new": 0.9007424775302852,
-    "retention_old": 0.9009378663540446
+    "retention_old": 0.9009378663540446,
+    "retention_new": 0.9007424775302852
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 25.646890636168692,
@@ -471,7 +498,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -494,7 +522,8 @@
     "tie_rate_new": 0.2839506172839506,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.0
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.6433166547533953,
@@ -509,7 +538,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 0.0
+    "retention_old": 0.0,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 75.1107934238742,
@@ -520,11 +550,12 @@
     "mean_correct_supporters_new": 3.873429767795965,
     "mean_largest_wrong_bloc_old": 0.6315188427864484,
     "mean_largest_wrong_bloc_new": 0.6429387133612485,
-    "tie_rate_old": 0.07441948991244766,
-    "tie_rate_new": 0.08222306813856109,
+    "tie_rate_old": 0.1539779215835554,
+    "tie_rate_new": 0.16273315569090216,
     "accuracy_old": 0.8644842025123716,
     "accuracy_new": 0.8698134754472783,
-    "retention_old": 0.8644842025123716
+    "retention_old": 0.8644842025123716,
+    "retention_new": 0.8698134754472783
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 23.0879199428163,
@@ -539,7 +570,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -562,7 +594,8 @@
     "tie_rate_new": 0.18181818181818182,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.0
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.47176554681915656,
@@ -573,11 +606,12 @@
     "mean_correct_supporters_new": 0.0,
     "mean_largest_wrong_bloc_old": 3.1818181818181817,
     "mean_largest_wrong_bloc_new": 3.757575757575758,
-    "tie_rate_old": 0.24242424242424243,
+    "tie_rate_old": 0.2727272727272727,
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 0.0
+    "retention_old": 0.0,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 77.21229449606862,
@@ -588,11 +622,12 @@
     "mean_correct_supporters_new": 5.760229587113497,
     "mean_largest_wrong_bloc_old": 1.0768376226624699,
     "mean_largest_wrong_bloc_new": 1.0868357711534902,
-    "tie_rate_old": 0.06498796519163118,
-    "tie_rate_new": 0.06832068135530457,
+    "tie_rate_old": 0.1542306980188854,
+    "tie_rate_new": 0.1542306980188854,
     "accuracy_old": 0.8205887798555823,
     "accuracy_new": 0.8233660433253102,
-    "retention_old": 0.8205887798555823
+    "retention_old": 0.8205887798555823,
+    "retention_new": 0.8233660433253102
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 21.844174410293068,
@@ -607,7 +642,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -630,7 +666,8 @@
     "tie_rate_new": 0.16666666666666666,
     "accuracy_old": 0.0,
     "accuracy_new": 0.2777777777777778,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.2777777777777778
    },
    "coverage_lost": {
     "share_of_questions_pct": 1.7959183673469388,
@@ -645,7 +682,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.045454545454545456,
     "accuracy_new": 0.0,
-    "retention_old": 0.045454545454545414
+    "retention_old": 0.045454545454545414,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 94.04081632653062,
@@ -660,7 +698,8 @@
     "tie_rate_new": 0.11458333333333333,
     "accuracy_old": 0.9609375,
     "accuracy_new": 0.8932291666666666,
-    "retention_old": 0.9609375
+    "retention_old": 0.9609375,
+    "retention_new": 0.8932291666666666
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 2.693877551020408,
@@ -675,7 +714,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -698,7 +738,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.0
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.8979591836734694,
@@ -713,7 +754,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 0.0
+    "retention_old": 0.0,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 96.81632653061224,
@@ -728,7 +770,8 @@
     "tie_rate_new": 0.049747048903878585,
     "accuracy_old": 0.9300168634064081,
     "accuracy_new": 0.9232715008431703,
-    "retention_old": 0.9300168634064081
+    "retention_old": 0.9300168634064081,
+    "retention_new": 0.9232715008431703
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 2.122448979591837,
@@ -743,7 +786,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  },
@@ -766,7 +810,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": 0.0
    },
    "coverage_lost": {
     "share_of_questions_pct": 0.0,
@@ -781,7 +826,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": null
+    "retention_old": null,
+    "retention_new": null
    },
    "persistently_covered": {
     "share_of_questions_pct": 98.36734693877551,
@@ -796,7 +842,8 @@
     "tie_rate_new": 0.056431535269709544,
     "accuracy_old": 0.9236514522821577,
     "accuracy_new": 0.9219917012448133,
-    "retention_old": 0.9236514522821577
+    "retention_old": 0.9236514522821577,
+    "retention_new": 0.9219917012448133
    },
    "persistently_uncovered": {
     "share_of_questions_pct": 1.469387755102041,
@@ -811,7 +858,8 @@
     "tie_rate_new": 0.0,
     "accuracy_old": 0.0,
     "accuracy_new": 0.0,
-    "retention_old": 1.0
+    "retention_old": null,
+    "retention_new": null
    }
   }
  }

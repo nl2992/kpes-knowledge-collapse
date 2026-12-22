@@ -1,0 +1,24 @@
+{
+ "test_1000": {
+  "lrb_items": 1001,
+  "matched": 999,
+  "matched_in_P": 411,
+  "matched_in_S": 588,
+  "unique_matched": 993
+ },
+ "test_3000": {
+  "lrb_items": 3000,
+  "matched": 2998,
+  "matched_in_P": 1263,
+  "matched_in_S": 1735,
+  "unique_matched": 2963
+ },
+ "pro_total": 12032,
+ "P_total": 5222,
+ "S_total": 6810,
+ "union_matched_in_P": 1390,
+ "union_matched_in_S": 1966,
+ "union_P_pct": 26.6,
+ "union_S_pct": 28.9,
+ "method": "first 80 normalised characters of the question text; LRB flagship test_3000 and small test_1000 mmlupro records versus the TIGER-Lab MMLU-Pro test set used in E90"
+}

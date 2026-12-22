@@ -75,6 +75,9 @@ The paper's Limitations section lists the scope of each analysis. Review history
 | E91 confidence-aware aggregation (v4) | `e91_confidence_aggregation.py` | `e91_confidence_aggregation.json` |
 | E92 accuracy-floored coverage selection (v4) | `e92_floored_coverage.py` | `e92_floored_coverage.json` |
 | E91b candidate-restricted pooling check (v4) | `e91b_restricted_pooling.py` | `e91b_restricted_pooling.json` |
+| E91c question-level bootstrap for E91 pooling (v4) | `e91c_question_bootstrap.py` | `e91c_question_bootstrap.json` |
+| E90b MMLU-Pro rerun on items absent from the LRB pools (v4) | `e90b_nonoverlap.py` | `e90b_nonoverlap.json`, `e90_lrb_overlap.json` |
+| E92b floor diagnostics (coverage, retention, models replaced) (v4) | `e92b_floor_diagnostics.py` | `e92b_floor_diagnostics.json` |
 | E81 challenger-generation headroom (v4) | `e81_challenger_headroom.py` | `e81_challenger_headroom.json` |
 | E80 wrong-answer collision counterfactual (v4) | `e80_collision_counterfactual.py` | `e80_collision_counterfactual.json`, `reports/upgrade_v4/e80_protocol.md` |
 | E37 prospective confirmation of the stacker (nine unseen languages) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |

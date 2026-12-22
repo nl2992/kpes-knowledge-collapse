@@ -20,3 +20,16 @@ Pooled set (12,032 items): v2 minus calibration-accuracy -0.85 [-1.03, -0.67], v
 - Pool of 9, one 4-bit model, zero-shot letter logits with a 1,536-token cut. Accuracies are low (single models 19 to 43%), so the regime has weak members and ten options.
 - The 30 clusters share items across scenarios. The intervals describe scenario variation in this pool and are not intervals over a population of benchmarks.
 - A single new-pool benchmark. The result is one prospective check, not a general confirmation.
+
+## Overlap with the LRB pools (E90b, 2026-12-22)
+
+Question text was matched (first 80 normalised characters) between the TIGER-Lab MMLU-Pro test set and the MMLU-Pro records of the LRB small (1,001 items) and flagship (3,000 items) pools. Union overlap with E90: 1,390 of 5,222 P items (26.6%) and 1,966 of 6,810 S items (28.9%). The models are new, the questions partly are not. `experiments/e90b_nonoverlap.py` reruns the E90 analysis on the non-overlapping items (`experiments/e90b_nonoverlap.json`):
+
+| Set | Items | v2 minus status quo (pp) | v2 minus calibration-accuracy selection (pp) | Choices expand / agg |
+|---|---|---|---|---|
+| P, all | 5,222 | +0.72 [0.55, 0.88] | +0.09 [-0.00, 0.18] | 300 / 0 |
+| P, no LRB overlap | 3,832 | +0.53 [0.33, 0.74] | +0.05 [-0.03, 0.14] | 300 / 0 |
+| S, all | 6,810 | +3.50 [3.17, 3.80] | -0.69 [-0.93, -0.46] | 173 / 127 |
+| S, no LRB overlap | 4,844 | +4.19 [3.83, 4.55] | -0.85 [-1.08, -0.60] | 165 / 135 |
+
+The conclusions are unchanged on the non-overlapping items.

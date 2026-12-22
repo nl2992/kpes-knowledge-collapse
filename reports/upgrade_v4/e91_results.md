@@ -22,3 +22,17 @@ Primary criterion (no loss everywhere and a positive interval in at least two be
 
 ## E91b candidate-restricted pooling (ARIS round 8, cached logits)
 Script `experiments/e91b_restricted_pooling.py`, output `e91b_restricted_pooling.json`. The linear pool takes an argmax over all ten letters, so it could pick a letter no selected member gave. Restricting the argmax to letters some selected member chose changes accuracy by at most 0.02 points (restricted minus plurality +0.39 [0.20, 0.57] on P, +0.77 [0.60, 0.95] on S, +0.74 [0.61, 0.87] on all items; unrestricted minus restricted +0.00 [-0.02, 0.03] on P). Rescues (pool right, no selected member right) are 0.21% of test questions on P and 0.19% on S, against recoveries of 4.01% and 4.65% (plurality wrong, pool right, some member right) and destructions of 3.83% and 4.05%. The E91 gain is therefore retention of member answers. The single-model comparator is the calibration-best member of each initial pool.
+
+## E91c question-level bootstrap (2026-12-22)
+
+`experiments/e91c_question_bootstrap.py` resamples questions (fitted temperatures, pools and splits held fixed). A question's value is its mean paired difference over the scenarios in which it was a test item, so the point estimates are question-weighted and differ from the scenario-weighted E91b values (+0.39, +0.77).
+
+| Set | Questions | Restricted minus plurality (pp) | Unrestricted linear minus plurality (pp) | Unrestricted minus restricted (pp) |
+|---|---|---|---|---|
+| P | 5,045 | +0.52 [0.13, 0.90] | +0.53 [0.13, 0.93] | +0.02 [-0.04, 0.08] |
+| S | 6,581 | +1.01 [0.66, 1.37] | +1.03 [0.65, 1.41] | +0.02 [-0.03, 0.07] |
+| All | 11,634 | +0.68 [0.42, 0.94] | +0.69 [0.42, 0.96] | +0.00 [-0.04, 0.04] |
+
+## E92b floor diagnostics (2026-12-22)
+
+`experiments/e92b_floor_diagnostics.py` reports, on the E92 scenarios, mean test accuracy, oracle coverage, worst-group oracle coverage, retention (accuracy / coverage), models replaced relative to top-k and the share of scenarios whose set differs from top-k (`e92b_floor_diagnostics.json`). The 0.03 floor differs from top-k in 26% (HELM), 0% (LRB small, CulturalBench), 1.3% (LRB flagship), 0.7% (MMLU-Pro P) and 0% (MMLU-Pro S) of scenarios. HELM worst-group coverage is 61.96% (top-k), 62.00% (floor 0.03) and 68.07% (plain coverage); retention is 93.4%, 93.4% and 91.2%.
