@@ -1,4 +1,4 @@
-# E90 results (fresh MMLU-Pro confirmation, run 2026-12-21, protocol `e90_protocol.md`)
+# E90 results (new-pool MMLU-Pro check, run 2026-12-21, protocol `e90_protocol.md`)
 
 Data. MMLU-Pro test, 9 scored models (pool reduced from 12, see the protocol deviations), letter-logit answers. Primary set P = 5,222 items not derived from MMLU. Secondary set S = 6,810 MMLU-derived items. 300 scenarios per set (k in {3, 5}, 15 split seeds, 10 initial pools). Intervals are cluster bootstraps over the 30 (k, seed) cells.
 
@@ -19,4 +19,4 @@ Pooled set (12,032 items): v2 minus calibration-accuracy -0.85 [-1.03, -0.67], v
 - H4 (regime model fitted on the four earlier benchmarks, no refit) was not run. The regime machinery needs benchmark-specific family and dependence features that were not rebuilt for this pool.
 - Pool of 9, one 4-bit model, zero-shot letter logits with a 1,536-token cut. Accuracies are low (single models 19 to 43%), so the regime has weak members and ten options.
 - The 30 clusters share items across scenarios. The intervals describe scenario variation in this pool and are not intervals over a population of benchmarks.
-- A single fresh benchmark. The result is one prospective check, not a general confirmation.
+- A single new-pool benchmark. The result is one prospective check, not a general confirmation.

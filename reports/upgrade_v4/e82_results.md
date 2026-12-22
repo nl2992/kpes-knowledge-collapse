@@ -74,3 +74,5 @@ Annotator not an author, blind to correctness and model names, 863 answers. Plur
 - `retention_old` in `e82_coverage_transition.py` equals 1 for the uncovered cohorts, where retention is undefined. The HELM body paragraph uses only the covered and newly covered cohorts and is unaffected.
 - The `m == w` tie diagnostic pools distinct correct strings, so it measures ties on multiple-choice letters and is not a general free-form tie rate.
 - The small LRB cache holds 23 correct-labelled empty responses across 13 FinQA questions. Raw correctness coverage can exceed selectable-answer coverage by that amount on those questions. HELM is unaffected.
+- E85 `ci_item` resamples only challenger-pair items while dividing by 8,900, so it is an interval conditional on pair availability. The paper reports the language-cluster bootstrap, which uses the full denominator.
+- Item-level overlap between the MMLU-Pro P set and the MMLU-Pro questions inside the two LRB pools is not checked, so E90 is described as a newly evaluated model pool on MMLU-Pro and not as unseen items. E90 to E92 intervals describe scenario variation conditional on the fitted policies.
