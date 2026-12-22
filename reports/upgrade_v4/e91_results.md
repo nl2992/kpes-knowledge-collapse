@@ -1,0 +1,21 @@
+# E91 and E92 results (run 2026-12-21, protocol `e91_protocol.md`)
+
+## E91 confidence-aware aggregation on the E90 sets (accuracy points, cluster bootstrap over (k, seed) cells)
+Plurality 40.26 (P and S), linear pool 40.65 (P), 41.05 (S), 40.51 (all); group-competence vote 39.56 (P), 42.81 (S); strongest single member chosen on calibration 39.38 (P), 42.81 (S).
+- Primary, linear pool minus plurality: P +0.39 [0.19, 0.56], S +0.79 [0.61, 0.98], all +0.74 [0.60, 0.88]. Positive with an interval above zero on both sets.
+- Linear pool minus the strongest single member: P +1.27 [1.05, 1.47], S -1.76 [-2.16, -1.36]. The no-loss part of the primary criterion is met on P and missed on S, where Qwen2.5-7B alone reaches 44.9% and dominates the pool. The lenient criterion (positive on at least one set, not negative on the other) is met.
+- Log pool: +0.05 [-0.18, 0.25] on P and +0.05 [-0.13, 0.23] on S, no difference from plurality.
+- Frozen weighted log pool (log-odds of accuracy clipped at zero) collapsed to 10.8% and 11.9% accuracy. With ten options and accuracies near 0.3 every log-odds is negative, so every weight clips to zero. This is a defect of the frozen specification and is reported as measured. It is not used.
+- Post hoc variants (not frozen): chance-corrected weights log(a (K-1) / (1-a)). Weighted linear pool minus plurality +0.48 [0.30, 0.65] on P and +1.61 [1.40, 1.82] on S; minus the strongest single member +1.36 on P and -0.94 [-1.29, -0.60] on S (all items -0.08 [-0.34, 0.17]). Weighted log pool +0.14 on P and +1.03 on S.
+Reading. Member confidence recovers part of what plurality suppresses, where group-competence voting did not on P. A pool dominated by one strong member (S) is still best served by that member.
+
+## E92 accuracy-floored coverage selection (floored or coverage minus accuracy top-k, points)
+| Benchmark | Coverage | Floor 0.03 | Floor 0.06 |
+|---|---|---|---|
+| HELM MMLU | -1.27 [-1.45, -1.09] | +0.09 [0.05, 0.14] | -0.05 [-0.09, 0.01] |
+| LRB small | -0.24 [-0.33, -0.16] | 0.00 | +0.02 [0.01, 0.04] |
+| LRB flagship | +0.05 [-0.02, 0.12] | -0.01 [-0.03, 0.00] | -0.01 [-0.03, 0.01] |
+| CulturalBench | -2.69 [-3.44, -1.93] | 0.00 | -0.02 [-0.05, 0.00] |
+| MMLU-Pro P | -0.20 [-0.28, -0.12] | -0.01 [-0.03, 0.00] | -0.06 [-0.11, -0.01] |
+| MMLU-Pro S | -0.27 [-0.37, -0.16] | 0.00 | 0.00 |
+Primary criterion (no loss everywhere and a positive interval in at least two benchmarks) is missed: floor 0.03 is positive in one (HELM, +0.09). The lenient criterion (loss at most a third of the coverage loss in every benchmark) is met. The floor removes the coverage loss mostly by returning the accuracy top-k set, since few pool models sit within three points of the best, so it avoids the harm and adds almost nothing.

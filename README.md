@@ -67,6 +67,8 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | E88 independent human grouping on BLEnD (v4) | `e88_build_grouping_task.py`, `e88_score_grouping.py` | `e88_grouping_results.json` |
 | E89 generative aggregation (v4) | `e89_generative_aggregator.py`, `e89_analysis.py` | `e89_analysis.json` |
 | E90 fresh MMLU-Pro confirmation (v4) | `e90_score.py`, `e90_build_bench.py`, `e90_analysis.py` | `e90_analysis.json` |
+| E91 confidence-aware aggregation (v4) | `e91_confidence_aggregation.py` | `e91_confidence_aggregation.json` |
+| E92 accuracy-floored coverage selection (v4) | `e92_floored_coverage.py` | `e92_floored_coverage.json` |
 | E81 challenger-generation headroom (v4) | `e81_challenger_headroom.py` | `e81_challenger_headroom.json` |
 | E80 wrong-answer collision counterfactual (v4) | `e80_collision_counterfactual.py` | `e80_collision_counterfactual.json`, `reports/upgrade_v4/e80_protocol.md` |
 | E37 prospective confirmation of the stacker (nine unseen languages; criteria not met) | `e37_sample.py`, `e37_score.py`, `e37_analysis.py` | `e37_analysis.json` |
