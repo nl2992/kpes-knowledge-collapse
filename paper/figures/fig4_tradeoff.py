@@ -39,7 +39,7 @@ for c, (sfx, title) in enumerate(POOLS):
         ax.grid(color=PALETTE["neutral"], lw=0.4, ls="--")
         ax.set_axisbelow(True)
         if c == 0:
-            panel_label(ax, "ab"[r], x=-0.2, y=1.05)
+            panel_label(ax, "ab"[r], x=-0.5, y=1.05)
 
 sel_handles = [Line2D([], [], marker=SELECTORS[s][2], color=SELECTORS[s][1], ls="none", ms=5, label=SELECTORS[s][0])
                for s in SELS]

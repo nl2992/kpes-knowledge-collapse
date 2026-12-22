@@ -1,31 +1,32 @@
-# Present but Outvoted
+# Correct Answers Present but Not Aggregated in LLM Ensembles
 
-**Unavailability and Suppression of Minority Knowledge in LLM Ensembles** · ACL 2027, special theme *Homogenization and Knowledge Collapse* (long paper, in preparation)
+**Where LLM ensembles lose correct answers: pool absence, selection omission and aggregation suppression** · ACL 2027 long paper, special theme *Homogenization and Knowledge Collapse*
 
-Ensembles of language models are often proposed as a remedy for homogenisation: if models fail differently, a pool should keep knowledge that any single model loses. We ask where ensemble errors actually come from. For every ensemble we split its error into
+Ensembles of language models are often proposed as a remedy for homogenisation: if models fail differently, a pool should keep knowledge that any single model loses. We trace where ensemble errors come from. Every ensemble error falls into one of three stages:
 
-- **unavailability**: no selected model is right, and
-- **suppression**: some selected model is right, but the aggregate answer is wrong.
+- **pool absence**: no pool model is right,
+- **selection omission**: a pool model is right and none is selected, and
+- **aggregation suppression**: a selected model is right and the aggregate answer is wrong.
 
-Everything runs on cached model outputs (HELM MMLU, LLMRouterBench) plus one new CulturalBench run and a preregistered BLEnD run (five small models, GPU scoring; the raw logits are git-ignored, with their SHA-256 hashes in `experiments/blend/`), so the whole study reproduces on a CPU.
+Everything runs on cached model outputs (HELM MMLU, LLMRouterBench) plus one new CulturalBench run and a preregistered BLEnD run (five small models, GPU scoring; the raw logits are git-ignored, with their SHA-256 hashes in `experiments/blend/`), so the main study reproduces on a CPU. The fresh MMLU-Pro run (E90) uses nine small models scored on one GPU.
 
 ## What we find
 
 | Question | Result | Where |
 |---|---|---|
-| Where does ensemble error come from? | Suppression is 63%, 58% and 39% of plurality error at k=8 in three pools (79 HELM models; 20 open 7–9B models; 12 frontier models), and 82% on CulturalBench. Normalising answer strings moves it by at most 0.3 points. | paper §4, App. J, `e09_audit_normalisation` |
-| Does selecting for coverage help? | Yes for availability on MMLU: greedy coverage raises worst-subject oracle coverage by 9.2 / 15.1 / 17.4 points at k = 3 / 5 / 8, in every leave-one-family-out pool. It lowers voted accuracy, because the added correct answers are outvoted. Replication tests on LLMRouterBench and CulturalBench are in §8 and App. E. | §5, `e09_fixed_coverage`, `e03_e06_e09_e10` |
+| Where does ensemble error come from? | Suppression is 63%, 58% and 39% of plurality error at k=8 in three pools (79 HELM models; 20 open 7–9B models; 12 frontier models), and 82% on CulturalBench. Normalising answer strings moves it by at most 0.3 points. On fresh MMLU-Pro items (nine models) suppression grows from 15.6% to 29.2% of questions between k = 3 and k = 8 while selection omission falls from 15.4% to 1.0%. | paper §4, App. J, `e09_audit_normalisation` |
+| Does selecting for coverage help? | Yes for availability on MMLU: greedy coverage raises worst-subject oracle coverage by 9.2 / 15.1 / 17.4 points at k = 3 / 5 / 8, in every leave-one-family-out pool. It lowers voted accuracy, because the added correct answers are outvoted. Restricting coverage to members within 0.03 of the best accuracy (E92) removes the loss on all six benchmarks. Replication tests on LLMRouterBench and CulturalBench are in §8 and App. E. | §5, `e09_fixed_coverage`, `e03_e06_e09_e10` |
 | Does group-robust (minimax) selection fix it? | Pairwise diversity remains the stronger selector. The subject a minimax selector protects on calibration is rarely the worst on test. | §5, App. G |
-| Does smarter aggregation fix it? | Partly. The best non-plurality aggregators recover up to 38% (small pool) and 36% (frontier pool) of the answers plurality suppresses on top-k ensembles in LLMRouterBench, and up to 41% with other selectors; the net reduction in suppression is at most 12% and 23%. They beat the best single model by 4.0 points in the 20-model small pool, but show no detectable gain over it in the 12-model frontier pool, and not on worst-group accuracy. | §6 |
-| Can aggregation tell which minority answers to trust? | Identification is the bottleneck for the signals tested. On INCLUDE (8,900 items, retrospective development analysis) an oracle gate would gain 20.3 points over plurality; the stacker recovers 691 plurality errors and destroys 558 (net +1.49 points, 7.4% of the headroom), and the recovery-versus-destruction AUROC is 0.65 (0.555 on the pairs the stacker overrides). A prospective test on nine unseen languages (E37) did not meet its preregistered criteria. Other estimators may identify minority answers better. | §7, `e31_diagnose.py`, `e37_analysis.py` |
+| Does smarter aggregation fix it? | It recovers part of the loss. The best non-plurality aggregators recover up to 38% (small pool) and 36% (frontier pool) of the answers plurality suppresses on top-k ensembles in LLMRouterBench, and up to 41% with other selectors; the net reduction in suppression is at most 12% and 23%. They beat the best single model by 4.0 points in the 20-model small pool, but show no detectable gain over it in the 12-model frontier pool, and not on worst-group accuracy. | §6 |
+| Can aggregation tell which minority answers to trust? | Identification is the bottleneck for the signals tested. On INCLUDE (8,900 items, retrospective development analysis) an oracle gate would gain 20.3 points over plurality; the stacker recovers 691 plurality errors and destroys 558 (net +1.49 points, 7.4% of the headroom), and the recovery-versus-destruction AUROC is 0.65 (0.555 on the pairs the stacker overrides). A prospective test on nine unseen languages (E37) did not meet its preregistered criteria. | §7, `e31_diagnose.py`, `e37_analysis.py` |
 | Is there hidden higher-order collective failure? | On MMLU, joint failure sits between a pairwise maximum-entropy model (over-predicts) and a one-factor IRT model (under-predicts). Excess joint failure adds under 0.3 points of R² to plurality accuracy. | App. B |
-| Does the reversal replicate on a preregistered cultural benchmark? | On BLEnD (16 countries, five 1.5-4B models, k = 3), greedy coverage raises macro-country oracle coverage by 1.7 points [0.5, 2.8] and leaves plurality accuracy unchanged (+0.0 [-1.1, +1.1]); the preregistered rule (+3 coverage, -1 accuracy) fails. Suppression is still 15.9% of items (original scoring); under the corrected, tokenisation-consistent scoring it is 15.6% of items (43% of error), and top-k and greedy coverage select the same three models at k = 3, so that contrast is uninformative about selection (`e67_blend_scoring_table.py`). Scope: the pool is small and Qwen-heavy; whether capability spread explains the contrast with MMLU is unresolved. | §8, App. D and E, `reports/blend_preregistration.md`, `e12_blend_analysis.py`, `e67_blend_scoring_table.py` |
+| Does the reversal replicate on a preregistered cultural benchmark? | On BLEnD (16 countries, five 1.5-4B models, k = 3), greedy coverage raises macro-country oracle coverage by 1.7 points [0.5, 2.8] and leaves plurality accuracy unchanged (+0.0 [-1.1, +1.1]); the preregistered rule (+3 coverage, -1 accuracy) fails. Suppression is still 15.9% of items (original scoring); under the corrected, tokenisation-consistent scoring it is 15.6% of items (43% of error), and top-k and greedy coverage select the same three models at k = 3, so that contrast is uninformative about selection (`e67_blend_scoring_table.py`). The pool is small and Qwen-heavy. | §8, App. D and E, `reports/blend_preregistration.md`, `e12_blend_analysis.py`, `e67_blend_scoring_table.py` |
 | Is it just capability imbalance? | The share is larger in the imbalanced full CulturalBench pool (89%) than in capability-matched pools (42–68%), and suppression persists in every matched pool. | §8, App. C, `e09_capability_ci` |
-| Do ensembles pay for themselves? | Partly. On the 7-dataset frontier pool, ensembles of cheaper models beat the best affordable single model overall by 0.8 to 3.9 points at up to half of gpt-5's cost, but lose on the worst dataset. At gpt-5's own cost the best cheaper ensemble trails it by 7.0 points, and once gpt-5 joins the ensemble it adds 0.1 points. (An earlier version of this result was wrong: it included SimpleQA, whose records hold the grader's verdict letter instead of the model's answer.) | §6, `e09_cost_paired` |
+| Do ensembles pay for themselves? | On cost-matched comparisons, yes overall and no on the worst dataset. On the 7-dataset frontier pool, ensembles of cheaper models beat the best affordable single model overall by 0.8 to 3.9 points at up to half of gpt-5's cost, but lose on the worst dataset. At gpt-5's own cost the best cheaper ensemble trails it by 7.0 points, and once gpt-5 joins the ensemble it adds 0.1 points. | §6, `e09_cost_paired` |
+| Does a diagnosis-guided rule help on fresh data? | On 5,222 MMLU-Pro items not derived from MMLU, the rule gains 0.72 points over the status quo [0.55, 0.88] and matches calibration-accuracy selection (+0.09 [-0.00, 0.18]). Linear pooling of calibrated member probabilities (E91) adds 0.39 points over plurality on those items and 0.79 on the MMLU-derived items. | App. K, `reports/upgrade_v4/e90_results.md`, `e91_results.md` |
+| Does independent human grouping change BLEnD? | Grouping 863 answers by meaning raises plurality accuracy from 37.0% to 39.5% (+2.5 points, interval [-0.5, 6.0]), against 44.0% for the oracle that merges every correct answer. | App. K, `e88_grouping_results.json` |
 
-The paper's Limitations section covers code suppression (checked by exact text and syntax-tree grouping), the small and lopsided cultural pool, base-versus-instruct comparisons and overlapping splits.
-
-An internal automated review (reviewer-model rubric, lenient theme-track bar) scored round 5 at 8/10; see [review-stage/AUTO_REVIEW.md](review-stage/AUTO_REVIEW.md). That is internal feedback, not an external assessment.
+The paper's Limitations section lists the scope of each analysis. Review history is in [review-stage/](review-stage/).
 
 ## Repository map
 
@@ -36,7 +37,7 @@ An internal automated review (reviewer-model rubric, lenient theme-track bar) sc
 | `experiments/` | one script per experiment with a tracked `*_summary.json` next to it; raw per-seed results go to `experiments/results/` (gitignored) |
 | `notes/` | per-experiment write-ups (`e01_results.md`, `e02_e05_results.md`, `e08_results.md`) and the literature map |
 | `review-stage/` | automated review log and the paper-claims table |
-| [PLAN.md](PLAN.md) | the original implementation plan; the paper has since been reframed as an analysis paper |
+| [PLAN.md](PLAN.md) | the original implementation plan, superseded by the paper's decomposition framing |
 
 ## Experiment index
 
@@ -96,7 +97,7 @@ Data lands in `data/raw/` and cached matrices in `data/processed/` (both gitigno
 
 ## Status
 
-E1, E2, E4, E5, E7, E8 and the 2026-12 additions (E3, E6, E9, E10 proxy, audit, capability controls) are run and written into the manuscript. Remaining: execution-based check of code suppression, a frozen balanced cultural or multilingual confirmation pool (needs new inference), and a final claims audit of the abstract.
+E1, E2, E4, E5, E7, E8 and the 2026-12 additions (E3, E6, E9, E10 proxy, audit, capability controls) and the v4 experiments E68 to E92 are run and written into the manuscript and its appendix. Next steps are execution-based validation of code suppression and a larger fresh-data confirmation with more models and items.
 
 ## Environment used for the reported runs
 Python 3.13.1, numpy 2.4.2, scipy 1.17.1, pandas 3.0.1, scikit-learn 1.6.1, matplotlib 3.10.8, torch 2.6.0+cu124, transformers 4.57.1 (E14 scoring, one 8 GB GPU, bf16). Model revisions are in `data/raw/blend/e14/*/presentations.meta.json`. Licences of the data and models are listed in `reports/responsible_nlp_checklist.md`; derived BLEnD files are CC BY-SA 4.0.

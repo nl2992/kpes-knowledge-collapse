@@ -13,8 +13,8 @@ auc = E["pooled_auc_dp"]
 net = rec - des
 head, real = 100 * avail / n, 100 * net / n
 
-fig, ax = plt.subplots(figsize=(FULL, 1.75))
-ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
+fig, ax = plt.subplots(figsize=(FULL, 1.45))
+ax.set_xlim(0, 10); ax.set_ylim(0.8, 10); ax.axis("off")
 
 
 def box(x, w, y, h, fc, title, body):
@@ -30,7 +30,7 @@ for x0 in (3.15, 6.55):
     ax.annotate("", xy=(x0 + 0.3, 7.3), xytext=(x0, 7.3), arrowprops=dict(arrowstyle="-|>", lw=0.8, color="black"))
 
 # realised fraction of headroom, drawn to scale
-ax.add_patch(FancyBboxPatch((0.1, 1.5), 9.8, 1.0, boxstyle="square,pad=0", fc=PALETTE["blue_light"], ec="none"))
-ax.add_patch(FancyBboxPatch((0.1, 1.5), 9.8 * real / head, 1.0, boxstyle="square,pad=0", fc=PALETTE["blue_main"], ec="none"))
-ax.text(0.1, 1.1, f"Share of oracle headroom realised: {real:.1f} of {head:.1f} points ({100 * net / avail:.1f}%)", fontsize=7.4, va="top", color=PALETTE["ink"])
+ax.add_patch(FancyBboxPatch((0.1, 2.6), 9.8, 1.0, boxstyle="square,pad=0", fc=PALETTE["blue_light"], ec="none"))
+ax.add_patch(FancyBboxPatch((0.1, 2.6), 9.8 * real / head, 1.0, boxstyle="square,pad=0", fc=PALETTE["blue_main"], ec="none"))
+ax.text(0.1, 2.3, f"Share of oracle headroom realised: {real:.1f} of {head:.1f} points ({100 * net / avail:.1f}%)", fontsize=7.4, va="top", color=PALETTE["ink"])
 finalize_figure(fig, "fig9_identification")

@@ -18,7 +18,7 @@ for sel in order:
     a.plot(x, y, marker=m, color=col, ms=3, lw=1.0, mec="white", mew=0.4, label=name,
            ls="--" if sel == "kpes3" else "-", zorder=3 if sel in ("pairwise_diverse", "kpes2") else 2)
 a.set_xscale("log")
-a.set_xticks(x, [str(v) for v in x], rotation=45)
+a.set_xticks(x, ["50", "100", "250", "500", "1k"], fontsize=7.5)
 a.minorticks_off()
 a.set_xlabel("$n_{\\mathrm{cal}}$ (questions)", labelpad=1)
 a.set_ylabel("worst-subject coverage (%)")
@@ -33,16 +33,16 @@ for k, col in kcol.items():
     g = [100 * C[n][k]["kpes2_minus_pairwise_diverse"]["gap"] for n in NS]
     lo = [100 * C[n][k]["kpes2_minus_pairwise_diverse"]["lo"] for n in NS]
     hi = [100 * C[n][k]["kpes2_minus_pairwise_diverse"]["hi"] for n in NS]
-    b.fill_between(x, lo, hi, color=col, alpha=0.18, lw=0)
+    b.fill_between(x, lo, hi, color=col, alpha=0.14, lw=0)
     b.plot(x, g, marker="o", ms=2.8, color=col, lw=1.0, mec="white", mew=0.4, label=f"$k$={k}")
 b.set_xscale("log")
-b.set_xticks(x, [str(v) for v in x], rotation=45)
+b.set_xticks(x, ["50", "100", "250", "500", "1k"], fontsize=7.5)
 b.minorticks_off()
 b.set_xlabel("$n_{\\mathrm{cal}}$ (questions)", labelpad=1)
 b.set_ylabel("gap (points)")
-b.set_yticks([-10, -5, 0])
+b.set_yticks([-10, -5, 0, 5]); b.set_ylim(-13, 8)
 b.set_title("KPES-2 $-$ pairwise-div.", fontsize=8, pad=2)
-b.legend(loc="lower right", fontsize=8, handlelength=1.2, handletextpad=0.3, borderaxespad=0.1)
+b.legend(loc="upper center", ncol=3, fontsize=7.5, handlelength=1.0, handletextpad=0.3, columnspacing=0.8, borderaxespad=0.1)
 b.grid(color=PALETTE["neutral"], lw=0.4, ls="--")
 b.set_axisbelow(True)
 panel_label(b, "b", x=-0.3)
