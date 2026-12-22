@@ -15,7 +15,7 @@ Status quo 40.26, v2 43.76, calibration-accuracy 44.45, always-expand 42.52, alw
 - H2. -0.27 [-0.37, -0.16]. H5 +2.55 [2.15, 2.94]. Stage rates, k = 3 / 5 / 8: pool absence 25.6%, omission 14.7 / 8.0 / 1.9, suppression 16.0 / 24.8 / 33.1.
 Pooled set (12,032 items): v2 minus calibration-accuracy -0.85 [-1.03, -0.67], v2 minus status quo +1.77 [1.51, 2.04], coverage -0.04 [-0.14, 0.05], aggregation +1.29 [1.06, 1.53].
 
-## Not done and caveats
+## Scope and open items
 - H4 (regime model fitted on the four earlier benchmarks, no refit) was not run. The regime machinery needs benchmark-specific family and dependence features that were not rebuilt for this pool.
 - Pool of 9, one 4-bit model, zero-shot letter logits with a 1,536-token cut. Accuracies are low (single models 19 to 43%), so the regime has weak members and ten options.
 - The 30 clusters share items across scenarios. The intervals describe scenario variation in this pool and are not intervals over a population of benchmarks.
