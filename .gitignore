@@ -10,3 +10,12 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Run logs and local deliverables
+/*.log
+/*.err
+/dl_*.py
+/supplement_anonymous.zip
+papers/novelty_pdfs/
+review-stage/*.err
+review-stage/.*done

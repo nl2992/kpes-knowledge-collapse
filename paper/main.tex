@@ -375,12 +375,12 @@ After the diagnosis we asked whether a method built to retain minority answers r
 
 \textbf{Composition sensitivity and simple baselines (exploratory).} Across all ten $k{=}3$ subsets of the five-model pool, with aggregators fitted on development data only, the stacker's gain over plurality on the INCLUDE test split is positive in eight subsets, but its 95\% interval excludes zero in only two, both of which pair a Qwen2.5 model with Phi-4-mini and SmolLM3 ($+3.9$ and $+3.0$ points); the subset frozen in advance gives $-0.7$. On BLEnD the gain is $0.0$ to $+1.3$ points and clears zero in two subsets. This was run after the INCLUDE test split had been scored, so it serves as a post hoc diagnostic. Two prospective tests with the ensemble fixed on development data (ten languages, 1,528 items; twelve further languages, 3,057 items) gave $+1.3$ ($-0.3$ to $+2.9$) and $+1.8$ ($-0.7$ to $+3.0$) points over plurality, each missing its preregistered bar; the pooled estimate, declared in advance as secondary, is $+1.5$ ($+0.3$ to $+2.7$), a small gain that falls short of the $+2$ point criterion over the best single model. A frozen confirmation on nine further languages with two model regimes did not meet the preregistered criteria. The stacker with a certified override threshold equalled plurality for three unseen model families (no threshold could be certified) and gained $+0.4$ points ($-0.4$ to $+0.5$) for the three-family ensemble; a calibrated probability average beat plurality by $+2.1$ points ($+0.1$ to $+3.1$) in the unseen-family regime and $-0.3$ ($-1.3$ to $+1.6$) in the other, about $+0.9$ pooled ($-0.2$ to $+1.9$); the pooled interval includes zero. Confidence-weighted voting, a most-confident-member rule and an agreement gate did not beat plurality on either benchmark (generic stand-ins, not reimplementations of published methods).
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figs/fig_recovery_destruction.pdf}
-\caption{Plurality errors recovered versus correct plurality answers destroyed for each aggregator (same top-$k$ ensemble). Points above the dashed line gain accuracy over plurality.}
+\includegraphics[width=0.9\textwidth]{fig8_recovery_destruction.pdf}
+\caption{Plurality errors recovered versus correct plurality answers destroyed for each aggregator on the same top-$k$ ensemble, \textbf{(a)} on BLEnD with corrected scoring (retrospective, $k{=}3$, 3,489 test items) and \textbf{(b)} on the INCLUDE held-out test (1,031 items). Points above the dashed line gain accuracy over plurality; KPES-R is highlighted.}
 \label{fig:recdes}
-\end{figure}
+\end{figure*}
 
 \section{Group-robust selection}
 \label{sec:groupsel}
