@@ -1,4 +1,4 @@
-# Correct Answers Present but Not Aggregated in LLM Ensembles
+# The Right Answer Was in the Room: Where LLM Ensembles Lose Correct Answers
 
 **Where LLM ensembles lose correct answers: pool absence, selection omission and aggregation suppression** · ACL 2027 long paper, special theme *Homogenization and Knowledge Collapse*
 
