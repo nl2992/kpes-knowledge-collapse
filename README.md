@@ -37,7 +37,11 @@ The paper's Limitations section lists the scope of each analysis. Review history
 | `experiments/` | one script per experiment with a tracked `*_summary.json` next to it; raw per-seed results go to `experiments/results/` (gitignored) |
 | `notes/` | per-experiment write-ups (`e01_results.md`, `e02_e05_results.md`, `e08_results.md`) and the literature map |
 | `review-stage/` | automated review log and the paper-claims table |
-| [PLAN.md](PLAN.md) | the original implementation plan, superseded by the paper's decomposition framing |
+| `reports/` | protocols (frozen before each run), results notes and the final claims register |
+| `docs/history/` | the original plan and the early research reviews |
+| `logs/` | run logs from the experiments |
+| `scripts/` | data fetching and model download helpers |
+| [docs/history/PLAN.md](docs/history/PLAN.md) | the original implementation plan, superseded by the paper's decomposition framing |
 
 ## Experiment index
 
