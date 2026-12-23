@@ -57,7 +57,7 @@ def main():
             preds = {"anchor_alone": F_[:, 3].argmax(1), "plurality4": plur, "uniform_log_pool": F_.sum(1).argmax(1), "uniform_linear_pool": np.exp(F_).sum(1).argmax(1),
                      "members_weighted_pool": np.einsum("nmc,m->nc", F_[:, :3], wm).argmax(1), "fused": fused.argmax(1), "fused_candidates_only": np.where(cand, fused, -np.inf).argmax(1)}
             ok = {k: (v == y_).astype(float) for k, v in preds.items()}; ok_alone[(a, s)] = ok["anchor_alone"]
-            cl = (df.language.astype(str) + "|" + (df.subject.astype(str) if "subject" in df else "")).values; u, inv = np.unique(cl, return_inverse=True); idx = [np.flatnonzero(inv == i) for i in range(len(u))]
+            cl = (df.cluster.astype(str) if s == "e49" else df.language.astype(str) + "|" + df.subject.astype(str)).values; u, inv = np.unique(cl, return_inverse=True); idx = [np.flatnonzero(inv == i) for i in range(len(u))]
             boot = [np.concatenate([idx[i] for i in rng.integers(0, len(u), len(u))]) for _ in range(2000)]
             def ci(d):
                 v = [100 * d[b].mean() for b in boot]; return [float(100 * d.mean()), float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]

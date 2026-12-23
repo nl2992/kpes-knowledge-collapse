@@ -21,3 +21,6 @@ If the confirmation fails and no fallback remains, the submission is the analysi
 Read this file. If an ARIS review is running, wait for its marker. Otherwise take the first open prescription, implement it, test, commit, log it below. When all are done, send ARIS the next round.
 
 ## Log
+- 2026-12-22 Codex rate limited until 2026-12-26 17:00. Round 1 by Opus stand-in (METHOD_REVIEW1_OPUS.md): P0 rejected, Design A (order-crossed fusion) adopted.
+- 2026-12-22 P1 partly: E94 clusters fixed (E49 by sample_id; gains over anchor Llama +2.76 [1.32, 4.21], Qwen +0.93 [0.08, 1.79], Gemma +0.20 [-0.37, 0.77]). GPU is held by another project's Ollama server (not ours, do not stop it).
+- 2026-12-22 P2 scripts written: experiments/e95_order_pilot.py (--model gemma|qwen|llama --wait), e95_pilot_analysis.py. NEXT: run the three scorers one after another in the background with --wait, then the analysis; GO/NO-GO decides P4 onward.
