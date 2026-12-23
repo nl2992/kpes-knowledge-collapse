@@ -1,0 +1,73 @@
+{
+ "helm_mmlu": {
+  "topk_accuracy|k3": {
+   "suppression_pp": 4.820220719117123,
+   "null_suppression_pp": 2.432656936038922,
+   "mean_member_cal_acc": 0.872666844713493
+  },
+  "greedy_coverage|k3": {
+   "suppression_pp": 6.7639729441082235,
+   "null_suppression_pp": 4.4428622285510855,
+   "mean_member_cal_acc": 0.7116472298881272
+  },
+  "topk_accuracy|k5": {
+   "suppression_pp": 6.436454254182983,
+   "null_suppression_pp": 3.441319568055061,
+   "mean_member_cal_acc": 0.8671521410130865
+  },
+  "greedy_coverage|k5": {
+   "suppression_pp": 10.266998932004272,
+   "null_suppression_pp": 7.61124955500178,
+   "mean_member_cal_acc": 0.6361328229324312
+  },
+  "topk_accuracy|k8": {
+   "suppression_pp": 7.148451406194376,
+   "null_suppression_pp": 4.112970214785807,
+   "mean_member_cal_acc": 0.8605848838244459
+  },
+  "greedy_coverage|k8": {
+   "suppression_pp": 12.5311498754005,
+   "null_suppression_pp": 10.027293224160436,
+   "mean_member_cal_acc": 0.6535854179649248
+  }
+ },
+ "culturalbench": {
+  "topk_accuracy|k3": {
+   "suppression_pp": 5.387755102040816,
+   "null_suppression_pp": 1.9591836734693873,
+   "mean_member_cal_acc": 0.9061778682959944
+  },
+  "greedy_coverage|k3": {
+   "suppression_pp": 11.10204081632653,
+   "null_suppression_pp": 5.2517006802721085,
+   "mean_member_cal_acc": 0.7321792260692466
+  },
+  "topk_accuracy|k5": {
+   "suppression_pp": 7.673469387755103,
+   "null_suppression_pp": 3.8367346938775504,
+   "mean_member_cal_acc": 0.8479429735234216
+  },
+  "greedy_coverage|k5": {
+   "suppression_pp": 7.591836734693877,
+   "null_suppression_pp": 4.625850340136055,
+   "mean_member_cal_acc": 0.7730346232179226
+  },
+  "topk_accuracy|k8": {
+   "suppression_pp": 7.5102040816326525,
+   "null_suppression_pp": 5.142857142857142,
+   "mean_member_cal_acc": 0.7502291242362527
+  },
+  "greedy_coverage|k8": {
+   "suppression_pp": 7.836734693877551,
+   "null_suppression_pp": 5.714285714285714,
+   "mean_member_cal_acc": 0.7319501018329938
+  }
+ },
+ "include_random_challenger": {
+  "plurality_wrong_competing": 4026,
+  "challenger_right": 1807,
+  "n_items": 8900,
+  "oracle_headroom_pp": 20.303370786516854,
+  "random_challenger_headroom_pp": 15.07865168539326
+ }
+}
