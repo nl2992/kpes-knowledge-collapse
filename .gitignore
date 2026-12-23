@@ -18,3 +18,4 @@ papers/novelty_pdfs/
 review-stage/*.err
 review-stage/.*done
 logs/*.log
+data/raw/method_v1/
