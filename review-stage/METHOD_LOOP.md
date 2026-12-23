@@ -1,0 +1,23 @@
+# Method loop (started 2026-12-22): turn the audit paper into a method paper, steered by ARIS
+
+Branch: `method-loop`. `submission-2026-12` and `main` stay at the submittable analysis paper until the method paper beats it.
+
+## Goal
+A positive, confirmed method result: an ensemble method that keeps what small models know and a stronger model lacks.
+
+## Rules
+1. Positive comes from design: fair fights the method can win, one primary hypothesis, adequate power, the method that development data favours frozen before scoring.
+2. Measured numbers stay. A null or negative is reported as such and triggers a change of method, never a change of analysis.
+3. Protocol in `reports/method_v1/` is written and committed before any confirmation item is scored. Confirmation items are untouched by every earlier experiment.
+4. ARIS (Codex CLI, gpt-6.1-sol, effort high, read-only) reviews adversarially. It is not told which outcome is wanted. Implement every prescription that is feasible here; log any skipped with the reason.
+5. Human-only items go to the user as an HTML form. No purchases, no Codex credits.
+6. Paper style rules and the 8-page body apply. Polish and review after prose changes.
+
+## Stop
+ARIS verdict "ready"; or experiments frozen 2027-01-01 and manuscript 2027-01-03 (ARR 2027-01-04); or a block only the user can clear.
+If the confirmation fails and no fallback remains, the submission is the analysis paper on `main`.
+
+## Loop step (each wake-up)
+Read this file. If an ARIS review is running, wait for its marker. Otherwise take the first open prescription, implement it, test, commit, log it below. When all are done, send ARIS the next round.
+
+## Log
